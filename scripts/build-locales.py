@@ -31,6 +31,150 @@ def page_path(code):
 def absolute(code):
     return ORIGIN + page_path(code)
 
+# Sales data shared by every language. Unknown figures stay null and are
+# shown as "on request"; nothing is invented on the page.
+DATA = json.loads((ROOT / "locales/villas.json").read_text())
+STATUSES = {"available", "reserved", "sold", "on_request"}
+STAGES = {"planning", "groundwork", "structure", "finishing", "complete"}
+TYPE_ROWS = [
+    ("bedrooms", "bedrooms", "count"),
+    ("bathrooms", "bathrooms", "count"),
+    ("net_interior_area", "net_interior_m2", "m2"),
+    ("floors", "floors", "count"),
+    ("plot_area", "plot_m2", "m2"),
+    ("private_pool", "private_pool", "bool"),
+]
+if set(DATA["types"]) != {"a", "b"}:
+    raise ValueError("villas.json must describe types a and b.")
+if [v["no"] for v in DATA["villas"]] != list(range(1, 11)):
+    raise ValueError("villas.json must list villas 1 to 10 in order.")
+for villa in DATA["villas"]:
+    if villa["status"] not in STATUSES or villa["type"] not in {"a", "b", None}:
+        raise ValueError(f"Invalid status or type for villa {villa['no']}.")
+if DATA["delivery"]["construction_stage"] not in STAGES | {None}:
+    raise ValueError("Invalid construction_stage in villas.json.")
+handover = DATA["delivery"]["handover"]
+if handover is not None and not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", handover):
+    raise ValueError("handover must look like 2027-06.")
+LOCALE_LABELS = {item["code"]: item["label"] for item in LOCALES}
+for code in DATA["sales"]["languages"]:
+    if code not in LOCALE_LABELS:
+        raise ValueError(f"Unknown sales language code: {code}")
+
+def number(value, code):
+    text = f"{value:,}"
+    separator = {"en": ","}.get(code, " " if code in {"fr", "pl"} else ".")
+    return text.replace(",", separator)
+
+def euros(value, code):
+    return f"{number(value, code)} €" if code in {"fr", "pl"} else f"€{number(value, code)}"
+
+def escape(text):
+    return html.escape(str(text), quote=True)
+
+def value_html(value, kind, msg, code):
+    if value is None:
+        return f'<span class="pending">{escape(msg["on_request"])}</span>'
+    if kind == "bool":
+        return escape(msg["yes"] if value else msg["no"])
+    if kind == "m2":
+        return escape(f"{number(value, code)} m²")
+    if kind == "eur":
+        return escape(euros(value, code))
+    if kind == "included":
+        return escape(msg["included"] if value else msg["not_included"])
+    return escape(number(value, code))
+
+def type_comparison(msg, code):
+    rows = "".join(
+        f'<tr><th scope="row">{escape(msg[label])}</th>'
+        + "".join(f"<td>{value_html(DATA['types'][t][key], kind, msg, code)}</td>" for t in "ab")
+        + "</tr>"
+        for label, key, kind in TYPE_ROWS
+    )
+    return (
+        f'<table class="compare"><thead><tr><th scope="col">{escape(msg["feature"])}</th>'
+        f'<th scope="col">{escape(msg["type_a"])}</th><th scope="col">{escape(msg["type_b"])}</th>'
+        f"</tr></thead><tbody>{rows}</tbody></table>"
+    )
+
+def villa_list(msg, code):
+    villas = DATA["villas"]
+    # A column appears only once the sales team has supplied at least one value.
+    columns = [
+        (label, key, kind)
+        for label, key, kind in [("type_col", "type", "type"), ("plot_col", "plot_m2", "m2"), ("price_col", "price_eur", "eur")]
+        if any(v[key] is not None for v in villas)
+    ]
+    items = []
+    for villa in villas:
+        cells = []
+        for label, key, kind in columns:
+            value = villa[key]
+            shown = escape(msg["type_" + value]) if kind == "type" and value else value_html(value, kind, msg, code)
+            cells.append(f'<span><small>{escape(msg[label])}</small>{shown}</span>')
+        status = villa["status"]
+        attrs = f'data-villa="{villa["type"] or "undecided"}" data-villa-no="{villa["no"]}" data-topic="pricing"'
+        if status == "sold":
+            items.append(
+                f'<li class="sold"><div><span class="villa-no">{escape(msg["villa"])} {villa["no"]:02d}</span>'
+                + "".join(cells)
+                + f'<span class="status status-sold">{escape(msg["status_sold"])}</span></div></li>'
+            )
+            continue
+        items.append(
+            f'<li><a href="#iletisim" {attrs}><span class="villa-no">{escape(msg["villa"])} {villa["no"]:02d}</span>'
+            + "".join(cells)
+            + f'<span class="status status-{status.replace("_", "-")}">{escape(msg["status_" + status])}</span>'
+            + f'<span class="go">{escape(msg["enquire"])}</span></a></li>'
+        )
+    return '<ol class="villa-list">' + "".join(items) + "</ol>"
+
+def row(label, value):
+    return f"<div><dt>{escape(label)}</dt><dd>{value}</dd></div>"
+
+def delivery(msg, code):
+    stage = DATA["delivery"]["construction_stage"]
+    stage_html = escape(msg["stage_" + stage]) if stage else value_html(None, "", msg, code)
+    hand = DATA["delivery"]["handover"]
+    hand_html = escape(hand[5:] + ("/" if code in {"en", "fr"} else ".") + hand[:4]) if hand else value_html(None, "", msg, code)
+    rows = [row(msg["construction_stage"], stage_html), row(msg["expected_handover"], hand_html)]
+    rows += [
+        row(msg[key], value_html(value, "included", msg, code))
+        for key, value in DATA["delivery"]["included"].items()
+    ]
+    return (
+        f'<dl>{"".join(rows[:2])}</dl><p class="eyebrow included-title">{escape(msg["included_in_sale"])}</p>'
+        f'<dl>{"".join(rows[2:])}</dl>'
+    )
+
+def distances(msg, code):
+    known = [
+        row(msg[label], escape(f"{number(DATA['location'][key], code)} km"))
+        for label, key in [("distance_airport", "airport_km"), ("distance_city", "city_centre_km")]
+        if DATA["location"][key] is not None
+    ]
+    return f'<dl>{"".join(known)}</dl>' if known else ""
+
+def sales_contact(msg, code):
+    sales = DATA["sales"]
+    lines = []
+    if sales["agency"]:
+        lines.append(row(msg["sales_agency"], escape(sales["agency"])))
+    if sales["contact_name"]:
+        lines.append(row(msg["contact_person"], escape(sales["contact_name"])))
+    if sales["phone"]:
+        tel = re.sub(r"[^\d+]", "", sales["phone"])
+        lines.append(row(msg["phone"], f'<a href="tel:{tel}">{escape(sales["phone"])}</a>'))
+    if sales["whatsapp"]:
+        digits = re.sub(r"\D", "", sales["whatsapp"])
+        lines.append(row("WhatsApp", f'<a href="https://wa.me/{digits}">{escape(sales["whatsapp"])}</a>'))
+    if sales["languages"]:
+        lines.append(row(msg["spoken_languages"], escape(", ".join(LOCALE_LABELS[c] for c in sales["languages"]))))
+    if not lines:
+        return ""
+    return f'<div class="sales-contact"><p class="eyebrow">{escape(msg["your_contact"])}</p><dl>{"".join(lines)}</dl></div>'
+
 catalogues = {}
 for locale in LOCALES:
     code = locale["code"]
@@ -65,6 +209,14 @@ for locale in LOCALES:
         + html.escape(messages["languages"], quote=True)
         + '">' + language_links + '</nav></details>'
     )
+    page = page.replace("@@TYPE_COMPARISON@@", type_comparison(messages, code))
+    page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
+    page = page.replace("@@DELIVERY@@", delivery(messages, code))
+    page = page.replace("@@DISTANCES@@", distances(messages, code))
+    page = page.replace("@@SALES_CONTACT@@", sales_contact(messages, code))
+    page = page.replace("@@VILLA_OPTIONS@@", "".join(
+        f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
+    ))
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
     page = page.replace("@@SEO@@", "\n".join(links))

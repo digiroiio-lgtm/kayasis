@@ -1,0 +1,26 @@
+{
+  "_note": "Satış ekibinin doğruladığı rakamları buraya girin. Bilinmeyen her değer null kalır ve sitede 'Talep üzerine' görünür. type: a | b | null. status: available | reserved | sold | on_request. construction_stage: planning | groundwork | structure | finishing | complete | null. handover: \"2027-06\" biçiminde (yıl-ay) veya null. included değerleri: true (dahil) | false (dahil değil) | null. sales.languages: [\"tr\", \"en\", \"de\"] gibi dil kodları. Değiştirdikten sonra: python3 scripts/build-locales.py",
+  "types": {
+    "a": {"bedrooms": null, "bathrooms": null, "net_interior_m2": null, "floors": null, "plot_m2": null, "private_pool": null},
+    "b": {"bedrooms": null, "bathrooms": null, "net_interior_m2": null, "floors": null, "plot_m2": null, "private_pool": null}
+  },
+  "villas": [
+    {"no": 1, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 2, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 3, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 4, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 5, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 6, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 7, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 8, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 9, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null},
+    {"no": 10, "type": null, "plot_m2": null, "status": "on_request", "price_eur": null}
+  ],
+  "delivery": {
+    "construction_stage": null,
+    "handover": null,
+    "included": {"private_pool": null, "landscaping": null, "fitted_kitchen": null, "parking": null}
+  },
+  "location": {"airport_km": null, "city_centre_km": null},
+  "sales": {"agency": null, "contact_name": null, "phone": null, "whatsapp": null, "languages": []}
+}
