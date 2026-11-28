@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Antalya Döşemealtı’nda KAD Architect imzalı 10 müstakil villa. Kayasis’in mimarisini keşfedin, iki villa tipinin kat planları için bilgi alın.">
 <title>Kayasis Villas | Döşemealtı, Antalya</title>
 <style>
 :root {
@@ -45,26 +46,41 @@ footer{border-top:1px solid var(--line);border-bottom:0}
 article { background:var(--brand-2); border:0; border-top:3px solid var(--brand-1); }
 :focus-visible { outline:3px solid var(--brand-3); outline-offset:4px; }
 .controls button:hover { background:var(--brand-2); }
+.spread { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,7vw,6rem); padding-top:2rem; border-top:1px solid var(--line); }
+.spread p { max-width:52ch; }
+.secondary { display:inline-block; padding:.75rem; text-underline-offset:.25em; }
+dl { margin-top:2rem; }
+dl div,.requests a { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line); }
+dd { font-size:1.45rem; margin:0; }
+.requests a { text-decoration:none; }
+.requests a span:first-child { font-size:1.45rem; }
+.requests a:hover span:last-child { text-decoration:underline; }
+.contact { padding:clamp(1.5rem,5vw,4rem); background:var(--ink); color:var(--paper); }
+.contact p { max-width:57ch; }
+@media(max-width:700px){.spread{grid-template-columns:1fr;gap:1rem}nav{gap:1rem}.hero-copy{padding:1.6rem}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#">Kayasis Villas</a><nav aria-label="Bölümler"><a href="#mimari">Mimari</a><a href="#villa-tipleri">Villa tipleri</a><a href="#galeri">Galeri</a><a href="#villalar">Villalar</a></nav></header>
+<header><a class="brand" href="#">Kayasis Villas</a><nav aria-label="Bölümler"><a href="#mimari">Proje</a><a href="#galeri">Galeri</a><a href="#villa-tipleri">Kat planları</a><a href="#konum">Konum</a><a href="#iletisim">İletişim</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="baslik">
-<div class="hero-copy"><p class="eyebrow">Döşemealtı, Antalya</p><h1 id="baslik">Kayasis Villas</h1><p>Mahremiyeti gözeten bir yerleşimde 10 müstakil villa.</p><a class="cta" href="#villa-tipleri">Villa tiplerini incele</a></div>
-<img class="cover" src="https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-1.jpg" alt="Kayasis Villas mimari proje görseli">
+<div class="hero-copy"><p class="eyebrow">Döşemealtı, Antalya</p><h1 id="baslik">Kayasis Villas</h1><p>Mahremiyeti gözeten bir yerleşimde 10 müstakil villa.</p><a class="cta" href="#villa-tipleri">Kat planlarını sor</a> <a class="secondary" href="#galeri">Galeriyi gez ↓</a></div>
+<img class="cover" fetchpriority="high" decoding="async" src="https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-1.jpg" alt="Kayasis Villas mimari proje görseli">
 </section>
-<section id="mimari"><h2>Mimari</h2><p>Kad Architect imzalı projede taş kaplı zemin katlar ve ahşap balkon panelleri, villaların dış cephesini şekillendiriyor. Projenin toplam kapalı alanı 4.697 m².</p></section>
+<section id="mimari" class="spread">
+<div><p class="eyebrow">KAD Architect</p><h2>Bir balkonun mahremiyeti yerleşim planında başlar.</h2></div>
+<div><p>Kayasis’te villalar arasındaki mesafe ve evlerin birbirine göre yönü, her konuta kendi yaşam alanını açıyor. Balkonlardaki dikey ahşap latalar komşu evlerden gelen bakışları süzüyor.</p>
+<dl><div><dt>Müstakil villa</dt><dd>10</dd></div><div><dt>Plan tipi</dt><dd>2</dd></div><div><dt>Toplam kapalı alan</dt><dd>4.697 m²</dd></div></dl></div></section>
 <section id="galeri"><h2>Proje galerisi</h2><figure class="gallery"><img id="frame" loading="lazy" src="https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-2.jpg" alt="Kayasis Villas, proje görseli 1"><figcaption class="controls"><button id="prev" type="button">← Önceki</button><span id="position" aria-live="polite">1 / 3</span><button id="next" type="button">Sonraki →</button></figcaption></figure></section>
-<section id="villa-tipleri"><h2>İki villa tipi</h2><div class="cards">
-<article><h3>Tip A</h3><details><summary>Kat planı</summary><p>Tip A kat planı eklenecek.</p></details></article>
-<article><h3>Tip B</h3><details><summary>Kat planı</summary><p>Tip B kat planı eklenecek.</p></details></article>
-</div></section>
-<section id="villalar"><h2>10 müstakil villa</h2><p>Villa numaraları temsili olarak gösterilmiştir.</p><ol class="villas">
-<li>Villa 01</li><li>Villa 02</li><li>Villa 03</li><li>Villa 04</li><li>Villa 05</li><li>Villa 06</li><li>Villa 07</li><li>Villa 08</li><li>Villa 09</li><li>Villa 10</li>
-</ol></section>
+<section id="villa-tipleri" class="spread">
+<div><p class="eyebrow">Villa tipleri</p><h2>Kat planları</h2><p>Oda dağılımını, katlar arasındaki bağlantıyı ve kullanım alanlarını karşılaştırmak için mimarlık ofisinden plan isteyebilirsiniz.</p></div>
+<div class="requests"><a href="mailto:office@kadarchitect.com?subject=Kayasis%20Villas%20%7C%20Tip%20A%20kat%20plan%C4%B1%20talebi"><span>Tip A</span><span>E-postayla iste ↗</span></a>
+<a href="mailto:office@kadarchitect.com?subject=Kayasis%20Villas%20%7C%20Tip%20B%20kat%20plan%C4%B1%20talebi"><span>Tip B</span><span>E-postayla iste ↗</span></a>
+<a href="mailto:office@kadarchitect.com?subject=Kayasis%20Villas%20%7C%20Her%20iki%20plan%20kat%20plan%C4%B1%20talebi"><span>Her iki plan</span><span>E-postayla iste ↗</span></a></div></section>
+<section id="konum" class="spread"><div><p class="eyebrow">Konum</p><h2>Döşemealtı, Antalya</h2></div><div><p>Proje Antalya’nın Döşemealtı ilçesinde yer alıyor.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=D%C3%B6%C5%9Femealt%C4%B1%2C+Antalya">Döşemealtı’nı haritada gör ↗</a></div></section>
+<section id="iletisim" class="contact"><p class="eyebrow">KAD Architect · Mimarlık ofisi</p><h2>Proje hakkında bilgi alın</h2><p>Villa planları, cephe malzemeleri ve yerleşimle ilgili sorularınızı proje mimarına iletebilirsiniz.</p><a class="cta" href="mailto:office@kadarchitect.com?subject=Kayasis%20Villas%20%7C%20Proje%20hakk%C4%B1nda%20bilgi%20talebi">E-posta yaz ↗</a></section>
 </main>
-<footer><span>Kayasis Villas</span><a href="mailto:office@kadarchitect.com">Mimarlık ofisine ulaşın</a><a href="#baslik">Başa dön</a></footer>
+<footer><span>Kayasis Villas</span><a href="https://www.kadarchitect.com/portfolio/kayasis-villas/">Mimarın proje dosyası ↗</a><a href="#baslik">Başa dön</a></footer>
 <script>
 const images = ["https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-2.jpg","https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-3.jpg","https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-1.jpg"];
 let active = 0;
