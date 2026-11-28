@@ -88,5 +88,7 @@
   ],
   "light_eyebrow": "Light and shadow",
   "light_text": "After dark, the architecture comes into its own: warm light, deep shadow and glass make the play of volumes clearly legible.",
-  "render_label": "Visualisation"
+  "render_label": "Visualisation",
+  "placeholder_label": "Visual coming soon",
+  "light_placeholder": "Night visualisation coming soon"
 }

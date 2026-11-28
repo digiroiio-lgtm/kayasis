@@ -646,7 +646,9 @@ def interior_section(code, msg):
     for card in data["cards"]:
         photo = ROOM_PHOTOS.get(card["id"])
         img = (f'<img alt="" decoding="async" loading="lazy" height="1200" width="1600" sizes="(max-width:700px) 90vw, 30vw" '
-               f'src="/images/{photo}-640.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>') if photo else ""
+               f'src="/images/{photo}-640.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>') if photo else (
+            f'<div class="img-placeholder" role="img" aria-label="{escape(data["placeholder_label"])}">'
+            f'{PLACEHOLDER_ICON}<span>{escape(data["placeholder_label"])}</span></div>')
         cards.append(
             f'<article>{img}<h3>{escape(card["title"])}</h3><p>{escape(card["text"])}</p>'
             '<ul>' + "".join(f"<li>{escape(x)}</li>" for x in card["points"]) + "</ul></article>"
@@ -661,19 +663,29 @@ def interior_section(code, msg):
         f'<a class="cta" data-topic="specs" href="#iletisim">{escape(data["spec_cta"])}</a></div></section>'
     )
 
+PLACEHOLDER_ICON = ('<svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" '
+                    'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/>'
+                    '<circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>')
+MOON_ICON = ('<svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" '
+             'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>')
+
 def light_block(code):
-    """Full-width night visual with one sentence; hidden until a photo is set."""
+    """Full-width night visual with one sentence. Until the approved render is
+    set in villas.json, a night-toned placeholder marks where it will go."""
     block = DATA.get("light_block") or {}
     photo = block.get("photo")
-    if not photo:
-        return ""
     data = INTERIOR[code]
-    label = f'<span class="render-label">{escape(data["render_label"])}</span>' if block.get("is_render") else ""
-    return (
-        f'<figure class="light-block">{label}<img alt="{escape(data["light_text"])}" decoding="async" loading="lazy" height="1200" width="1600" '
-        f'sizes="100vw" src="/images/{photo}-1600.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>'
-        f'<figcaption><span class="eyebrow">{escape(data["light_eyebrow"])}</span>{escape(data["light_text"])}</figcaption></figure>'
-    )
+    if photo:
+        label = f'<span class="render-label">{escape(data["render_label"])}</span>' if block.get("is_render") else ""
+        visual = (f'{label}<img alt="{escape(data["light_text"])}" decoding="async" loading="lazy" height="1200" width="1600" '
+                  f'sizes="100vw" src="/images/{photo}-1600.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>')
+        cls = "light-block"
+    else:
+        visual = (f'<div class="light-placeholder" role="img" aria-label="{escape(data["light_placeholder"])}">'
+                  f'{MOON_ICON}<span>{escape(data["light_placeholder"])}</span></div>')
+        cls = "light-block is-placeholder"
+    return (f'<figure class="{cls}">{visual}'
+            f'<figcaption><span class="eyebrow">{escape(data["light_eyebrow"])}</span>{escape(data["light_text"])}</figcaption></figure>')
 
 def gallery_data(code, msg):
     data = {"photos": [{"name": g["photo"], "alt": msg[g["alt"]], "category": g["category"]} for g in GALLERY],

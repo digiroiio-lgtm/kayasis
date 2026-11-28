@@ -88,5 +88,7 @@
   ],
   "light_eyebrow": "Ombre et lumière",
   "light_text": "À la tombée de la nuit, l’architecture se révèle : lumière chaude, ombres profondes et verre rendent lisible le jeu des volumes.",
-  "render_label": "Visualisation"
+  "render_label": "Visualisation",
+  "placeholder_label": "Visuel bientôt disponible",
+  "light_placeholder": "Visualisation de nuit bientôt disponible"
 }

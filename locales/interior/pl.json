@@ -88,5 +88,7 @@
   ],
   "light_eyebrow": "Światło i cień",
   "light_text": "Po zmroku architektura w pełni się ujawnia: ciepłe światło, głęboki cień i szkło wyraźnie podkreślają grę brył.",
-  "render_label": "Wizualizacja"
+  "render_label": "Wizualizacja",
+  "placeholder_label": "Zdjęcie wkrótce",
+  "light_placeholder": "Nocna wizualizacja wkrótce"
 }

@@ -13,7 +13,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] **Maksimum optimizasyon:** her görsel için 640 ve 1600 px WebP (`images/<ad>-640.webp`, `-1600.webp`), doğru `width/height`, `srcset/sizes`, `loading="lazy"`, anlamlı ve 6 dilde `alt` metni; dosya boyutu düşük, kalite yüksek. Hero ve ilk ekran görsellerinde lazy yok.
 - [ ] Yerleşimden sonra masaüstü + telefonda ekran görüntüsüyle kontrol, önizlemeyi yenile.
 
-- [ ] **Işık ve gölge bloğu:** mimarın gece render'ı (izinli, logosuz, yüksek çözünürlük) gelince `locales/villas.json` → `light_block.photo`. Render'lar sitede 'Görselleştirme' etiketiyle gösterilir.
+- [ ] **Işık ve gölge bloğu:** şu an gece tonlu yer tutucu görünüyor. Mimarın gece render'ı (izinli, logosuz, yüksek çözünürlük) gelince `locales/villas.json` → `light_block.photo`; render 'Görselleştirme' etiketiyle gösterilir.
+- [ ] "Villaların içi" kartlarındaki 6 "Görsel yakında" alanı: fotoğraflar gelince `ROOM_PHOTOS` ile doldur.
 - [ ] Mimardan render kullanım izni ve orijinal dosyalar.
 
 ## Veri bekleyenler
