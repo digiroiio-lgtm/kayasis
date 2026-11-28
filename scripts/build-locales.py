@@ -301,7 +301,7 @@ def faq_schema(msg):
 # ---------------------------------------------------------------------------
 GUIDE_LINKS = {"konum", "villa-tipleri", "villalar", "galeri", "bolge", "iletisim"}
 SLUGS = {item["code"]: item["guideSlug"] for item in LOCALES}
-STYLE = re.search(r"<style>(.*?)</style>", SOURCE, re.S)[1]
+STYLE = re.search(r"<style>(.*?)</style>", SOURCE, re.S)[1].replace("@@FOOTER_CSS@@", "")
 GUIDE_CSS = (
     ".guide-head{display:flex;align-items:center;justify-content:space-between;gap:25px;width:88%;margin:auto;padding:28px 0;border-bottom:1px solid var(--line)}"
     ".guide-head .brand{text-decoration:none;font-size:18px;letter-spacing:.3em}"
@@ -597,10 +597,16 @@ for locale in LOCALES:
     (target / "index.html").write_text(page, encoding="utf-8")
     guide_dir = ROOT / guide_path(code).strip("/")
     guide_dir.mkdir(parents=True, exist_ok=True)
-    (guide_dir / "index.html").write_text(build_guide(code, messages, guides[code]), encoding="utf-8")
+    guide_page = build_guide(code, messages, guides[code])
+    if "@@" in guide_page:
+        raise ValueError(f"Unresolved marker in guide: {code}")
+    (guide_dir / "index.html").write_text(guide_page, encoding="utf-8")
     partner_dir = ROOT / partner_path(code).strip("/")
     partner_dir.mkdir(parents=True, exist_ok=True)
-    (partner_dir / "index.html").write_text(build_partner(code, messages, partners[code]), encoding="utf-8")
+    partner_page = build_partner(code, messages, partners[code])
+    if "@@" in partner_page:
+        raise ValueError(f"Unresolved marker in partner page: {code}")
+    (partner_dir / "index.html").write_text(partner_page, encoding="utf-8")
 
 # The legacy Turkish address is served by a permanent redirect in Vercel.
 legacy = ROOT / DEFAULT / "index.html"
