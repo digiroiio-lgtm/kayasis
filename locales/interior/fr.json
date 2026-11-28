@@ -2,7 +2,7 @@
   "eyebrow": "Quatre niveaux, une circulation fluide",
   "h2": "L’intérieur des villas : sous-sol, rez-de-chaussée, étage et toit-terrasse",
   "intro": "Chaque villa Kayasis est conçue par KAD Architect sur quatre niveaux, avec de la place pour de nombreuses façons de vivre. La fluidité entre les espaces, la circulation dans la maison et l’intimité de chaque pièce ont été pensées dans le détail. Le résultat : une maison confortable, au caractère chaleureux.",
-  "overview_sentence": "Chaque villa s’organise sur quatre niveaux – sous-sol, rez-de-chaussée, étage et toit-terrasse vitré – avec un jardin paysager et une piscine à débordement.",
+  "overview_sentence": "Chaque villa s’organise sur quatre niveaux – sous-sol, rez-de-chaussée, étage et toit-terrasse vitré – avec un jardin paysager, une piscine à débordement, un stationnement privatif et ses propres raccordements indépendants aux réseaux.",
   "cards": [
     {
       "id": "garden",
@@ -56,11 +56,13 @@
     },
     {
       "id": "privacy",
-      "title": "L’intimité dès la conception",
-      "text": "Des détails qui préservent chaque villa du regard des voisins.",
+      "title": "Intimité, arrivée et stationnement",
+      "text": "Des détails qui préservent chaque villa du regard des voisins, des balcons jusqu’à votre arrivée en voiture.",
       "points": [
         "Lames verticales en bois sur les balcons",
-        "Volets à ouverture et fermeture automatiques",
+        "Volets roulants automatiques, commandés par interrupteur ou télécommande",
+        "Porte de garage automatique télécommandée",
+        "Stationnement privatif pour la villa",
         "Des matériaux de grande qualité dans toute la maison"
       ]
     }
@@ -69,11 +71,19 @@
   "spec_note": "Un dossier réunissant le descriptif technique et les informations sur les matériaux, marques utilisées comprises, est disponible sur demande.",
   "topic_specs": "Descriptif technique et matériaux",
   "faq_q": "Que comprend chaque villa ?",
-  "faq_a": "Chacune des dix villas s’organise sur quatre niveaux : un sous-sol modulable pour le rangement ou les loisirs ; un rez-de-chaussée avec vestiaire d’entrée, cuisine ouverte sur le séjour et vide en double hauteur, qui s’ouvre sur la terrasse et la piscine à débordement ; un étage avec une chambre principale et son dressing, ainsi que d’autres chambres ; et un grand toit-terrasse vitré. Les lames en bois des balcons et les volets automatiques renforcent l’intimité. Un descriptif technique est disponible sur demande.",
+  "faq_a": "Chacune des dix villas s’organise sur quatre niveaux : un sous-sol modulable pour le rangement ou les loisirs ; un rez-de-chaussée avec vestiaire d’entrée, cuisine ouverte sur le séjour et vide en double hauteur, qui s’ouvre sur la terrasse et la piscine à débordement ; un étage avec une chambre principale et son dressing, ainsi que d’autres chambres ; et un grand toit-terrasse vitré. Les lames en bois des balcons, les volets roulants automatiques commandés par interrupteur ou télécommande, la porte de garage télécommandée et le stationnement privatif renforcent l’intimité. Chaque villa dispose de ses propres raccordements à l’électricité, à l’eau, au gaz naturel et aux infrastructures, sans aucune facture partagée avec les voisins. Un descriptif technique est disponible sur demande.",
   "gallery_categories": {
     "exterior": "Extérieurs",
     "garden": "Jardin et piscine",
     "interior": "Intérieurs",
     "terrace": "Terrasse"
-  }
+  },
+  "independent_title": "Une maison entièrement indépendante",
+  "independent_text": "Chaque villa dispose de ses propres raccordements aux réseaux. Aucune facture partagée et aucune alimentation énergétique commune avec les villas voisines.",
+  "independent_points": [
+    "Installation électrique individuelle",
+    "Alimentation en eau individuelle",
+    "Raccordement individuel au gaz naturel",
+    "Raccordements individuels aux infrastructures"
+  ]
 }

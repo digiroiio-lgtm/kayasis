@@ -2,7 +2,7 @@
   "eyebrow": "Dört kat, tek akış",
   "h2": "Villaların içi: bodrum kat, giriş katı, üst kat ve çatı terası",
   "intro": "Her Kayasis villası, KAD Architect tarafından dört kat üzerinde ve farklı yaşam biçimlerine yer açacak şekilde tasarlandı. Mekânlar arasındaki akış, ev içindeki dolaşım ve her odanın mahremiyeti ayrıntılı biçimde düşünüldü. Ortaya sıcak karakterli, konforlu bir ev çıktı.",
-  "overview_sentence": "Her villa dört kat üzerinde planlandı: bodrum kat, giriş katı, üst kat ve camla çevrili çatı terası. Villaya peyzajlı bir bahçe ve infinity havuz eşlik ediyor.",
+  "overview_sentence": "Her villa dört kat üzerinde planlandı: bodrum kat, giriş katı, üst kat ve camla çevrili çatı terası. Villaya peyzajlı bir bahçe, infinity havuz ve villaya özel otopark eşlik ediyor; her villanın tesisat bağlantıları da kendine ait ve bağımsız.",
   "cards": [
     {
       "id": "garden",
@@ -56,11 +56,13 @@
     },
     {
       "id": "privacy",
-      "title": "Tasarımdan gelen mahremiyet",
-      "text": "Her villanın mahremiyetini komşulara karşı koruyan ayrıntılar.",
+      "title": "Mahremiyet, giriş ve otopark",
+      "text": "Balkonlardan aracınızla eve girdiğiniz ana kadar, her villanın mahremiyetini komşulara karşı koruyan ayrıntılar.",
       "points": [
         "Balkonlarda dikey ahşap latalar",
-        "Otomatik açılıp kapanan panjurlar",
+        "Tuş veya kumandayla çalışan otomatik panjurlar",
+        "Kumandalı otomatik garaj kapısı",
+        "Villaya özel otopark",
         "Baştan sona yüksek kaliteli malzemeler"
       ]
     }
@@ -69,11 +71,19 @@
   "spec_note": "Kullanılan markaları da içeren teknik şartname ve malzeme bilgi dosyası talep üzerine sunulur.",
   "topic_specs": "Teknik şartname ve malzemeler",
   "faq_q": "Her villada neler var?",
-  "faq_a": "On villanın her biri dört kat üzerinde planlandı: depolama ya da hobiler için esnek bir bodrum kat; girişte vestiyer, yaşam alanına açık mutfak ve çift yükseklikte galeri boşluğu bulunan, terasa ve infinity havuza açılan bir giriş katı; giyinme odalı ebeveyn yatak odası ve diğer yatak odalarının yer aldığı bir üst kat; ve camla çevrili geniş bir çatı terası. Balkonlardaki ahşap latalar ve otomatik panjurlar mahremiyeti artırır. Teknik şartname talep üzerine sunulur.",
+  "faq_a": "On villanın her biri dört kat üzerinde planlandı: depolama ya da hobiler için esnek bir bodrum kat; girişte vestiyer, yaşam alanına açık mutfak ve çift yükseklikte galeri boşluğu bulunan, terasa ve infinity havuza açılan bir giriş katı; giyinme odalı ebeveyn yatak odası ve diğer yatak odalarının yer aldığı bir üst kat; ve camla çevrili geniş bir çatı terası. Balkonlardaki ahşap latalar, tuş veya kumandayla çalışan otomatik panjurlar, kumandalı otomatik garaj kapısı ve villaya özel otopark mahremiyeti artırır. Her villanın kendine ait elektrik, su, doğalgaz ve altyapı tesisatı bulunur; komşu villalarla ortak fatura yoktur. Teknik şartname talep üzerine sunulur.",
   "gallery_categories": {
     "exterior": "Dış mekân",
     "garden": "Bahçe ve havuz",
     "interior": "İç mekânlar",
     "terrace": "Teras"
-  }
+  },
+  "independent_title": "Tamamen bağımsız bir ev",
+  "independent_text": "Her villanın tesisat bağlantıları kendine aittir. Komşu villalarla ortak fatura yok; enerji beslemesi de ortak değil.",
+  "independent_points": [
+    "Bağımsız elektrik tesisatı",
+    "Bağımsız su tesisatı",
+    "Bağımsız doğalgaz bağlantısı",
+    "Bağımsız altyapı bağlantıları"
+  ]
 }

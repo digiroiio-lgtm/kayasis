@@ -2,7 +2,7 @@
   "eyebrow": "Vier Ebenen, ein fließendes Ganzes",
   "h2": "Die Villen von innen: Untergeschoss, Erdgeschoss, Obergeschoss und Dachterrasse",
   "intro": "Jede Kayasis-Villa wurde von KAD Architect auf vier Ebenen geplant und lässt Raum für ganz unterschiedliche Lebensweisen. Die Übergänge zwischen den Räumen, die Wege durch das Haus und die Privatsphäre jedes Zimmers wurden im Detail durchdacht. So entsteht ein komfortables Zuhause mit warmem Charakter.",
-  "overview_sentence": "Jede Villa erstreckt sich über vier Ebenen – Untergeschoss, Erdgeschoss, Obergeschoss und eine verglaste Dachterrasse – mit angelegtem Garten und Infinity-Pool.",
+  "overview_sentence": "Jede Villa erstreckt sich über vier Ebenen – Untergeschoss, Erdgeschoss, Obergeschoss und eine verglaste Dachterrasse – mit angelegtem Garten, Infinity-Pool, privatem Parkplatz und eigenen, unabhängigen Versorgungsanschlüssen.",
   "cards": [
     {
       "id": "garden",
@@ -56,11 +56,13 @@
     },
     {
       "id": "privacy",
-      "title": "Privatsphäre von Anfang an",
-      "text": "Details, die jede Villa vor den Blicken der Nachbarn schützen.",
+      "title": "Privatsphäre, Ankunft und Parken",
+      "text": "Details, die jede Villa vor den Blicken der Nachbarn schützen – von den Balkonen bis zur Einfahrt.",
       "points": [
         "Vertikale Holzlamellen an den Balkonen",
-        "Automatisch öffnende und schließende Rollläden",
+        "Automatische Rollläden, per Schalter oder Fernbedienung bedienbar",
+        "Automatisches Garagentor mit Fernbedienung",
+        "Privater Parkplatz für die Villa",
         "Hochwertige Materialien im ganzen Haus"
       ]
     }
@@ -69,11 +71,19 @@
   "spec_note": "Eine Baubeschreibung mit Materialinformationen, einschließlich der verwendeten Marken, erhalten Sie auf Anfrage.",
   "topic_specs": "Baubeschreibung und Materialien",
   "faq_q": "Was umfasst jede Villa?",
-  "faq_a": "Jede der zehn Villen erstreckt sich über vier Ebenen: ein flexibles Untergeschoss für Stauraum oder Hobbys; ein Erdgeschoss mit Garderobe im Eingangsbereich, zum Wohnbereich offener Küche und Galerie mit doppelter Raumhöhe, das sich zur Terrasse und zum Infinity-Pool öffnet; ein Obergeschoss mit Hauptschlafzimmer samt begehbarem Ankleideraum und weiteren Schlafzimmern; sowie eine große, verglaste Dachterrasse. Holzlamellen an den Balkonen und automatische Rollläden sorgen für zusätzliche Privatsphäre. Eine Baubeschreibung erhalten Sie auf Anfrage.",
+  "faq_a": "Jede der zehn Villen erstreckt sich über vier Ebenen: ein flexibles Untergeschoss für Stauraum oder Hobbys; ein Erdgeschoss mit Garderobe im Eingangsbereich, zum Wohnbereich offener Küche und Galerie mit doppelter Raumhöhe, das sich zur Terrasse und zum Infinity-Pool öffnet; ein Obergeschoss mit Hauptschlafzimmer samt begehbarem Ankleideraum und weiteren Schlafzimmern; sowie eine große, verglaste Dachterrasse. Holzlamellen an den Balkonen, automatische Rollläden mit Bedienung per Schalter oder Fernbedienung, ein Garagentor mit Fernbedienung und ein privater Parkplatz sorgen für zusätzliche Privatsphäre. Jede Villa verfügt über eigene Anschlüsse für Strom, Wasser, Erdgas und Infrastruktur – ohne gemeinsame Rechnungen mit den Nachbarn. Eine Baubeschreibung erhalten Sie auf Anfrage.",
   "gallery_categories": {
     "exterior": "Außen",
     "garden": "Garten und Pool",
     "interior": "Innenräume",
     "terrace": "Terrasse"
-  }
+  },
+  "independent_title": "Ein vollständig unabhängiges Zuhause",
+  "independent_text": "Jede Villa hat ihre eigenen Versorgungsanschlüsse. Es gibt keine gemeinsamen Rechnungen und keine gemeinsame Energieversorgung mit den Nachbarvillen.",
+  "independent_points": [
+    "Eigene Elektroinstallation",
+    "Eigene Wasserversorgung",
+    "Eigener Erdgasanschluss",
+    "Eigene Infrastrukturanschlüsse"
+  ]
 }
