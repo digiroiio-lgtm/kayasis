@@ -5,35 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kayasis Villas | Döşemealtı, Antalya</title>
 <style>
-:root{color-scheme:light;--paper:#f4efe4;--ink:#212820;--earth:#773d2c;--line:#c8bcaa}
+:root {
+  color-scheme: light;
+  --brand-1: #8c7e6d;
+  --brand-2: #c8b89a;
+  --brand-3: #3b82f6;
+  --brand-4: #ddd0bc;
+  --paper: var(--brand-4);
+  --ink: #211e1a;
+  --line: var(--brand-1);
+  --sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--sans)}
 a{color:inherit}
 header,main,footer{width:min(1160px,92%);margin:auto}
 header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
 header,footer{padding:1.4rem 0;border-bottom:1px solid var(--line)}
-.brand{font:1.8rem Georgia,serif;text-decoration:none}
+.brand{font:600 1.6rem var(--sans);letter-spacing:-.06em;text-decoration:none}
 nav a{font-size:.9rem;text-underline-offset:.25em}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;background:#25362b;color:var(--paper);margin:2rem 0 4rem;overflow:hidden}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;background:var(--brand-2);color:var(--ink);margin:2rem 0 4rem;overflow:hidden}
 .hero-copy{padding:clamp(1.6rem,6vw,5rem)}
-h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.05;margin:.35em 0}
+h1,h2,h3{font-family:inherit;letter-spacing:-.045em;font-weight:normal;line-height:1.05;margin:.35em 0}
 h1{font-size:clamp(3rem,7vw,6.6rem)}
 h2{font-size:clamp(2rem,4vw,3.7rem)}
 h3{font-size:2rem}
 .eyebrow{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase}
-.cta{display:inline-block;margin-top:1rem;padding:.75rem 1rem;background:var(--paper);color:var(--ink);text-decoration:none}
-.art{min-height:300px;background:linear-gradient(155deg,transparent 50%,#0003 50%),repeating-linear-gradient(90deg,#a87553 0 20px,#c3926f 20px 40px);display:grid;place-items:center;padding:2rem}
-.art span{background:#25362b;color:var(--paper);padding:.4rem .8rem}
+.cta{display:inline-block;margin-top:1rem;padding:.75rem 1rem;background:var(--brand-3);color:#101318;font-weight:650;text-decoration:none}
 section{margin-bottom:4rem;scroll-margin-top:1rem}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
 article{border:1px solid var(--line);padding:1.5rem}
 details{margin-top:1rem}
-summary{cursor:pointer;color:var(--earth);font-weight:650}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
 .villas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem}
 .villas li{border:1px solid var(--line);padding:.8rem .5rem;text-align:center}
 footer{border-top:1px solid var(--line);border-bottom:0}
-@media(max-width:640px){.hero,.cards{grid-template-columns:1fr}.art{min-height:160px}.villas{grid-template-columns:repeat(2,1fr)}}
-.cover{width:100%;height:100%;min-height:300px;object-fit:cover}.gallery{margin:0}.gallery img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#25362b;display:block}.controls{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.controls button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:.6rem 1rem;cursor:pointer}footer a{padding:.4em}
+@media(max-width:640px){.hero,.cards{grid-template-columns:1fr}.villas{grid-template-columns:repeat(2,1fr)}}
+.cover{width:100%;height:100%;min-height:300px;object-fit:cover}.gallery{margin:0}.gallery img{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--brand-2);display:block}.controls{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.controls button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:.6rem 1rem;cursor:pointer}footer a{padding:.4em}
+article { background:var(--brand-2); border:0; border-top:3px solid var(--brand-1); }
+:focus-visible { outline:3px solid var(--brand-3); outline-offset:4px; }
+.controls button:hover { background:var(--brand-2); }
 </style>
 </head>
 <body>
