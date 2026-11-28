@@ -69,3 +69,9 @@ enquiry.addEventListener('submit', event => {
     + encodeURIComponent('Kayasis Villas | ' + topic + (values.get('villa_no') ? ' | ' + copy.villa + ' ' + values.get('villa_no') : ''))
     + '&body=' + encodeURIComponent(body);
 });
+
+// Links from the location guide can preselect the enquiry topic (?topic=viewing).
+const preset = new URLSearchParams(window.location.search).get('topic');
+if (preset && [...enquiry.elements.topic.options].some(option => option.value === preset)) {
+  enquiry.elements.topic.value = preset;
+}

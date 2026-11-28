@@ -1,4 +1,4 @@
-"""Build the six static landing pages, SEO links and sitemap.
+"""Build the localized landing pages, location guides, SEO links and sitemap.
 
 Run python3 scripts/build-locales.py from the repository.
 The public origin is configured in locales/config.json.
@@ -294,6 +294,124 @@ def faq_schema(msg):
     body = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     return f'<script type="application/ld+json">{body}</script>'
 
+# ---------------------------------------------------------------------------
+# Location guide: one page per language with the full, categorised FAQ.
+# Content lives in locales/guide/<code>.json; answers never carry distances,
+# which are only published once measured from the villas.
+# ---------------------------------------------------------------------------
+GUIDE_LINKS = {"konum", "villa-tipleri", "villalar", "galeri", "bolge", "iletisim"}
+SLUGS = {item["code"]: item["guideSlug"] for item in LOCALES}
+STYLE = re.search(r"<style>(.*?)</style>", SOURCE, re.S)[1]
+GUIDE_CSS = (
+    ".guide-head{display:flex;align-items:center;justify-content:space-between;gap:25px;width:88%;margin:auto;padding:28px 0;border-bottom:1px solid var(--line)}"
+    ".guide-head .brand{text-decoration:none;font-size:18px;letter-spacing:.3em}"
+    ".guide{width:min(980px,88%);margin:60px auto 0}.crumbs{font-size:11px;letter-spacing:.04em;margin-bottom:40px}.crumbs a{color:#62695e}"
+    ".guide h1{font-size:clamp(2.6rem,5.5vw,5rem);margin:10px 0 26px}.guide .lead{font-size:17px;max-width:62ch;color:#4b5348}"
+    ".toc{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 70px}.toc a{border:1px solid var(--line);padding:9px 16px;font-size:12px;text-decoration:none}.toc a:hover{background:var(--sand)}"
+    ".guide section{margin-bottom:70px}.guide section>h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin:0 0 8px}.guide section>p{color:#62695e;margin-bottom:22px}"
+    ".qa{border-bottom:1px solid var(--line)}.qa:first-of-type{border-top:1px solid var(--line)}.qa summary{list-style:none;cursor:pointer;padding:20px 34px 20px 0;position:relative}"
+    ".qa summary::-webkit-details-marker{display:none}.qa summary:after{content:\"+\";position:absolute;right:4px;top:20px;font:22px var(--sans)}.qa[open] summary:after{content:\"\\2013\"}"
+    ".qa h3{font-size:20px;line-height:1.35;letter-spacing:-.01em;margin:0}.qa p{margin:0 0 14px;max-width:66ch;color:#4b5348}.qa .more{display:inline-block;margin-bottom:22px;font-size:12px}"
+    ".guide .plan-visit{margin:30px 0 80px}.guide footer{width:100%}"
+    "@media(max-width:700px){.guide{margin-top:35px}.qa h3{font-size:17px}.guide .plan-visit{padding:28px}}"
+)
+
+def guide_path(code):
+    return page_path(code) + SLUGS[code] + "/"
+
+def guide_language_menu(code, msg):
+    links = "".join(
+        f'<a href="{guide_path(item["code"])}" lang="{item["code"]}" hreflang="{item["code"]}"'
+        + (' aria-current="page"' if item["code"] == code else "")
+        + f'>{html.escape(item["label"])}</a>'
+        for item in LOCALES
+    )
+    return (
+        f'<details class="language-picker"><summary>{code.upper()}</summary>'
+        f'<nav aria-label="{escape(msg["languages"])}">{links}</nav></details>'
+    )
+
+def build_guide(code, msg, guide):
+    home = page_path(code)
+    sections = []
+    faq_entities = []
+    for category in guide["categories"]:
+        items = []
+        for item in category["items"]:
+            more = ""
+            if item.get("link"):
+                if item["link"] not in GUIDE_LINKS:
+                    raise ValueError(f"Unknown guide link {item['link']} ({code})")
+                more = f'<a class="more" href="{home}#{item["link"]}">{escape(guide["link_labels"][item["link"]])} →</a>'
+            items.append(
+                f'<details class="qa"><summary><h3>{escape(item["q"])}</h3></summary>'
+                f'<p>{escape(item["a"])}</p>{more}</details>'
+            )
+            faq_entities.append({"@type": "Question", "name": item["q"],
+                                 "acceptedAnswer": {"@type": "Answer", "text": item["a"]}})
+        sections.append(
+            f'<section id="{category["id"]}" aria-labelledby="h-{category["id"]}">'
+            f'<h2 id="h-{category["id"]}">{escape(category["title"])}</h2><p>{escape(category["intro"])}</p>'
+            + "".join(items) + "</section>"
+        )
+    toc = "".join(f'<a href="#{c["id"]}">{escape(c["title"])}</a>' for c in guide["categories"])
+    url = ORIGIN + guide_path(code)
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": guide["h1"], "url": url,
+         "inLanguage": code, "description": guide["meta_description"],
+         "about": {"@type": "Place", "name": "Döşemealtı, Antalya",
+                   "address": {"@type": "PostalAddress", "addressLocality": "Döşemealtı",
+                               "addressRegion": "Antalya", "addressCountry": "TR"}}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": guide["breadcrumb_home"], "item": absolute(code)},
+            {"@type": "ListItem", "position": 2, "name": guide["breadcrumb_guide"], "item": url}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_entities},
+    ]
+    head_links = [f'<link rel="canonical" href="{url}">']
+    head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + guide_path(i["code"])}">' for i in LOCALES]
+    head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + guide_path(DEFAULT)}">')
+    ld = "".join(
+        '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        for x in schema
+    )
+    return (
+        f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
+        '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
+        f'<meta content="{escape(guide["meta_description"])}" name="description"/>\n'
+        f'<title>{escape(guide["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}</style>\n'
+        + "\n".join(head_links) + "\n" + ld + "\n</head>\n<body>\n"
+        f'<header class="guide-head"><a class="brand" href="{home}">KAYASIS</a>'
+        f'<div class="language-switch">{guide_language_menu(code, msg)}</div></header>\n'
+        f'<main class="guide"><nav aria-label="Breadcrumb" class="crumbs"><a href="{home}">{escape(guide["breadcrumb_home"])}</a> / '
+        f'<span aria-current="page">{escape(guide["breadcrumb_guide"])}</span></nav>'
+        f'<p class="eyebrow">{escape(guide["updated"])}</p><h1>{escape(guide["h1"])}</h1>'
+        f'<p class="lead">{escape(guide["intro"])}</p><p class="note">{escape(guide["distance_note"])}</p>'
+        f'<nav aria-label="{escape(guide["on_this_page"])}" class="toc">{toc}</nav>'
+        + "".join(sections)
+        + f'<div class="plan-visit"><div><h3>{escape(guide["cta_heading"])}</h3><p>{escape(guide["cta_text"])}</p></div>'
+        f'<div class="visit-actions"><a class="cta visit" href="{home}?topic=viewing#iletisim">{escape(guide["cta_button"])}</a>'
+        f'{whatsapp_cta(msg)}</div></div></main>\n'
+        f'<footer><span>Kayasis Villas</span><a href="{home}">{escape(guide["back_home"])}</a></footer>\n</body>\n</html>\n'
+    )
+
+GUIDE_REFERENCE = json.loads((ROOT / "locales/guide/en.json").read_text())
+def check_guide(code, guide):
+    if guide.keys() != GUIDE_REFERENCE.keys() or guide["link_labels"].keys() != GUIDE_REFERENCE["link_labels"].keys():
+        raise ValueError(f"Guide keys differ: {code}")
+    shape = lambda g: [(c["id"], [i.get("link") for i in c["items"]]) for c in g["categories"]]
+    if shape(guide) != shape(GUIDE_REFERENCE):
+        raise ValueError(f"Guide structure differs from English: {code}")
+    texts = [guide[k] for k in guide if isinstance(guide[k], str)]
+    texts += [t for c in guide["categories"] for t in [c["title"], c["intro"]] + [x for i in c["items"] for x in (i["q"], i["a"])]]
+    if any(not t.strip() for t in texts):
+        raise ValueError(f"Empty guide text: {code}")
+
+guides = {}
+for locale in LOCALES:
+    code = locale["code"]
+    guides[code] = json.loads((ROOT / f"locales/guide/{code}.json").read_text())
+    check_guide(code, guides[code])
+
 catalogues = {}
 for locale in LOCALES:
     code = locale["code"]
@@ -340,6 +458,7 @@ for locale in LOCALES:
     page = page.replace("@@VILLA_OPTIONS@@", "".join(
         f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
     ))
+    page = page.replace("@@GUIDE_LINK@@", f'<a class="guide-link" href="{guide_path(code)}">{escape(guides[code]["home_link_label"])}</a>')
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
     page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages)]))
@@ -352,6 +471,9 @@ for locale in LOCALES:
     target = ROOT / page_path(code).strip("/") if code != DEFAULT else ROOT
     target.mkdir(exist_ok=True)
     (target / "index.html").write_text(page, encoding="utf-8")
+    guide_dir = ROOT / guide_path(code).strip("/")
+    guide_dir.mkdir(parents=True, exist_ok=True)
+    (guide_dir / "index.html").write_text(build_guide(code, messages, guides[code]), encoding="utf-8")
 
 # The legacy Turkish address is served by a permanent redirect in Vercel.
 legacy = ROOT / DEFAULT / "index.html"
@@ -365,19 +487,20 @@ XHTML = "http://www.w3.org/1999/xhtml"
 ET.register_namespace("", SITEMAP)
 ET.register_namespace("xhtml", XHTML)
 urlset = ET.Element(f"{{{SITEMAP}}}urlset")
-for locale in LOCALES:
-    item = ET.SubElement(urlset, f"{{{SITEMAP}}}url")
-    ET.SubElement(item, f"{{{SITEMAP}}}loc").text = absolute(locale["code"])
-    for alternate in LOCALES + [{"code": "x-default"}]:
-        alt_code = alternate["code"]
-        ET.SubElement(item, f"{{{XHTML}}}link", {
-            "rel": "alternate",
-            "hreflang": alt_code,
-            "href": absolute(DEFAULT if alt_code == "x-default" else alt_code),
-        })
+for url_of in (absolute, lambda c: ORIGIN + guide_path(c)):
+    for locale in LOCALES:
+        item = ET.SubElement(urlset, f"{{{SITEMAP}}}url")
+        ET.SubElement(item, f"{{{SITEMAP}}}loc").text = url_of(locale["code"])
+        for alternate in LOCALES + [{"code": "x-default"}]:
+            alt_code = alternate["code"]
+            ET.SubElement(item, f"{{{XHTML}}}link", {
+                "rel": "alternate",
+                "hreflang": alt_code,
+                "href": url_of(DEFAULT if alt_code == "x-default" else alt_code),
+            })
 ET.indent(urlset)
 (ROOT / "sitemap.xml").write_bytes(ET.tostring(urlset, encoding="utf-8", xml_declaration=True))
 (ROOT / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\nDisallow: /locales/\nDisallow: /scripts/\n\nSitemap: {ORIGIN}/sitemap.xml\n"
 )
-print(f"Built {len(LOCALES)} localized landing pages.")
+print(f"Built {len(LOCALES)} localized landing pages and {len(LOCALES)} location guides.")

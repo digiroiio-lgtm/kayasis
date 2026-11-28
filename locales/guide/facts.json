@@ -1,0 +1,22 @@
+{
+  "_note": "İç kullanım: konum rehberi ve SSS cevaplarındaki her bilginin kaynağı ve son doğrulama tarihi. Sitede gösterilmez. Bir bilgi değişirse önce burayı, sonra locales/guide/*.json ve locales/*.json içindeki ilgili cevapları güncelleyin. status: operational | under_construction | approved | environmental_assessment | planned | proposed | cancelled.",
+  "facts": [
+    {"id": "district_population_2024", "value": "Döşemealtı 90.572 kişi (2024)", "status": "operational", "source": "https://kureansiklopedi.com/tr/detay/dosemealti-ilce-5a6df", "source_note": "TÜİK ADNKS 2024'e dayanıyor; 2025 ilçe verisi TÜİK'ten doğrulanınca güncellenmeli", "verified": "2026-11-28"},
+    {"id": "altinkale_population", "value": "Altınkale 5.712 (2021) → 8.854 (2024)", "status": "operational", "source": "https://tr.wikipedia.org/wiki/Alt%C4%B1nkale ; https://www.wikidata.org/wiki/Q109960928", "verified": "2026-11-28"},
+    {"id": "asat_investment", "value": "ASAT 2019–2026: ~2,48 milyar TL; ~509 km içme suyu, ~143 km kanalizasyon hattı", "status": "operational", "source": "https://www.milliyet.com.tr/yerel-haberler/antalya/asattan-dosemealtina-2-4-milyar-tllik-yatiri-7567445 ; https://www.haberantalya.com/asattan-dosemealtina-7-yilda-24-milyar-tllik-yatirim-destegi/526981", "verified": "2026-11-28"},
+    {"id": "altinkale_mall", "value": "Altınkale AVM: ~70.000 m² inşaat alanı, 90 mağaza, ÇED dosyası Kasım 2026; onay yok, açılış tarihi yok", "status": "environmental_assessment", "source": "https://www.antalyakorfez.com/dosemealtinda-70-bin-metrekarelik-dev-avm-projesi ; https://n24.com.tr/kisa-kisa/antalya-dosemealtinda-2855-milyar-tllik-avm-plani", "verified": "2026-11-28"},
+    {"id": "da6_bus_lines", "value": "DA6 ve DA6A hatları 3 Mart 2026'dan beri; OSB, devlet hastanesi, üniversite", "status": "operational", "source": "https://www.antalyakorfez.com/dosemealtinda-yeni-ring-hatti-hizmette-da6-ve-da6a-ilceye-ulasimi-kolaylastiracak", "verified": "2026-11-28"},
+    {"id": "toplum_koleji_ib", "value": "Özel Antalya Toplum Koleji: IB okulu (15 Mart 2021'den beri), K-12, uluslararası öğrenciler", "status": "operational", "source": "https://ibo.org/school/061620/ ; https://www.doris.school/schools/turkey/antalya-toplum-koleji", "verified": "2026-11-28"},
+    {"id": "dosemealti_state_hospital", "value": "Döşemealtı Devlet Hastanesi, Çıplaklı", "status": "operational", "source": "https://dosemealtidh.saglik.gov.tr/TR-1164522/iletisim.html", "verified": "2026-11-28"},
+    {"id": "termessos_hospital", "value": "Özel Termessos Hastanesi, Yeniköy, Döşemealtı", "status": "operational", "source": "https://www.doktortakvimi.com/klinikler/dosemealti/4", "verified": "2026-11-28"},
+    {"id": "antalya_city_hospital", "value": "Antalya Şehir Hastanesi, 1.500 yatak", "status": "operational", "source": "https://sygm.saglik.gov.tr/TR-102746/antalyaya-saglikta-dev-yatirim-1500-yatak-kapasiteli-sehir-hastanesi-hizmete-acildi.html", "verified": "2026-11-28"},
+    {"id": "pharmacies", "value": "Altınkale ve Yeşilbayır'da eczaneler; nöbet listesi Antalya Eczacı Odası", "status": "operational", "source": "https://www.politikam.com/antalya-dosemealti-nobetci-eczaneler", "verified": "2026-11-28"},
+    {"id": "foreign_purchase", "value": "Karşılıklılık şartı 2012'de (6302 sayılı Kanun) kaldırıldı; uyruk, askerî/güvenlik bölgesi ve alan sınırları uygulanabilir", "status": "operational", "source": "https://www.ktb.gov.tr/EN-120421/acquirement-of-property-in-turkiye.html ; https://invest.gov.tr/en/InvestmentGuide/Pages/acquiring-property-and-citizenship.aspx", "source_note": "Hukuki cevap; yayından önce avukat/TKGM ile teyit önerilir", "verified": "2026-11-28"}
+  ],
+  "not_published_unverified": [
+    "Döşemealtı 2025 nüfusu 97.121 ve 2020–2025 %40 artış: TÜİK kaynağında bulunamadı",
+    "Bahçeşehir Koleji Parkorman Kampüsü ve Yeryüzü Koleji (Döşemealtı): doğrulanamadı",
+    "Tahtakale Spot / Migros Yeşilbayır, Flora Park: doğrulanamadı",
+    "Antalya Otogarı'ndan tramvay bağlantısı: genel bilgi, kaynakla teyit edilmeli"
+  ]
+}

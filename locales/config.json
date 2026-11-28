@@ -4,27 +4,33 @@
   "locales": [
     {
       "code": "tr",
-      "label": "Türkçe"
+      "label": "Türkçe",
+      "guideSlug": "konum-rehberi"
     },
     {
       "code": "en",
-      "label": "English"
+      "label": "English",
+      "guideSlug": "location-guide"
     },
     {
       "code": "de",
-      "label": "Deutsch"
+      "label": "Deutsch",
+      "guideSlug": "lage-ratgeber"
     },
     {
       "code": "fr",
-      "label": "Français"
+      "label": "Français",
+      "guideSlug": "guide-du-quartier"
     },
     {
       "code": "pl",
-      "label": "Polski"
+      "label": "Polski",
+      "guideSlug": "przewodnik-po-okolicy"
     },
     {
       "code": "nl",
-      "label": "Nederlands"
+      "label": "Nederlands",
+      "guideSlug": "locatiegids"
     }
   ]
 }
