@@ -281,7 +281,7 @@ def whatsapp_cta(msg):
     digits = re.sub(r"\D", "", number)
     return f'<a class="cta ghost" href="https://wa.me/{digits}">{escape(msg["whatsapp_cta"])}</a>'
 
-def faq_schema(msg):
+def faq_schema(msg, extra=None):
     data = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -289,7 +289,7 @@ def faq_schema(msg):
             {"@type": "Question", "name": msg[f"faq_q{i}"],
              "acceptedAnswer": {"@type": "Answer", "text": msg[f"faq_a{i}"]}}
             for i in range(1, 9)
-        ],
+        ] + ([{"@type": "Question", "name": extra[0], "acceptedAnswer": {"@type": "Answer", "text": extra[1]}}] if extra else []),
     }
     body = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     return f'<script type="application/ld+json">{body}</script>'
@@ -479,7 +479,7 @@ def build_partner(code, msg, p):
         f'<label>{escape(p["f_markets"])}<input name="markets" required maxlength="160" placeholder="{escape(p["f_markets_hint"])}"/></label>'
         f'<label>{escape(p["f_focus"])}<select name="focus">{opt("villas","o_focus_villas")}{opt("residences","o_focus_residences")}{opt("investment","o_focus_investment")}</select></label>'
         f'<label>{escape(p["f_experience"])}<select name="experience">{opt("none","o_exp_none")}{opt("short","o_exp_short")}{opt("long","o_exp_long")}</select></label>'
-        f'<label class="wide">{escape(p["f_interest"])}<select name="interest">{opt("cobroker","o_int_cobroker")}{opt("referral","o_int_referral")}{opt("buyer","o_int_buyer")}{opt("info","o_int_info")}</select></label>'
+        f'<label class="wide">{escape(p["f_interest"])}<select name="interest">{opt("cobroker","o_int_cobroker")}{opt("referral","o_int_referral")}{opt("buyer","o_int_buyer")}<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>{opt("info","o_int_info")}</select></label>'
         f'<label class="wide">{escape(p["f_message"])}<textarea name="message" rows="4" maxlength="1200"></textarea></label>'
         f'<div class="wide"><button class="cta" type="submit">{escape(msg["partner_submit"])}</button><p class="note">{escape(msg["email_help"])}</p>'
         f'<p class="form-privacy">{escape(msg["form_privacy"])}</p><p aria-live="polite" class="form-status" role="status"></p></div>'
@@ -622,6 +622,47 @@ def build_buying(code, msg, data):
         + footer(code, partners[code]["footer"], False) + "\n</body>\n</html>\n"
     )
 
+# ---------------------------------------------------------------------------
+# Inside the villas: floor-by-floor features shared by all ten villas.
+# Content lives in locales/interior/<code>.json.
+# ---------------------------------------------------------------------------
+INTERIOR = {item["code"]: json.loads((ROOT / f"locales/interior/{item['code']}.json").read_text()) for item in LOCALES}
+for _code, _i in INTERIOR.items():
+    _ref = INTERIOR["en"]
+    if (_i.keys() != _ref.keys() or [c["id"] for c in _i["cards"]] != [c["id"] for c in _ref["cards"]]
+            or any(len(x["points"]) != len(y["points"]) for x, y in zip(_i["cards"], _ref["cards"]))
+            or _i["gallery_categories"].keys() != _ref["gallery_categories"].keys()):
+        raise ValueError(f"Interior content differs from English: {_code}")
+ROOM_PHOTOS = {"garden": "avlu", "privacy": "balkon"}
+GALLERY = DATA["gallery"]["photos"]
+for _shot in GALLERY:
+    if _shot["category"] not in INTERIOR["en"]["gallery_categories"] or _shot["alt"] not in REFERENCE:
+        raise ValueError(f"Invalid gallery entry: {_shot['photo']}")
+
+def interior_section(code, msg):
+    data = INTERIOR[code]
+    cards = []
+    for card in data["cards"]:
+        photo = ROOM_PHOTOS.get(card["id"])
+        img = (f'<img alt="" decoding="async" loading="lazy" height="1200" width="1600" sizes="(max-width:700px) 90vw, 30vw" '
+               f'src="/images/{photo}-640.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>') if photo else ""
+        cards.append(
+            f'<article>{img}<h3>{escape(card["title"])}</h3><p>{escape(card["text"])}</p>'
+            '<ul>' + "".join(f"<li>{escape(x)}</li>" for x in card["points"]) + "</ul></article>"
+        )
+    return (
+        '<section class="interior" id="villa-ici" aria-labelledby="h-villa-ici"><div class="head">'
+        f'<div><p class="eyebrow">{escape(data["eyebrow"])}</p><h2 id="h-villa-ici">{escape(data["h2"])}</h2></div>'
+        f'<div><p>{escape(data["intro"])}</p></div></div><div class="room-grid">{"".join(cards)}</div>'
+        f'<div class="spec-request"><p>{escape(data["spec_note"])}</p>'
+        f'<a class="cta" data-topic="specs" href="#iletisim">{escape(data["spec_cta"])}</a></div></section>'
+    )
+
+def gallery_data(code, msg):
+    data = {"photos": [{"name": g["photo"], "alt": msg[g["alt"]], "category": g["category"]} for g in GALLERY],
+            "categories": INTERIOR[code]["gallery_categories"]}
+    return '<script id="gallery-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+
 guides = {}
 for locale in LOCALES:
     code = locale["code"]
@@ -651,6 +692,10 @@ for locale in LOCALES:
     ]
     links.append(f'<link rel="alternate" hreflang="x-default" href="{absolute(DEFAULT)}">')
     language_menu = sub_language_menu(code, messages, page_path)
+    page = page.replace("@@INTERIOR@@", interior_section(code, messages))
+    page = page.replace("@@OVERVIEW_SENTENCE@@", f'<p>{escape(INTERIOR[code]["overview_sentence"])}</p>')
+    page = page.replace("@@SPECS_OPTION@@", f'<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>')
+    page = page.replace("@@EXTRA_FAQ@@", f'<details><summary>{escape(INTERIOR[code]["faq_q"])}</summary><p>{escape(INTERIOR[code]["faq_a"])}</p></details>')
     page = page.replace("@@H1_KEYWORD@@", f'<span class="h1-key">{escape(messages["h1_keyword"])}</span>' if messages.get("h1_keyword") else "")
     page = page.replace("@@TYPE_COMPARISON@@", type_comparison(messages, code))
     page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
@@ -670,7 +715,8 @@ for locale in LOCALES:
     page = page.replace("@@FOOTER_CSS@@", FOOTER_CSS)
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
-    page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages)]))
+    page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages, (INTERIOR[code]["faq_q"], INTERIOR[code]["faq_a"]))]))
+    page = page.replace('<script id="page-copy"', gallery_data(code, messages) + '<script id="page-copy"')
     page = page.replace(
         "@@PAGE_COPY@@",
         json.dumps(messages, ensure_ascii=False).replace("<", "\\u003c"),

@@ -1,13 +1,8 @@
 'use strict';
 
 const copy = JSON.parse(document.getElementById('page-copy').textContent);
-const images = [
-  { name: 'avlu', alt: copy.alt_courtyard },
-  { name: 'yerlesim', alt: copy.alt_gardens },
-  { name: 'balkon', alt: copy.alt_neighbours },
-  { name: 'panorama', alt: copy.alt_region },
-  { name: 'cephe', alt: copy.alt_facade }
-];
+const galleryData = JSON.parse(document.getElementById('gallery-data').textContent);
+let images = galleryData.photos;
 let active = 0;
 
 function changeImage(step) {
@@ -22,6 +17,31 @@ function changeImage(step) {
 
 document.getElementById('prev').addEventListener('click', () => changeImage(-1));
 document.getElementById('next').addEventListener('click', () => changeImage(1));
+
+// Category buttons appear once photos exist in at least two categories.
+const used = [...new Set(galleryData.photos.map(photo => photo.category))];
+if (used.length > 1) {
+  const tabs = document.getElementById('gallery-tabs');
+  const show = category => {
+    images = category ? galleryData.photos.filter(photo => photo.category === category) : galleryData.photos;
+    active = -1;
+    changeImage(1);
+    tabs.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === (category || ''))));
+  };
+  const all = document.createElement('button');
+  all.type = 'button'; all.dataset.category = ''; all.textContent = copy.gallery; all.setAttribute('aria-pressed', 'true');
+  all.addEventListener('click', () => show(''));
+  tabs.append(all);
+  used.forEach(category => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.dataset.category = category;
+    button.textContent = galleryData.categories[category];
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => show(category));
+    tabs.append(button);
+  });
+  tabs.hidden = false;
+}
 
 const menus = document.querySelectorAll('.menu, .language-picker');
 menus.forEach(menu => {

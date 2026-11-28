@@ -234,5 +234,35 @@
   "neighborhood_gallery": {
     "_how": "Çevre galerisi en az 3 fotoğraf eklenince sitede görünür. Her kayıt: photo = images/ klasöründeki dosya adı kökü (images/<photo>-640.webp ve -1600.webp), place = konum rehberindeki yer anahtarı (konyaalti, kaleici, termessos...), credit = isteğe bağlı fotoğraf sahibi (düz metin, link değil). Yalnızca kullanma hakkınız olan fotoğrafları ekleyin.",
     "photos": []
+  },
+  "gallery": {
+    "_how": "Galerideki fotoğraflar. photo = images/<photo>-640.webp ve -1600.webp; alt = locales/<dil>.json içindeki açıklama anahtarı (yoksa eklenmeli); category = exterior | garden | interior | terrace. En az 2 kategoride fotoğraf olunca galerinin üstünde kategori düğmeleri çıkar.",
+    "photos": [
+      {
+        "photo": "avlu",
+        "alt": "alt_courtyard",
+        "category": "exterior"
+      },
+      {
+        "photo": "yerlesim",
+        "alt": "alt_gardens",
+        "category": "exterior"
+      },
+      {
+        "photo": "balkon",
+        "alt": "alt_neighbours",
+        "category": "exterior"
+      },
+      {
+        "photo": "panorama",
+        "alt": "alt_region",
+        "category": "exterior"
+      },
+      {
+        "photo": "cephe",
+        "alt": "alt_facade",
+        "category": "exterior"
+      }
+    ]
   }
 }
