@@ -215,6 +215,26 @@ def sales_contact(msg, code):
         return ""
     return f'<div class="sales-contact"><p class="eyebrow">{escape(msg["your_contact"])}</p><dl>{"".join(lines)}</dl></div>'
 
+def whatsapp_cta(msg):
+    number = DATA["sales"]["whatsapp"]
+    if not number:
+        return ""
+    digits = re.sub(r"\D", "", number)
+    return f'<a class="cta ghost" href="https://wa.me/{digits}">{escape(msg["whatsapp_cta"])}</a>'
+
+def faq_schema(msg):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": msg[f"faq_q{i}"],
+             "acceptedAnswer": {"@type": "Answer", "text": msg[f"faq_a{i}"]}}
+            for i in range(1, 9)
+        ],
+    }
+    body = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{body}</script>'
+
 catalogues = {}
 for locale in LOCALES:
     code = locale["code"]
@@ -253,13 +273,14 @@ for locale in LOCALES:
     page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
     page = page.replace("@@DELIVERY@@", delivery(messages, code))
     page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
+    page = page.replace("@@WHATSAPP_CTA@@", whatsapp_cta(messages))
     page = page.replace("@@SALES_CONTACT@@", sales_contact(messages, code))
     page = page.replace("@@VILLA_OPTIONS@@", "".join(
         f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
     ))
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
-    page = page.replace("@@SEO@@", "\n".join(links))
+    page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages)]))
     page = page.replace(
         "@@PAGE_COPY@@",
         json.dumps(messages, ensure_ascii=False).replace("<", "\\u003c"),
