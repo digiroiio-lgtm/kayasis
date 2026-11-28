@@ -357,7 +357,7 @@ def partner_path(code):
 
 FOOTER_CSS = (
     ".site-footer{display:block;width:88%;margin:auto;border-top:1px solid var(--line);padding:50px 0 34px;font-size:12px}"
-    ".site-footer .cols{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:40px}.site-footer h2{font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}"
+    ".site-footer .cols{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:40px}.site-footer .f-head{font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}"
     ".site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{margin:0 0 9px}.site-footer a{text-decoration:none}.site-footer a:hover{text-decoration:underline}"
     ".site-footer .b2b{background:var(--sand);padding:24px}.site-footer .b2b p{color:#4b5348;margin:0 0 14px;max-width:44ch}.site-footer .b2b a{font-weight:600}"
     ".site-footer .base{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:#62695e;font-size:11px}"
@@ -369,14 +369,14 @@ def footer(code, fmsg, on_home):
     link = lambda anchor, label: f'<li><a href="{home}#{anchor}">{escape(label)}</a></li>'
     return (
         '<footer class="site-footer"><div class="cols">'
-        f'<nav aria-label="{escape(fmsg["col_project"])}"><h2>{escape(fmsg["col_project"])}</h2><ul>'
+        f'<nav aria-label="{escape(fmsg["col_project"])}"><p class="f-head">{escape(fmsg["col_project"])}</p><ul>'
         + link("mimari", fmsg["architecture"]) + link("villa-tipleri", fmsg["villa_types"])
         + link("villalar", fmsg["villas"]) + link("galeri", fmsg["gallery"]) + "</ul></nav>"
-        f'<nav aria-label="{escape(fmsg["col_info"])}"><h2>{escape(fmsg["col_info"])}</h2><ul>'
+        f'<nav aria-label="{escape(fmsg["col_info"])}"><p class="f-head">{escape(fmsg["col_info"])}</p><ul>'
         f'<li><a href="{guide_path(code)}">{escape(fmsg["location_guide"])}</a></li>'
         + link("sss", fmsg["faq"]) + link("iletisim", fmsg["contact"])
         + f'<li><a href="https://www.kadarchitect.com/portfolio/kayasis-villas/">{escape(fmsg["architect"])}</a></li></ul></nav>'
-        f'<div class="b2b"><h2>{escape(fmsg["col_b2b"])}</h2><p>{escape(fmsg["b2b_text"])}</p>'
+        f'<div class="b2b"><p class="f-head">{escape(fmsg["col_b2b"])}</p><p>{escape(fmsg["b2b_text"])}</p>'
         f'<a href="{partner_path(code)}">{escape(fmsg["b2b_link"])}</a></div>'
         '</div><div class="base"><span>© 2026 Kayasis Villas</span>'
         f'<a href="#top">{escape(fmsg["back_to_top"])}</a></div></footer>'
@@ -550,11 +550,13 @@ for locale in LOCALES:
     guides[code] = json.loads((ROOT / f"locales/guide/{code}.json").read_text())
     check_guide(code, guides[code])
 
+OPTIONAL_KEYS = {"h1_keyword"}
 catalogues = {}
 for locale in LOCALES:
     code = locale["code"]
     messages = json.loads((ROOT / f"locales/{code}.json").read_text())
-    if messages.keys() != REFERENCE.keys() or any(
+    # Keys being rolled out English-first may be missing in other languages.
+    if (messages.keys() | OPTIONAL_KEYS) != (REFERENCE.keys() | OPTIONAL_KEYS) or any(
         not isinstance(value, str) or not value.strip() for value in messages.values()
     ):
         raise ValueError(f"Incomplete or mismatched catalogue: {code}")
@@ -571,6 +573,7 @@ for locale in LOCALES:
     ]
     links.append(f'<link rel="alternate" hreflang="x-default" href="{absolute(DEFAULT)}">')
     language_menu = sub_language_menu(code, messages, page_path)
+    page = page.replace("@@H1_KEYWORD@@", f'<span class="h1-key">{escape(messages["h1_keyword"])}</span>' if messages.get("h1_keyword") else "")
     page = page.replace("@@TYPE_COMPARISON@@", type_comparison(messages, code))
     page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
     page = page.replace("@@DELIVERY@@", delivery(messages, code))
