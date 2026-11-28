@@ -124,7 +124,6 @@
   "request_visit_location": "Zapytaj o lokalizację wizyty",
   "location_private_note": "Dokładna lokalizacja jest przekazywana przy umawianiu wizyty.",
   "distance_airport": "Lotnisko Antalya",
-  "distance_city": "Centrum Antalyi",
   "your_contact": "Twój doradca",
   "sales_agency": "Biuro sprzedaży",
   "contact_person": "Kontakt",
@@ -132,5 +131,11 @@
   "spoken_languages": "Języki",
   "online_tour": "Wirtualna prezentacja wideo",
   "villa_number": "Numer willi",
-  "any_villa": "Dowolna willa"
+  "any_villa": "Dowolna willa",
+  "place_kaleici": "Kaleiçi (Stare Miasto)",
+  "place_lara": "Lara (Akra Hotel)",
+  "place_konyaalti": "Plaża Konyaaltı",
+  "drive_minutes": "≈ {n} min samochodem",
+  "distances_title": "Odległości samochodem",
+  "distances_note": "Najszybsza trasa wg Google Maps; czas zależy od ruchu."
 }

@@ -61,11 +61,6 @@ for code in DATA["sales"]["languages"]:
     if code not in LOCALE_LABELS:
         raise ValueError(f"Unknown sales language code: {code}")
 
-def number(value, code):
-    text = f"{value:,}"
-    separator = {"en": ","}.get(code, " " if code in {"fr", "pl"} else ".")
-    return text.replace(",", separator)
-
 def euros(value, code):
     return f"{number(value, code)} €" if code in {"fr", "pl"} else f"€{number(value, code)}"
 
@@ -148,13 +143,33 @@ def delivery(msg, code):
         f'<dl>{"".join(rows[2:])}</dl>'
     )
 
+PLACES = {"airport": "distance_airport", "kaleici": "place_kaleici", "lara": "place_lara", "konyaalti": "place_konyaalti"}
+for item in DATA["location"]["destinations"]:
+    if item["place"] not in PLACES:
+        raise ValueError(f"Unknown destination: {item['place']}")
+
+def number(value, code):
+    whole, _, decimals = f"{value:,}".partition(".")
+    separator = {"en": ","}.get(code, "\u00a0" if code in {"fr", "pl"} else ".")
+    point = "." if code == "en" else ","
+    return whole.replace(",", separator) + (point + decimals if decimals else "")
+
 def distances(msg, code):
-    known = [
-        row(msg[label], escape(f"{number(DATA['location'][key], code)} km"))
-        for label, key in [("distance_airport", "airport_km"), ("distance_city", "city_centre_km")]
-        if DATA["location"][key] is not None
+    rows = [
+        row(
+            msg[PLACES[item["place"]]],
+            escape(f"{number(item['km'], code)} km")
+            + (f'<small>{escape(msg["drive_minutes"].replace("{n}", str(item["minutes"])))}</small>' if item.get("minutes") else ""),
+        )
+        for item in DATA["location"]["destinations"]
+        if item.get("km") is not None
     ]
-    return f'<dl>{"".join(known)}</dl>' if known else ""
+    if not rows:
+        return ""
+    return (
+        f'<div class="distances"><p class="eyebrow">{escape(msg["distances_title"])}</p><dl>{"".join(rows)}</dl>'
+        f'<p class="note">{escape(msg["distances_note"])}</p></div>'
+    )
 
 def sales_contact(msg, code):
     sales = DATA["sales"]

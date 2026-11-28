@@ -124,7 +124,6 @@
   "request_visit_location": "Ziyaret konumunu isteyin",
   "location_private_note": "Projenin tam konumu ziyaret planlandığında paylaşılır.",
   "distance_airport": "Antalya Havalimanı",
-  "distance_city": "Antalya şehir merkezi",
   "your_contact": "Görüşeceğiniz kişi",
   "sales_agency": "Satış ofisi",
   "contact_person": "Yetkili",
@@ -132,5 +131,11 @@
   "spoken_languages": "Görüşme dilleri",
   "online_tour": "Çevrim içi villa turu",
   "villa_number": "Villa numarası",
-  "any_villa": "Fark etmez"
+  "any_villa": "Fark etmez",
+  "place_kaleici": "Kaleiçi (Tarihi Merkez)",
+  "place_lara": "Lara (Akra Hotel)",
+  "place_konyaalti": "Konyaaltı Plajı",
+  "drive_minutes": "araçla ≈ {n} dk",
+  "distances_title": "Araçla mesafeler",
+  "distances_note": "Google Maps’e göre en hızlı rota; süreler trafiğe göre değişir."
 }

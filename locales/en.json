@@ -124,7 +124,6 @@
   "request_visit_location": "Request the visit location",
   "location_private_note": "The exact site location is shared when you arrange a visit.",
   "distance_airport": "Antalya Airport",
-  "distance_city": "Antalya city centre",
   "your_contact": "Your contact",
   "sales_agency": "Sales agency",
   "contact_person": "Contact",
@@ -132,5 +131,11 @@
   "spoken_languages": "Languages spoken",
   "online_tour": "Online video tour",
   "villa_number": "Villa number",
-  "any_villa": "Any villa"
+  "any_villa": "Any villa",
+  "place_kaleici": "Kaleiçi (Old Town)",
+  "place_lara": "Lara (Akra Hotel)",
+  "place_konyaalti": "Konyaaltı Beach",
+  "drive_minutes": "≈ {n} min by car",
+  "distances_title": "Driving distances",
+  "distances_note": "Fastest route on Google Maps; times vary with traffic."
 }
