@@ -59,8 +59,8 @@
   "other": "Autre",
   "phone_optional": "Téléphone (facultatif)",
   "message_optional": "Message (facultatif)",
-  "prepare_your_enquiry": "Préparer votre demande",
-  "email_help": "Envoyez la demande préparée à l’équipe commerciale de Kayasis Villas depuis votre application de messagerie.",
+  "prepare_your_enquiry": "Envoyer la demande",
+  "email_help": "Votre demande est transmise directement à l’équipe commerciale de Kayasis Villas.",
   "view_the_architect_s_project": "Voir le projet de l’architecte ↗",
   "back_to_top": "Retour en haut",
   "meta_description": "Dix villas individuelles à Döşemealtı, Antalya, conçues par Kad Architect. Découvrez deux types de plans et demandez une visite privée.",
@@ -251,5 +251,10 @@
   "why_growth": "La population d’Altınkale a augmenté d’environ 55 % entre 2021 et 2024.",
   "nbg_eyebrow": "Alentours",
   "nbg_heading": "Autour de Kayasis",
-  "nbg_intro": "Des plages aux cités antiques, ce qui vous attend autour des villas."
+  "nbg_intro": "Des plages aux cités antiques, ce qui vous attend autour des villas.",
+  "form_sending": "Envoi en cours…",
+  "form_success": "Merci, nous avons bien reçu votre message. Notre équipe commerciale vous répondra par e-mail.",
+  "form_error": "Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous écrire directement :",
+  "form_privacy": "Vos informations servent uniquement à vous répondre et sont transmises à notre équipe commerciale via le service de formulaires Formspree.",
+  "partner_submit": "Envoyer la candidature"
 }

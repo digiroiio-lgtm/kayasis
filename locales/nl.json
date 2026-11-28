@@ -59,8 +59,8 @@
   "other": "Overig",
   "phone_optional": "Telefoon (optioneel)",
   "message_optional": "Bericht (optioneel)",
-  "prepare_your_enquiry": "Aanvraag voorbereiden",
-  "email_help": "Verstuur de voorbereide aanvraag naar het verkoopteam van Kayasis Villas via uw e-mailprogramma.",
+  "prepare_your_enquiry": "Aanvraag versturen",
+  "email_help": "Uw aanvraag gaat rechtstreeks naar het verkoopteam van Kayasis Villas.",
   "view_the_architect_s_project": "Bekijk het project van de architect ↗",
   "back_to_top": "Naar boven",
   "meta_description": "Tien vrijstaande villa’s in Döşemealtı, Antalya, ontworpen door Kad Architect. Ontdek twee indelingen en vraag een persoonlijke bezichtiging aan.",
@@ -251,5 +251,10 @@
   "why_growth": "Het inwonertal van Altınkale groeide tussen 2021 en 2024 met ongeveer 55%.",
   "nbg_eyebrow": "Omgeving",
   "nbg_heading": "Rond Kayasis",
-  "nbg_intro": "Van stranden tot antieke steden: wat u rond de villa’s te wachten staat."
+  "nbg_intro": "Van stranden tot antieke steden: wat u rond de villa’s te wachten staat.",
+  "form_sending": "Bezig met versturen…",
+  "form_success": "Dank u, we hebben uw bericht ontvangen. Ons verkoopteam antwoordt per e-mail.",
+  "form_error": "Uw bericht kon niet worden verstuurd. Probeer het opnieuw of schrijf ons rechtstreeks:",
+  "form_privacy": "Uw gegevens worden alleen gebruikt om u te antwoorden en via de formulierdienst Formspree aan ons verkoopteam doorgegeven.",
+  "partner_submit": "Aanvraag versturen"
 }

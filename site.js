@@ -41,7 +41,6 @@ document.addEventListener('keydown', event => {
 });
 
 const enquiry = document.getElementById('enquiry');
-enquiry.hidden = false;
 // Links that open the enquiry form carry the choice the visitor just made.
 document.querySelectorAll('.requests a, a[data-villa-no], a[data-topic]').forEach(link => {
   link.addEventListener('click', () => {
@@ -51,23 +50,9 @@ document.querySelectorAll('.requests a, a[data-villa-no], a[data-topic]').forEac
     enquiry.elements.topic.value = topic || 'plans';
   });
 });
-enquiry.addEventListener('submit', event => {
-  event.preventDefault();
-  const values = new FormData(enquiry);
-  const topic = enquiry.elements.topic.selectedOptions[0].textContent;
-  const villa = enquiry.elements.villa.selectedOptions[0].textContent;
-  const body = [
-    copy.full_name + ': ' + values.get('name'),
-    copy.email + ': ' + values.get('email'),
-    copy.villa_preference + ': ' + villa,
-    values.get('villa_no') && copy.villa_number + ': ' + values.get('villa_no'),
-    copy.your_enquiry + ': ' + topic,
-    values.get('phone') && copy.phone_optional + ': ' + values.get('phone'),
-    values.get('note')
-  ].filter(Boolean).join('\r\n');
-  window.location.href = 'mailto:sales@kayasisvillas.com?subject='
-    + encodeURIComponent('Kayasis Villas | ' + topic + (values.get('villa_no') ? ' | ' + copy.villa + ' ' + values.get('villa_no') : ''))
-    + '&body=' + encodeURIComponent(body);
+window.sendForm(enquiry, copy, data => {
+  const villaNo = enquiry.elements.villa_no.value;
+  return 'Kayasis Villas | ' + data.get('topic') + (villaNo ? ' | ' + copy.villa + ' ' + villaNo : '');
 });
 
 // Links from the location guide can preselect the enquiry topic (?topic=viewing).

@@ -59,8 +59,8 @@
   "other": "Diğer",
   "phone_optional": "Telefon (isteğe bağlı)",
   "message_optional": "Mesajınız (isteğe bağlı)",
-  "prepare_your_enquiry": "Görüşme talebi oluştur",
-  "email_help": "Taslağı e-posta uygulamanızdan Kayasis Villas satış ekibine gönderebilirsiniz.",
+  "prepare_your_enquiry": "Talebi gönder",
+  "email_help": "Talebiniz doğrudan Kayasis Villas satış ekibine iletilir.",
   "view_the_architect_s_project": "Mimarın proje dosyası ↗",
   "back_to_top": "Başa dön",
   "meta_description": "Antalya Döşemealtı’nda KAD Architect imzalı 10 müstakil villa. İki plan tipini, mimariyi ve özel ziyaret seçeneklerini keşfedin.",
@@ -251,5 +251,10 @@
   "why_growth": "Altınkale’nin nüfusu 2021’den 2024’e yaklaşık %55 arttı.",
   "nbg_eyebrow": "Çevre",
   "nbg_heading": "Kayasis’in çevresi",
-  "nbg_intro": "Plajlardan antik kentlere, villaların çevresinde sizi bekleyenler."
+  "nbg_intro": "Plajlardan antik kentlere, villaların çevresinde sizi bekleyenler.",
+  "form_sending": "Gönderiliyor…",
+  "form_success": "Teşekkürler, talebiniz alındı. Satış ekibimiz e-posta ile size dönecek.",
+  "form_error": "Talebiniz gönderilemedi. Lütfen tekrar deneyin veya bize doğrudan yazın:",
+  "form_privacy": "Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır ve form hizmeti Formspree aracılığıyla satış ekibimize iletilir.",
+  "partner_submit": "Başvuruyu gönder"
 }

@@ -340,7 +340,7 @@ def partner_path(code):
     return page_path(code) + PARTNER_SLUGS[code] + "/"
 
 FOOTER_CSS = (
-    ".site-footer{width:88%;margin:auto;border-top:1px solid var(--line);padding:50px 0 34px;font-size:12px}"
+    ".site-footer{display:block;width:88%;margin:auto;border-top:1px solid var(--line);padding:50px 0 34px;font-size:12px}"
     ".site-footer .cols{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:40px}.site-footer h2{font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}"
     ".site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{margin:0 0 9px}.site-footer a{text-decoration:none}.site-footer a:hover{text-decoration:underline}"
     ".site-footer .b2b{background:var(--sand);padding:24px}.site-footer .b2b p{color:#4b5348;margin:0 0 14px;max-width:44ch}.site-footer .b2b a{font-weight:600}"
@@ -450,7 +450,10 @@ def build_partner(code, msg, p):
     )
     opt = lambda value, key: f'<option value="{value}">{escape(p[key])}</option>'
     form = (
-        f'<form class="partner-form" hidden id="partner-form">'
+        f'<form action="https://formspree.io/f/xaeozjwp" class="partner-form" id="partner-form" method="POST">'
+        '<input name="form" type="hidden" value="Partner application"/>'
+        f'<input name="language" type="hidden" value="{code}"/>'
+        '<input aria-hidden="true" class="gotcha" name="_gotcha" tabindex="-1" autocomplete="off"/>'
         f'<label>{escape(p["f_company"])}<input name="company" required maxlength="120" autocomplete="organization"/></label>'
         f'<label>{escape(p["f_country"])}<input name="country" required maxlength="80" autocomplete="country-name"/></label>'
         f'<label>{escape(p["f_website"])}<input name="website" required maxlength="200" type="url" placeholder="https://"/></label>'
@@ -461,11 +464,13 @@ def build_partner(code, msg, p):
         f'<label>{escape(p["f_experience"])}<select name="experience">{opt("none","o_exp_none")}{opt("short","o_exp_short")}{opt("long","o_exp_long")}</select></label>'
         f'<label class="wide">{escape(p["f_interest"])}<select name="interest">{opt("cobroker","o_int_cobroker")}{opt("referral","o_int_referral")}{opt("buyer","o_int_buyer")}{opt("info","o_int_info")}</select></label>'
         f'<label class="wide">{escape(p["f_message"])}<textarea name="message" rows="4" maxlength="1200"></textarea></label>'
-        f'<div class="wide"><button class="cta" type="submit">{escape(p["f_submit"])}</button><p class="note">{escape(p["f_help"])}</p></div>'
+        f'<div class="wide"><button class="cta" type="submit">{escape(msg["partner_submit"])}</button><p class="note">{escape(msg["email_help"])}</p>'
+        f'<p class="form-privacy">{escape(msg["form_privacy"])}</p><p aria-live="polite" class="form-status" role="status"></p></div>'
         '</form>'
         f'<p class="partner-fallback">{escape(p["f_noscript"])} <a href="mailto:sales@kayasisvillas.com">sales@kayasisvillas.com</a></p>'
     )
     copy = {k: p[k] for k in p if k.startswith(("f_", "o_")) or k == "mail_subject"}
+    copy.update({k: msg[k] for k in ("form_sending", "form_success", "form_error")})
     schema = [
         {"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "url": url,
          "inLanguage": code, "description": p["meta_description"]},
@@ -499,7 +504,7 @@ def build_partner(code, msg, p):
         '</main>\n'
         + footer(code, p["footer"], False)
         + '\n<script id="partner-copy" type="application/json">' + json.dumps(copy, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
-        '<script defer src="/partners.js"></script>\n</body>\n</html>\n'
+        '<script defer src="/forms.js"></script><script defer src="/partners.js"></script>\n</body>\n</html>\n'
     )
 
 PARTNER_CSS = (
@@ -509,7 +514,7 @@ PARTNER_CSS = (
     ".apply{background:#303d34;color:#f2efe8;padding:50px;margin-top:20px}.apply>p{color:#d2d6ce}"
     ".partner-form:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.partner-form label{display:grid;gap:8px;font-size:10px;letter-spacing:.04em}"
     ".partner-form input,.partner-form select,.partner-form textarea{min-width:0;width:100%;padding:10px 0;border:0;border-bottom:1px solid #829084;border-radius:0;background:transparent;color:#f2efe8;font-size:13px}"
-    ".partner-form select option{background:#303d34}.partner-form .note{color:#d2d6ce;margin-top:14px}.partner-form button{width:100%}.apply .partner-fallback{font-size:12px;margin-top:24px}"
+    ".gotcha{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.partner-form .form-privacy{font-size:10px;color:#d2d6ce}.partner-form .form-status:not(:empty){margin-top:14px;padding:12px 14px;border:1px solid #829084;font-size:12px}.partner-form .form-status a{color:inherit}.partner-form select option{background:#303d34}.partner-form .note{color:#d2d6ce;margin-top:14px}.partner-form button{width:100%}.apply .partner-fallback{font-size:12px;margin-top:24px}"
     "@media(max-width:700px){.offer-grid,.partner-form:not([hidden]){grid-template-columns:1fr}.apply{padding:28px}}"
 )
 
