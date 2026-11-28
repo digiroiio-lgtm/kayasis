@@ -71,7 +71,7 @@
       "id": "residence",
       "h2": "Zezwolenie na pobyt na podstawie własności nieruchomości",
       "paragraphs": [
-        "Posiadanie domu może stanowić podstawę wniosku o krótkoterminowe zezwolenie na pobyt. Od października 2023 roku wartość nieruchomości mieszkalnej musi wynosić co najmniej 200 000 USD, co potwierdza operat szacunkowy, przy czym wartość ta musi dotyczyć jednego domu, a nie kilku nieruchomości łącznie.",
+        "Posiadanie domu może stanowić podstawę wniosku o krótkoterminowe zezwolenie na pobyt. Od października 2023 roku wartość nieruchomości mieszkalnej musi wynosić co najmniej 200 000 USD, co potwierdza operat szacunkowy, przy czym wartość ta musi dotyczyć jednego domu, a nie kilku nieruchomości łącznie.",
         "Potrzebne jest również ubezpieczenie zdrowotne na cały okres ważności zezwolenia. Zezwolenie wydaje się zazwyczaj na okres do dwóch lat i można je przedłużać, dopóki są Państwo właścicielem nieruchomości. Uzyskanie zezwolenia na pobyt to procedura odrębna od samego zakupu."
       ]
     },
@@ -79,7 +79,7 @@
       "id": "citizenship",
       "h2": "Obywatelstwo tureckie za inwestycję w nieruchomości",
       "paragraphs": [
-        "Cudzoziemcy, którzy kupią nieruchomość o wartości co najmniej 400 000 USD, mogą ubiegać się o obywatelstwo tureckie. Wartość potwierdza urzędowa wycena, cała kwota musi zostać zapłacona, a nie sfinansowana kredytem, a w akcie własności dokonuje się wpisu, że nieruchomość nie zostanie sprzedana przez trzy lata. Małżonek oraz dzieci poniżej 18. roku życia mogą zazwyczaj zostać objęci tym samym wnioskiem.",
+        "Cudzoziemcy, którzy kupią nieruchomość o wartości co najmniej 400 000 USD, mogą ubiegać się o obywatelstwo tureckie. Wartość potwierdza urzędowa wycena, cała kwota musi zostać zapłacona, a nie sfinansowana kredytem, a w akcie własności dokonuje się wpisu, że nieruchomość nie zostanie sprzedana przez trzy lata. Małżonek oraz dzieci poniżej 18. roku życia mogą zazwyczaj zostać objęci tym samym wnioskiem.",
         "Orientacyjne ceny w Kayasis przekraczają ten próg, jednak spełnienie warunków zależy od sposobu płatności, wyceny i samego wniosku. Zanim uzależnią Państwo uzyskanie obywatelstwa od zakupu, warto zasięgnąć niezależnej porady prawnej."
       ]
     },
@@ -96,12 +96,12 @@
     {"q": "Czy cudzoziemiec może kupić nieruchomość w Antalyi?", "a": "Tak. Obywatele większości państw mogą kupować nieruchomości mieszkalne w Turcji na własne nazwisko. Ograniczenia mogą wynikać z obywatelstwa, położenia w pobliżu stref wojskowych lub stref bezpieczeństwa oraz łącznej posiadanej powierzchni, a urząd rejestru gruntów weryfikuje każdą transakcję."},
     {"q": "Ile kosztuje zakup nieruchomości w Turcji?", "a": "Głównym kosztem jest opłata za przeniesienie własności w wysokości 4% zadeklarowanej ceny, ustawowo podzielona po 2% dla kupującego i 2% dla sprzedającego. Do tego dochodzą ubezpieczenie DASK, opłaty za tłumaczenia i notariusza, wynagrodzenie prawnika oraz, w razie potrzeby, operat szacunkowy. Przy nowych nieruchomościach może obowiązywać VAT, przy czym kupujący z zagranicy płacący w walucie obcej mogą skorzystać ze zwolnienia."},
     {"q": "Czym jest system bezpiecznych płatności?", "a": "Od 1 grudnia 2026 roku płatności za nieruchomości dokonywane gotówką, przelewem lub w systemie EFT przechodzą przez system Ministerstwa Handlu, który przechowuje środki do czasu zakończenia przeniesienia własności, a następnie przekazuje je sprzedającemu."},
-    {"q": "Czy zakup domu w Antalyi pozwala uzyskać zezwolenie na pobyt?", "a": "Posiadanie domu o wartości co najmniej 200 000 USD może stanowić podstawę wniosku o krótkoterminowe zezwolenie na pobyt, które można przedłużać, dopóki są Państwo właścicielem nieruchomości. Wymagane jest również ubezpieczenie zdrowotne."},
-    {"q": "Czy zakup willi może prowadzić do uzyskania obywatelstwa tureckiego?", "a": "Zakup za co najmniej 400 000 USD, w pełni opłacony i utrzymany przez trzy lata, może stanowić podstawę wniosku o obywatelstwo tureckie. Spełnienie warunków zależy od wyceny, płatności i wniosku, dlatego warto zasięgnąć niezależnej porady prawnej."},
+    {"q": "Czy zakup domu w Antalyi pozwala uzyskać zezwolenie na pobyt?", "a": "Posiadanie domu o wartości co najmniej 200 000 USD może stanowić podstawę wniosku o krótkoterminowe zezwolenie na pobyt, które można przedłużać, dopóki są Państwo właścicielem nieruchomości. Wymagane jest również ubezpieczenie zdrowotne."},
+    {"q": "Czy zakup willi może prowadzić do uzyskania obywatelstwa tureckiego?", "a": "Zakup za co najmniej 400 000 USD, w pełni opłacony i utrzymany przez trzy lata, może stanowić podstawę wniosku o obywatelstwo tureckie. Spełnienie warunków zależy od wyceny, płatności i wniosku, dlatego warto zasięgnąć niezależnej porady prawnej."},
     {"q": "Czy do zakupu nieruchomości w Turcji potrzebny jest prawnik?", "a": "Nie jest to obowiązkowe, jednak zdecydowanie zalecamy niezależnego prawnika, który sprawdzi akt własności, pozwolenia i umowę oraz poprowadzi Państwa przez etap płatności i rejestracji."}
   ],
   "cta_heading": "Planują Państwo zakup w Kayasis?",
-  "cta_text": "Zapytaj nasz dział sprzedaży o konkretną willę, jej dokumenty i harmonogram płatności lub umów prywatne oglądanie.",
+  "cta_text": "Zapraszamy do kontaktu z naszym działem sprzedaży w sprawie konkretnej willi, jej dokumentów i harmonogramu płatności lub do umówienia prywatnego oglądania.",
   "cta_button": "Umów prywatne oglądanie",
   "footer_link": "Zakup nieruchomości w Antalyi"
 }
