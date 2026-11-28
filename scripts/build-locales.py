@@ -143,7 +143,7 @@ def delivery(msg, code):
         f'<dl>{"".join(rows[2:])}</dl>'
     )
 
-PLACES = {"airport": "distance_airport", "kaleici": "place_kaleici", "lara": "place_lara", "konyaalti": "place_konyaalti", "kepez_hospital": "place_kepez_hospital", "erasta": "place_erasta"}
+PLACES = {"airport": "distance_airport", "kaleici": "place_kaleici", "lara": "place_lara", "konyaalti": "place_konyaalti", "kepez_hospital": "place_kepez_hospital", "erasta": "place_erasta", "ozdilek": "place_ozdilek"}
 for item in DATA["location"]["destinations"]:
     if item["place"] not in PLACES:
         raise ValueError(f"Unknown destination: {item['place']}")

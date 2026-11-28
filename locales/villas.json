@@ -1,5 +1,5 @@
 {
-  "_note": "Satış ekibinin doğruladığı rakamları buraya girin. Bilinmeyen her değer null kalır ve sitede 'Talep üzerine' görünür. type: a | b | null. status: available | reserved | sold | on_request. construction_stage: planning | groundwork | structure | finishing | complete | null. handover: \"2027-06\" biçiminde (yıl-ay) veya null. included değerleri: true (dahil) | false (dahil değil) | null. location.destinations: place = airport | kaleici | lara | konyaalti | kepez_hospital | erasta, km ve araçla dakika. sales.languages: [\"tr\", \"en\", \"de\"] gibi dil kodları. Değiştirdikten sonra: python3 scripts/build-locales.py",
+  "_note": "Satış ekibinin doğruladığı rakamları buraya girin. Bilinmeyen her değer null kalır ve sitede 'Talep üzerine' görünür. type: a | b | null. status: available | reserved | sold | on_request. construction_stage: planning | groundwork | structure | finishing | complete | null. handover: \"2027-06\" biçiminde (yıl-ay) veya null. included değerleri: true (dahil) | false (dahil değil) | null. location.destinations: place = airport | kaleici | lara | konyaalti | kepez_hospital | erasta | ozdilek, km ve araçla dakika. sales.languages: [\"tr\", \"en\", \"de\"] gibi dil kodları. Değiştirdikten sonra: python3 scripts/build-locales.py",
   "types": {
     "a": {
       "bedrooms": null,
@@ -132,6 +132,11 @@
         "place": "erasta",
         "km": 17.6,
         "minutes": 22
+      },
+      {
+        "place": "ozdilek",
+        "km": 17.3,
+        "minutes": 21
       }
     ]
   },
