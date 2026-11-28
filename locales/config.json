@@ -1,0 +1,140 @@
+{
+  "defaultLocale": "tr",
+  "locales": [
+    {
+      "code": "tr",
+      "label": "Türkçe",
+      "status": "published"
+    },
+    {
+      "code": "en",
+      "label": "English",
+      "status": "published"
+    },
+    {
+      "code": "de",
+      "label": "Deutsch",
+      "status": "planned"
+    },
+    {
+      "code": "fr",
+      "label": "Français",
+      "status": "planned"
+    },
+    {
+      "code": "pl",
+      "label": "Polski",
+      "status": "planned"
+    },
+    {
+      "code": "sv",
+      "label": "Svenska",
+      "status": "planned"
+    },
+    {
+      "code": "nb",
+      "label": "Norsk bokmål",
+      "status": "planned"
+    },
+    {
+      "code": "fi",
+      "label": "Suomi",
+      "status": "planned"
+    },
+    {
+      "code": "da",
+      "label": "Dansk",
+      "status": "planned"
+    },
+    {
+      "code": "nl",
+      "label": "Nederlands",
+      "status": "planned"
+    },
+    {
+      "code": "nl-BE",
+      "label": "Nederlands (België)",
+      "status": "planned"
+    },
+    {
+      "code": "de-CH",
+      "label": "Deutsch (Schweiz)",
+      "status": "planned"
+    },
+    {
+      "code": "fr-CH",
+      "label": "Français (Suisse)",
+      "status": "planned"
+    },
+    {
+      "code": "de-LU",
+      "label": "Deutsch (Luxemburg)",
+      "status": "planned"
+    },
+    {
+      "code": "fr-LU",
+      "label": "Français (Luxembourg)",
+      "status": "planned"
+    },
+    {
+      "code": "lt",
+      "label": "Lietuvių",
+      "status": "planned"
+    },
+    {
+      "code": "lv",
+      "label": "Latviešu",
+      "status": "planned"
+    },
+    {
+      "code": "et",
+      "label": "Eesti",
+      "status": "planned"
+    },
+    {
+      "code": "cs",
+      "label": "Čeština",
+      "status": "planned"
+    },
+    {
+      "code": "sk",
+      "label": "Slovenčina",
+      "status": "planned"
+    },
+    {
+      "code": "hu",
+      "label": "Magyar",
+      "status": "planned"
+    },
+    {
+      "code": "ro",
+      "label": "Română",
+      "status": "planned"
+    },
+    {
+      "code": "bg",
+      "label": "Български",
+      "status": "planned"
+    },
+    {
+      "code": "uk",
+      "label": "Українська",
+      "status": "planned"
+    },
+    {
+      "code": "is",
+      "label": "Íslenska",
+      "status": "planned"
+    },
+    {
+      "code": "ga",
+      "label": "Gaeilge",
+      "status": "planned"
+    },
+    {
+      "code": "es",
+      "label": "Español",
+      "status": "planned"
+    }
+  ]
+}
