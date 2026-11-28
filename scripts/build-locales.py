@@ -374,6 +374,7 @@ def footer(code, fmsg, on_home):
         + link("villalar", fmsg["villas"]) + link("galeri", fmsg["gallery"]) + "</ul></nav>"
         f'<nav aria-label="{escape(fmsg["col_info"])}"><p class="f-head">{escape(fmsg["col_info"])}</p><ul>'
         f'<li><a href="{guide_path(code)}">{escape(fmsg["location_guide"])}</a></li>'
+        + f'<li><a href="{buying_path(code)}">{escape(BUYING[code]["footer_link"])}</a></li>'
         + link("sss", fmsg["faq"]) + link("iletisim", fmsg["contact"])
         + f'<li><a href="https://www.kadarchitect.com/portfolio/kayasis-villas/">{escape(fmsg["architect"])}</a></li></ul></nav>'
         f'<div class="b2b"><p class="f-head">{escape(fmsg["col_b2b"])}</p><p>{escape(fmsg["b2b_text"])}</p>'
@@ -544,6 +545,83 @@ for locale in LOCALES:
         raise ValueError(f"Partner content differs from English: {code}")
     partners[code] = data
 
+# ---------------------------------------------------------------------------
+# Buyer's guide: buying property in Antalya as a foreigner, one page per
+# language. Content lives in locales/buying/<code>.json.
+# ---------------------------------------------------------------------------
+BUYING = {item["code"]: json.loads((ROOT / f"locales/buying/{item['code']}.json").read_text()) for item in LOCALES}
+BUYING_REFERENCE = BUYING["en"]
+for _code, _b in BUYING.items():
+    _shape = lambda x: [(s["id"], tuple(sorted(s)), len(s.get("list", [])), len(s.get("paragraphs", []))) for s in x["sections"]]
+    if _b.keys() != BUYING_REFERENCE.keys() or _shape(_b) != _shape(BUYING_REFERENCE) or len(_b["faq"]) != len(BUYING_REFERENCE["faq"]):
+        raise ValueError(f"Buyer's guide differs from English: {_code}")
+    if not re.fullmatch(r"[a-z0-9-]+", _b["slug"]):
+        raise ValueError(f"Invalid buyer's guide slug: {_code}")
+
+def buying_path(code):
+    return page_path(code) + BUYING[code]["slug"] + "/"
+
+BUYING_CSS = (
+    ".buying .notice{border-left:3px solid #8c7250;background:#e8e1d3;padding:16px 20px;font-size:13px;color:#4b5348;margin:0 0 10px}"
+    ".buying section>p{color:#4b5348;max-width:68ch;margin-bottom:16px}.buying section>h2{margin-bottom:18px}"
+    ".buying ol,.buying ul.points{margin:0;padding:0;list-style:none;max-width:72ch}.buying li{position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--line);color:#4b5348}"
+    ".buying ol{counter-reset:step}.buying ol li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:13px;font:15px Georgia,serif;color:#8c7250}"
+    ".buying ul.points li:before{content:\"\";position:absolute;left:6px;top:24px;width:14px;height:1px;background:#8c7250}"
+)
+
+def build_buying(code, msg, data):
+    home = page_path(code)
+    url = ORIGIN + buying_path(code)
+    sections = []
+    for sec in data["sections"]:
+        body = "".join(f"<p>{escape(p)}</p>" for p in sec.get("paragraphs", []))
+        if sec.get("list"):
+            tag = "ol" if sec.get("ordered") else 'ul class="points"'
+            close = "ol" if sec.get("ordered") else "ul"
+            body += f"<{tag}>" + "".join(f"<li>{escape(i)}</li>" for i in sec["list"]) + f"</{close}>"
+        sections.append(f'<section id="{sec["id"]}" aria-labelledby="h-{sec["id"]}"><h2 id="h-{sec["id"]}">{escape(sec["h2"])}</h2>{body}</section>')
+    faq = "".join(
+        f'<details class="qa"><summary><h3>{escape(f["q"])}</h3></summary><p>{escape(f["a"])}</p></details>'
+        for f in data["faq"]
+    )
+    toc = "".join(f'<a href="#{s["id"]}">{escape(s["h2"])}</a>' for s in data["sections"])
+    steps = next(s for s in data["sections"] if s["id"] == "steps")
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": data["h1"], "url": url, "inLanguage": code,
+         "description": data["meta_description"], "dateModified": "2026-11-28"},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": data["breadcrumb_home"], "item": absolute(code)},
+            {"@type": "ListItem", "position": 2, "name": data["breadcrumb_page"], "item": url}]},
+        {"@context": "https://schema.org", "@type": "HowTo", "name": steps["h2"],
+         "step": [{"@type": "HowToStep", "position": i, "text": t} for i, t in enumerate(steps["list"], 1)]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in data["faq"]]},
+    ]
+    head_links = [f'<link rel="canonical" href="{url}">']
+    head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + buying_path(i["code"])}">' for i in LOCALES]
+    head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + buying_path("en")}">')
+    ld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for x in schema)
+    return (
+        f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
+        '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
+        f'<meta content="{escape(data["meta_description"])}" name="description"/>\n'
+        f'<title>{escape(data["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}{FOOTER_CSS}{BUYING_CSS}</style>\n'
+        + "\n".join(head_links) + "\n" + ld + '\n</head>\n<body id="top">\n'
+        f'<header class="guide-head"><a class="brand" href="{home}">KAYASIS</a>'
+        f'<div class="language-switch">{sub_language_menu(code, msg, buying_path)}</div></header>\n'
+        f'<main class="guide buying"><nav aria-label="Breadcrumb" class="crumbs"><a href="{home}">{escape(data["breadcrumb_home"])}</a> / '
+        f'<span aria-current="page">{escape(data["breadcrumb_page"])}</span></nav>'
+        f'<p class="eyebrow">{escape(data["eyebrow"])}</p><h1>{escape(data["h1"])}</h1>'
+        f'<p class="lead">{escape(data["intro"])}</p><p class="notice" role="note">{escape(data["disclaimer"])}</p>'
+        f'<nav aria-label="{escape(data["on_this_page"])}" class="toc">{toc}</nav>'
+        + "".join(sections)
+        + f'<section id="faq" aria-labelledby="h-faq"><h2 id="h-faq">{escape(data["faq_heading"])}</h2>{faq}</section>'
+        f'<div class="plan-visit"><div><h3>{escape(data["cta_heading"])}</h3><p>{escape(data["cta_text"])}</p></div>'
+        f'<div class="visit-actions"><a class="cta visit" href="{home}?topic=viewing#iletisim">{escape(data["cta_button"])}</a>'
+        f'{whatsapp_cta(msg)}</div></div></main>\n'
+        + footer(code, partners[code]["footer"], False) + "\n</body>\n</html>\n"
+    )
+
 guides = {}
 for locale in LOCALES:
     code = locale["code"]
@@ -586,7 +664,8 @@ for locale in LOCALES:
     page = page.replace("@@VILLA_OPTIONS@@", "".join(
         f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
     ))
-    page = page.replace("@@GUIDE_LINK@@", f'<a class="guide-link" href="{guide_path(code)}">{escape(guides[code]["home_link_label"])}</a>')
+    page = page.replace("@@GUIDE_LINK@@", f'<a class="guide-link" href="{guide_path(code)}">{escape(guides[code]["home_link_label"])}</a>'
+                        f'<a class="guide-link" href="{buying_path(code)}">{escape(BUYING[code]["footer_link"])} →</a>')
     page = page.replace("@@FOOTER@@", footer(code, partners[code]["footer"], True))
     page = page.replace("@@FOOTER_CSS@@", FOOTER_CSS)
     page = page.replace("@@LANG@@", code)
@@ -607,6 +686,12 @@ for locale in LOCALES:
     if "@@" in guide_page:
         raise ValueError(f"Unresolved marker in guide: {code}")
     (guide_dir / "index.html").write_text(guide_page, encoding="utf-8")
+    buying_page = build_buying(code, messages, BUYING[code])
+    if "@@" in buying_page:
+        raise ValueError(f"Unresolved marker in buyer's guide: {code}")
+    buying_dir = ROOT / buying_path(code).strip("/")
+    buying_dir.mkdir(parents=True, exist_ok=True)
+    (buying_dir / "index.html").write_text(buying_page, encoding="utf-8")
     partner_dir = ROOT / partner_path(code).strip("/")
     partner_dir.mkdir(parents=True, exist_ok=True)
     partner_page = build_partner(code, messages, partners[code])
@@ -626,7 +711,7 @@ XHTML = "http://www.w3.org/1999/xhtml"
 ET.register_namespace("", SITEMAP)
 ET.register_namespace("xhtml", XHTML)
 urlset = ET.Element(f"{{{SITEMAP}}}urlset")
-for url_of in (absolute, lambda c: ORIGIN + guide_path(c), lambda c: ORIGIN + partner_path(c)):
+for url_of in (absolute, lambda c: ORIGIN + guide_path(c), lambda c: ORIGIN + buying_path(c), lambda c: ORIGIN + partner_path(c)):
     for locale in LOCALES:
         item = ET.SubElement(urlset, f"{{{SITEMAP}}}url")
         ET.SubElement(item, f"{{{SITEMAP}}}loc").text = url_of(locale["code"])
@@ -642,4 +727,4 @@ ET.indent(urlset)
 (ROOT / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\nDisallow: /locales/\nDisallow: /scripts/\n\nSitemap: {ORIGIN}/sitemap.xml\n"
 )
-print(f"Built {len(LOCALES)} landing pages, {len(LOCALES)} location guides and {len(LOCALES)} partner pages.")
+print(f"Built {len(LOCALES)} landing pages, {len(LOCALES)} location guides, {len(LOCALES)} buyer’s guides and {len(LOCALES)} partner pages.")
