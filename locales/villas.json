@@ -7,7 +7,7 @@
       "net_interior_m2": null,
       "floors": null,
       "plot_m2": null,
-      "private_pool": null
+      "private_pool": true
     },
     "b": {
       "bedrooms": null,
@@ -15,7 +15,7 @@
       "net_interior_m2": null,
       "floors": null,
       "plot_m2": null,
-      "private_pool": null
+      "private_pool": true
     }
   },
   "villas": [
@@ -94,10 +94,10 @@
     "construction_stage": null,
     "handover": null,
     "included": {
-      "private_pool": null,
-      "landscaping": null,
+      "private_pool": true,
+      "landscaping": true,
       "fitted_kitchen": null,
-      "parking": null
+      "parking": true
     }
   },
   "location": {

@@ -631,7 +631,8 @@ for _code, _i in INTERIOR.items():
     _ref = INTERIOR["en"]
     if (_i.keys() != _ref.keys() or [c["id"] for c in _i["cards"]] != [c["id"] for c in _ref["cards"]]
             or any(len(x["points"]) != len(y["points"]) for x, y in zip(_i["cards"], _ref["cards"]))
-            or _i["gallery_categories"].keys() != _ref["gallery_categories"].keys()):
+            or _i["gallery_categories"].keys() != _ref["gallery_categories"].keys()
+            or len(_i["independent_points"]) != len(_ref["independent_points"])):
         raise ValueError(f"Interior content differs from English: {_code}")
 ROOM_PHOTOS = {}  # interior photos per card, e.g. {"garden": "<photo>"}, once available
 GALLERY = DATA["gallery"]["photos"]
@@ -654,6 +655,8 @@ def interior_section(code, msg):
         '<section class="interior" id="villa-ici" aria-labelledby="h-villa-ici"><div class="head">'
         f'<div><p class="eyebrow">{escape(data["eyebrow"])}</p><h2 id="h-villa-ici">{escape(data["h2"])}</h2></div>'
         f'<div><p>{escape(data["intro"])}</p></div></div><div class="room-grid">{"".join(cards)}</div>'
+        f'<div class="independent"><div><h3>{escape(data["independent_title"])}</h3><p>{escape(data["independent_text"])}</p></div>'
+        '<ul>' + "".join(f"<li>{escape(x)}</li>" for x in data["independent_points"]) + "</ul></div>"
         f'<div class="spec-request"><p>{escape(data["spec_note"])}</p>'
         f'<a class="cta" data-topic="specs" href="#iletisim">{escape(data["spec_cta"])}</a></div></section>'
     )
