@@ -1,0 +1,79 @@
+{
+  "eyebrow": "Vier niveaus, één vloeiend geheel",
+  "h2": "De villa’s van binnen: kelderverdieping, begane grond, verdieping en dakterras",
+  "intro": "Elke Kayasis-villa is door KAD Architect ontworpen over vier niveaus, met ruimte voor veel manieren van wonen. De overgangen tussen de ruimtes, de looproutes door het huis en de privacy van elke kamer zijn tot in detail doordacht. Zo ontstaat een comfortabel thuis met een warm karakter.",
+  "overview_sentence": "Elke villa telt vier niveaus – een kelderverdieping, begane grond, verdieping en een met glas omsloten dakterras – met een aangelegde tuin en een infinity pool.",
+  "cards": [
+    {
+      "id": "garden",
+      "title": "Tuin en infinity pool",
+      "text": "Een eigen buitenruimte, even zorgvuldig ontworpen als het interieur.",
+      "points": [
+        "Infinity pool",
+        "Aangelegde tuin met een olijfboom",
+        "Hoogwaardige buitenbestrating",
+        "De woonruimte komt direct uit op het terras en het zwembad"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Kelderverdieping",
+      "text": "Een ruime, flexibele verdieping die zich aanpast aan uw manier van wonen.",
+      "points": [
+        "Bergruimte",
+        "Hobbyruimte",
+        "Ruimte om naar eigen wens te gebruiken"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Begane grond",
+      "text": "Een open, lichte woonverdieping, ingericht rond het dagelijks leven.",
+      "points": [
+        "Garderobe bij de entree",
+        "Keuken open naar de woonruimte",
+        "Tv-wand geplaatst met oog op de stand van de zon",
+        "Vide over twee verdiepingen voor licht en ruimte"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Verdieping",
+      "text": "Slaapkamers ontworpen voor rust, gezinsleven en werk.",
+      "points": [
+        "Hoofdslaapkamer met inloopkast",
+        "Extra slaapkamers, geschikt als kinderkamer of werkkamer"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Dakterras",
+      "text": "Een groot, met glas omsloten terras boven in de villa, klaar om als eigen leefruimte te gebruiken.",
+      "points": [
+        "Met glas omsloten terras",
+        "Een grote, flexibele ruimte"
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy in het ontwerp",
+      "text": "Details die elke villa afschermen van de buren.",
+      "points": [
+        "Verticale houten lamellen aan de balkons",
+        "Automatisch openende en sluitende rolluiken",
+        "Hoogwaardige materialen door het hele huis"
+      ]
+    }
+  ],
+  "spec_cta": "Vraag de technische omschrijving aan",
+  "spec_note": "Een technische omschrijving met materiaalinformatie, inclusief de gebruikte merken, is op aanvraag beschikbaar.",
+  "topic_specs": "Technische omschrijving en materialen",
+  "faq_q": "Wat omvat elke villa?",
+  "faq_a": "Elk van de tien villa’s telt vier niveaus: een flexibele kelderverdieping voor opslag of hobby’s; een begane grond met garderobe bij de entree, een keuken open naar de woonruimte en een vide over twee verdiepingen, die uitkomt op het terras en de infinity pool; een verdieping met een hoofdslaapkamer met inloopkast en extra slaapkamers; en een groot, met glas omsloten dakterras. Houten lamellen aan de balkons en automatische rolluiken zorgen voor extra privacy. Een technische omschrijving is op aanvraag beschikbaar.",
+  "gallery_categories": {
+    "exterior": "Exterieur",
+    "garden": "Tuin en zwembad",
+    "interior": "Interieur",
+    "terrace": "Terras"
+  }
+}

@@ -633,7 +633,7 @@ for _code, _i in INTERIOR.items():
             or any(len(x["points"]) != len(y["points"]) for x, y in zip(_i["cards"], _ref["cards"]))
             or _i["gallery_categories"].keys() != _ref["gallery_categories"].keys()):
         raise ValueError(f"Interior content differs from English: {_code}")
-ROOM_PHOTOS = {"garden": "avlu", "privacy": "balkon"}
+ROOM_PHOTOS = {}  # interior photos per card, e.g. {"garden": "<photo>"}, once available
 GALLERY = DATA["gallery"]["photos"]
 for _shot in GALLERY:
     if _shot["category"] not in INTERIOR["en"]["gallery_categories"] or _shot["alt"] not in REFERENCE:

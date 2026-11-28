@@ -1,0 +1,79 @@
+{
+  "eyebrow": "Quatre niveaux, une circulation fluide",
+  "h2": "L’intérieur des villas : sous-sol, rez-de-chaussée, étage et toit-terrasse",
+  "intro": "Chaque villa Kayasis est conçue par KAD Architect sur quatre niveaux, avec de la place pour de nombreuses façons de vivre. La fluidité entre les espaces, la circulation dans la maison et l’intimité de chaque pièce ont été pensées dans le détail. Le résultat : une maison confortable, au caractère chaleureux.",
+  "overview_sentence": "Chaque villa s’organise sur quatre niveaux – sous-sol, rez-de-chaussée, étage et toit-terrasse vitré – avec un jardin paysager et une piscine à débordement.",
+  "cards": [
+    {
+      "id": "garden",
+      "title": "Jardin et piscine à débordement",
+      "text": "Un espace extérieur privé, conçu avec le même soin que l’intérieur.",
+      "points": [
+        "Piscine à débordement",
+        "Jardin paysager avec un olivier",
+        "Revêtements extérieurs de grande qualité",
+        "Le séjour s’ouvre directement sur la terrasse et la piscine"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Sous-sol",
+      "text": "Un niveau généreux et modulable, qui s’adapte à votre façon de vivre.",
+      "points": [
+        "Rangements",
+        "Salle de loisirs",
+        "Un espace à aménager selon vos besoins"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Rez-de-chaussée",
+      "text": "Un niveau de vie ouvert et lumineux, organisé autour du quotidien.",
+      "points": [
+        "Vestiaire à l’entrée",
+        "Cuisine ouverte sur le séjour",
+        "Mur TV positionné en fonction de la course du soleil",
+        "Vide en double hauteur, pour la lumière et l’espace"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Étage",
+      "text": "Des chambres pensées pour le repos, la vie de famille et le travail.",
+      "points": [
+        "Chambre principale avec dressing",
+        "Autres chambres, adaptées aux enfants ou à un bureau"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Toit-terrasse",
+      "text": "Une grande terrasse vitrée au sommet de la villa, prête à devenir un espace de vie à part entière.",
+      "points": [
+        "Terrasse vitrée",
+        "Un grand espace modulable"
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "L’intimité dès la conception",
+      "text": "Des détails qui préservent chaque villa du regard des voisins.",
+      "points": [
+        "Lames verticales en bois sur les balcons",
+        "Volets à ouverture et fermeture automatiques",
+        "Des matériaux de grande qualité dans toute la maison"
+      ]
+    }
+  ],
+  "spec_cta": "Demander le descriptif technique",
+  "spec_note": "Un dossier réunissant le descriptif technique et les informations sur les matériaux, marques utilisées comprises, est disponible sur demande.",
+  "topic_specs": "Descriptif technique et matériaux",
+  "faq_q": "Que comprend chaque villa ?",
+  "faq_a": "Chacune des dix villas s’organise sur quatre niveaux : un sous-sol modulable pour le rangement ou les loisirs ; un rez-de-chaussée avec vestiaire d’entrée, cuisine ouverte sur le séjour et vide en double hauteur, qui s’ouvre sur la terrasse et la piscine à débordement ; un étage avec une chambre principale et son dressing, ainsi que d’autres chambres ; et un grand toit-terrasse vitré. Les lames en bois des balcons et les volets automatiques renforcent l’intimité. Un descriptif technique est disponible sur demande.",
+  "gallery_categories": {
+    "exterior": "Extérieurs",
+    "garden": "Jardin et piscine",
+    "interior": "Intérieurs",
+    "terrace": "Terrasse"
+  }
+}

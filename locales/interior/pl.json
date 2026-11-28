@@ -1,0 +1,79 @@
+{
+  "eyebrow": "Cztery poziomy, płynnie połączone",
+  "h2": "Wnętrza willi: poziom podziemny, parter, piętro i taras na dachu",
+  "intro": "Każda willa Kayasis została zaprojektowana przez KAD Architect na czterech poziomach, z miejscem na wiele stylów życia. Przejścia między przestrzeniami, sposób poruszania się po domu i prywatność każdego pomieszczenia przemyślano w szczegółach. Tak powstał wygodny dom o ciepłym charakterze.",
+  "overview_sentence": "Każda willa rozplanowana jest na czterech poziomach – poziom podziemny, parter, piętro i przeszklony taras na dachu – z zagospodarowanym ogrodem i basenem infinity.",
+  "cards": [
+    {
+      "id": "garden",
+      "title": "Ogród i basen infinity",
+      "text": "Prywatna przestrzeń zewnętrzna, zaprojektowana równie starannie jak wnętrza.",
+      "points": [
+        "Basen infinity",
+        "Zagospodarowany ogród z drzewem oliwnym",
+        "Wysokiej jakości nawierzchnie zewnętrzne",
+        "Strefa dzienna otwiera się bezpośrednio na taras i basen"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Poziom podziemny",
+      "text": "Przestronna, elastyczna kondygnacja, którą można dopasować do własnego stylu życia.",
+      "points": [
+        "Miejsce do przechowywania",
+        "Pokój hobby",
+        "Przestrzeń do dowolnego wykorzystania"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Parter",
+      "text": "Otwarta, jasna strefa dzienna, zorganizowana wokół codziennego życia.",
+      "points": [
+        "Garderoba przy wejściu",
+        "Kuchnia otwarta na salon",
+        "Ściana TV usytuowana z uwzględnieniem położenia słońca",
+        "Przestrzeń o podwójnej wysokości, która wnosi światło i oddech"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Piętro",
+      "text": "Sypialnie zaprojektowane z myślą o odpoczynku, życiu rodzinnym i pracy.",
+      "points": [
+        "Główna sypialnia z garderobą",
+        "Kolejne sypialnie, odpowiednie dla dzieci lub na gabinet"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Taras na dachu",
+      "text": "Duży, przeszklony taras na szczycie willi, gotowy, by stać się osobną przestrzenią do życia.",
+      "points": [
+        "Przeszklony taras",
+        "Duża, elastyczna przestrzeń"
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Prywatność w projekcie",
+      "text": "Detale, które chronią prywatność każdej willi przed wzrokiem sąsiadów.",
+      "points": [
+        "Pionowe drewniane lamele na balkonach",
+        "Automatycznie otwierane i zamykane rolety zewnętrzne",
+        "Wysokiej jakości materiały w całym domu"
+      ]
+    }
+  ],
+  "spec_cta": "Poproś o specyfikację techniczną",
+  "spec_note": "Na życzenie udostępniamy specyfikację techniczną wraz z informacjami o materiałach, w tym o zastosowanych markach.",
+  "topic_specs": "Specyfikacja techniczna i materiały",
+  "faq_q": "Co obejmuje każda willa?",
+  "faq_a": "Każda z dziesięciu willi rozplanowana jest na czterech poziomach: elastyczny poziom podziemny na rzeczy lub hobby; parter z garderobą przy wejściu, kuchnią otwartą na salon i przestrzenią o podwójnej wysokości, otwierający się na taras i basen infinity; piętro z główną sypialnią z garderobą oraz kolejnymi sypialniami; a także duży, przeszklony taras na dachu. Drewniane lamele na balkonach i automatyczne rolety zewnętrzne zapewniają więcej prywatności. Specyfikacja techniczna jest dostępna na życzenie.",
+  "gallery_categories": {
+    "exterior": "Na zewnątrz",
+    "garden": "Ogród i basen",
+    "interior": "Wnętrza",
+    "terrace": "Taras"
+  }
+}
