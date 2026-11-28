@@ -334,6 +334,29 @@ def flag(code):
     body = FLAG_SVG[code].replace("ID", f"flag-clip-{next(_flag_ids)}")
     return f'<svg aria-hidden="true" class="flag" viewBox="0 0 30 20" width="21" height="14" focusable="false">{body}</svg>'
 
+OG_LOCALES = {"tr": "tr_TR", "en": "en_GB", "de": "de_DE", "fr": "fr_FR", "pl": "pl_PL", "nl": "nl_NL"}
+
+def social_tags(code, title, description, url):
+    """Share preview (WhatsApp, Facebook, LinkedIn, X) and site icons for every page."""
+    image = ORIGIN + "/images/og-kayasis.jpg"
+    tags = [
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        '<meta name="theme-color" content="#30382f">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Kayasis Villas">',
+        f'<meta property="og:title" content="{escape(title)}">',
+        f'<meta property="og:description" content="{escape(description)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{image}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:locale" content="{OG_LOCALES[code]}">',
+    ]
+    tags += [f'<meta property="og:locale:alternate" content="{OG_LOCALES[c]}">' for c in OG_LOCALES if c != code]
+    tags += ['<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:image" content="{image}">']
+    return tags
+
 def sub_language_menu(code, msg, path_of):
     links = "".join(
         f'<a href="{path_of(item["code"])}" lang="{item["code"]}" hreflang="{item["code"]}"'
@@ -422,6 +445,7 @@ def build_guide(code, msg, guide):
     head_links = [f'<link rel="canonical" href="{url}">']
     head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + guide_path(i["code"])}">' for i in LOCALES]
     head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + guide_path(DEFAULT)}">')
+    head_links += social_tags(code, guide["page_title"], guide["meta_description"], url)
     ld = "".join(
         '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
         for x in schema
@@ -498,6 +522,7 @@ def build_partner(code, msg, p):
     head_links = [f'<link rel="canonical" href="{url}">']
     head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + partner_path(i["code"])}">' for i in LOCALES]
     head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + partner_path(DEFAULT)}">')
+    head_links += social_tags(code, p["page_title"], p["meta_description"], url)
     ld = "".join(
         '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
         for x in schema
@@ -600,6 +625,7 @@ def build_buying(code, msg, data):
     head_links = [f'<link rel="canonical" href="{url}">']
     head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + buying_path(i["code"])}">' for i in LOCALES]
     head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + buying_path("en")}">')
+    head_links += social_tags(code, data["page_title"], data["meta_description"], url)
     ld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for x in schema)
     return (
         f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
@@ -746,6 +772,7 @@ for locale in LOCALES:
     page = page.replace("@@FOOTER_CSS@@", FOOTER_CSS)
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
+    links += social_tags(code, messages["page_title"], messages["meta_description"], absolute(code))
     page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages, (INTERIOR[code]["faq_q"], INTERIOR[code]["faq_a"]))]))
     page = page.replace('<script id="page-copy"', gallery_data(code, messages) + '<script id="page-copy"')
     page = page.replace(
