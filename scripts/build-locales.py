@@ -656,7 +656,8 @@ def interior_section(code, msg):
     return (
         '<section class="interior" id="villa-ici" aria-labelledby="h-villa-ici"><div class="head">'
         f'<div><p class="eyebrow">{escape(data["eyebrow"])}</p><h2 id="h-villa-ici">{escape(data["h2"])}</h2></div>'
-        f'<div><p>{escape(data["intro"])}</p></div></div><div class="room-grid">{"".join(cards)}</div>'
+        f'<div><p>{escape(data["intro"])}</p></div></div><div class="room-grid" id="room-grid">{"".join(cards)}</div>'
+        f'<p aria-hidden="true" class="room-count" id="room-count">1 / {len(cards)}</p>'
         f'<div class="independent"><div><h3>{escape(data["independent_title"])}</h3><p>{escape(data["independent_text"])}</p></div>'
         '<ul>' + "".join(f"<li>{escape(x)}</li>" for x in data["independent_points"]) + "</ul></div>"
         f'<div class="spec-request"><p>{escape(data["spec_note"])}</p>'

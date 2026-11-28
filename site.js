@@ -80,3 +80,15 @@ const preset = new URLSearchParams(window.location.search).get('topic');
 if (preset && [...enquiry.elements.topic.options].some(option => option.value === preset)) {
   enquiry.elements.topic.value = preset;
 }
+
+// Phone: the 'Inside the villas' cards scroll sideways; keep the counter in step.
+const roomGrid = document.getElementById('room-grid');
+const roomCount = document.getElementById('room-count');
+if (roomGrid && roomCount) {
+  const cards = roomGrid.children;
+  roomGrid.addEventListener('scroll', () => {
+    const step = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+    const index = Math.min(cards.length - 1, Math.round(roomGrid.scrollLeft / step));
+    roomCount.textContent = (index + 1) + ' / ' + cards.length;
+  }, { passive: true });
+}
