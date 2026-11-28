@@ -5,24 +5,15 @@
   "overview_sentence": "Elke villa telt vier niveaus – een kelderverdieping, begane grond, verdieping en een met glas omsloten dakterras – met een aangelegde tuin, een infinity pool, een eigen parkeerplaats en eigen, onafhankelijke nutsaansluitingen.",
   "cards": [
     {
-      "id": "garden",
-      "title": "Tuin en infinity pool",
-      "text": "Een eigen buitenruimte, even zorgvuldig ontworpen als het interieur.",
+      "id": "privacy",
+      "title": "Privacy, aankomst en parkeren",
+      "text": "Details die elke villa afschermen van de buren, van de balkons tot het moment dat u komt aanrijden.",
       "points": [
-        "Infinity pool",
-        "Aangelegde tuin met een olijfboom",
-        "Hoogwaardige buitenbestrating",
-        "De woonruimte komt direct uit op het terras en het zwembad"
-      ]
-    },
-    {
-      "id": "basement",
-      "title": "Kelderverdieping",
-      "text": "Een ruime, flexibele verdieping die zich aanpast aan uw manier van wonen.",
-      "points": [
-        "Bergruimte",
-        "Hobbyruimte",
-        "Ruimte om naar eigen wens te gebruiken"
+        "Verticale houten lamellen aan de balkons",
+        "Automatische rolluiken, te bedienen met schakelaar of afstandsbediening",
+        "Automatische garagedeur met afstandsbediening",
+        "Eigen parkeerplaats bij de villa",
+        "Hoogwaardige materialen door het hele huis"
       ]
     },
     {
@@ -34,6 +25,17 @@
         "Keuken open naar de woonruimte",
         "Tv-wand geplaatst met oog op de stand van de zon",
         "Vide over twee verdiepingen voor licht en ruimte"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Tuin en infinity pool",
+      "text": "Een eigen buitenruimte, even zorgvuldig ontworpen als het interieur.",
+      "points": [
+        "Infinity pool",
+        "Aangelegde tuin met een olijfboom",
+        "Hoogwaardige buitenbestrating",
+        "De woonruimte komt direct uit op het terras en het zwembad"
       ]
     },
     {
@@ -55,15 +57,13 @@
       ]
     },
     {
-      "id": "privacy",
-      "title": "Privacy, aankomst en parkeren",
-      "text": "Details die elke villa afschermen van de buren, van de balkons tot het moment dat u komt aanrijden.",
+      "id": "basement",
+      "title": "Kelderverdieping",
+      "text": "Een ruime, flexibele verdieping die zich aanpast aan uw manier van wonen.",
       "points": [
-        "Verticale houten lamellen aan de balkons",
-        "Automatische rolluiken, te bedienen met schakelaar of afstandsbediening",
-        "Automatische garagedeur met afstandsbediening",
-        "Eigen parkeerplaats bij de villa",
-        "Hoogwaardige materialen door het hele huis"
+        "Bergruimte",
+        "Hobbyruimte",
+        "Ruimte om naar eigen wens te gebruiken"
       ]
     }
   ],

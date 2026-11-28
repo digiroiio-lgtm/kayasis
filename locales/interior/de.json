@@ -5,24 +5,15 @@
   "overview_sentence": "Jede Villa erstreckt sich über vier Ebenen – Untergeschoss, Erdgeschoss, Obergeschoss und eine verglaste Dachterrasse – mit angelegtem Garten, Infinity-Pool, privatem Parkplatz und eigenen, unabhängigen Versorgungsanschlüssen.",
   "cards": [
     {
-      "id": "garden",
-      "title": "Garten und Infinity-Pool",
-      "text": "Ein privater Außenbereich, so sorgfältig gestaltet wie die Innenräume.",
+      "id": "privacy",
+      "title": "Privatsphäre, Ankunft und Parken",
+      "text": "Details, die jede Villa vor den Blicken der Nachbarn schützen – von den Balkonen bis zur Einfahrt.",
       "points": [
-        "Infinity-Pool",
-        "Angelegter Garten mit Olivenbaum",
-        "Hochwertige Außenbeläge",
-        "Der Wohnbereich öffnet sich direkt zur Terrasse und zum Pool"
-      ]
-    },
-    {
-      "id": "basement",
-      "title": "Untergeschoss",
-      "text": "Eine großzügige, flexible Ebene, die sich Ihrer Lebensweise anpasst.",
-      "points": [
-        "Stauraum",
-        "Hobbyraum",
-        "Fläche zur freien Nutzung"
+        "Vertikale Holzlamellen an den Balkonen",
+        "Automatische Rollläden, per Schalter oder Fernbedienung bedienbar",
+        "Automatisches Garagentor mit Fernbedienung",
+        "Privater Parkplatz für die Villa",
+        "Hochwertige Materialien im ganzen Haus"
       ]
     },
     {
@@ -34,6 +25,17 @@
         "Zum Wohnbereich offene Küche",
         "TV-Wand, nach dem Sonnenstand platziert",
         "Galerie mit doppelter Raumhöhe für Licht und Weite"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Garten und Infinity-Pool",
+      "text": "Ein privater Außenbereich, so sorgfältig gestaltet wie die Innenräume.",
+      "points": [
+        "Infinity-Pool",
+        "Angelegter Garten mit Olivenbaum",
+        "Hochwertige Außenbeläge",
+        "Der Wohnbereich öffnet sich direkt zur Terrasse und zum Pool"
       ]
     },
     {
@@ -55,15 +57,13 @@
       ]
     },
     {
-      "id": "privacy",
-      "title": "Privatsphäre, Ankunft und Parken",
-      "text": "Details, die jede Villa vor den Blicken der Nachbarn schützen – von den Balkonen bis zur Einfahrt.",
+      "id": "basement",
+      "title": "Untergeschoss",
+      "text": "Eine großzügige, flexible Ebene, die sich Ihrer Lebensweise anpasst.",
       "points": [
-        "Vertikale Holzlamellen an den Balkonen",
-        "Automatische Rollläden, per Schalter oder Fernbedienung bedienbar",
-        "Automatisches Garagentor mit Fernbedienung",
-        "Privater Parkplatz für die Villa",
-        "Hochwertige Materialien im ganzen Haus"
+        "Stauraum",
+        "Hobbyraum",
+        "Fläche zur freien Nutzung"
       ]
     }
   ],

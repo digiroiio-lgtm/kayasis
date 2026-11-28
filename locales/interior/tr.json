@@ -5,24 +5,15 @@
   "overview_sentence": "Her villa dört kat üzerinde planlandı: bodrum kat, giriş katı, üst kat ve camla çevrili çatı terası. Villaya peyzajlı bir bahçe, infinity havuz ve villaya özel otopark eşlik ediyor; her villanın tesisat bağlantıları da kendine ait ve bağımsız.",
   "cards": [
     {
-      "id": "garden",
-      "title": "Bahçe ve infinity havuz",
-      "text": "İç mekânlar kadar özenle tasarlanmış, size ait bir dış mekân.",
+      "id": "privacy",
+      "title": "Mahremiyet, giriş ve otopark",
+      "text": "Balkonlardan aracınızla eve girdiğiniz ana kadar, her villanın mahremiyetini komşulara karşı koruyan ayrıntılar.",
       "points": [
-        "Infinity havuz",
-        "Zeytin ağaçlı peyzajlı bahçe",
-        "Yüksek kaliteli dış mekân zemin kaplaması",
-        "Yaşam alanı doğrudan terasa ve havuza açılır"
-      ]
-    },
-    {
-      "id": "basement",
-      "title": "Bodrum kat",
-      "text": "Yaşam biçiminize uyum sağlayan geniş ve esnek bir kat.",
-      "points": [
-        "Depolama alanı",
-        "Hobi odası",
-        "İhtiyacınıza göre kullanabileceğiniz alan"
+        "Balkonlarda dikey ahşap latalar",
+        "Tuş veya kumandayla çalışan otomatik panjurlar",
+        "Kumandalı otomatik garaj kapısı",
+        "Villaya özel otopark",
+        "Baştan sona yüksek kaliteli malzemeler"
       ]
     },
     {
@@ -34,6 +25,17 @@
         "Yaşam alanına açık mutfak",
         "Güneşin konumu gözetilerek yerleştirilmiş TV duvarı",
         "Işık ve ferahlık için çift yükseklikte galeri boşluğu"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Bahçe ve infinity havuz",
+      "text": "İç mekânlar kadar özenle tasarlanmış, size ait bir dış mekân.",
+      "points": [
+        "Infinity havuz",
+        "Zeytin ağaçlı peyzajlı bahçe",
+        "Yüksek kaliteli dış mekân zemin kaplaması",
+        "Yaşam alanı doğrudan terasa ve havuza açılır"
       ]
     },
     {
@@ -55,15 +57,13 @@
       ]
     },
     {
-      "id": "privacy",
-      "title": "Mahremiyet, giriş ve otopark",
-      "text": "Balkonlardan aracınızla eve girdiğiniz ana kadar, her villanın mahremiyetini komşulara karşı koruyan ayrıntılar.",
+      "id": "basement",
+      "title": "Bodrum kat",
+      "text": "Yaşam biçiminize uyum sağlayan geniş ve esnek bir kat.",
       "points": [
-        "Balkonlarda dikey ahşap latalar",
-        "Tuş veya kumandayla çalışan otomatik panjurlar",
-        "Kumandalı otomatik garaj kapısı",
-        "Villaya özel otopark",
-        "Baştan sona yüksek kaliteli malzemeler"
+        "Depolama alanı",
+        "Hobi odası",
+        "İhtiyacınıza göre kullanabileceğiniz alan"
       ]
     }
   ],

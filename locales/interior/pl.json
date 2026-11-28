@@ -5,24 +5,15 @@
   "overview_sentence": "Każda willa rozplanowana jest na czterech poziomach – poziom podziemny, parter, piętro i przeszklony taras na dachu – z zagospodarowanym ogrodem, basenem infinity, prywatnym parkingiem oraz własnymi, niezależnymi przyłączami mediów.",
   "cards": [
     {
-      "id": "garden",
-      "title": "Ogród i basen infinity",
-      "text": "Prywatna przestrzeń zewnętrzna, zaprojektowana równie starannie jak wnętrza.",
+      "id": "privacy",
+      "title": "Prywatność, przyjazd i parkowanie",
+      "text": "Detale, które chronią prywatność każdej willi przed wzrokiem sąsiadów – od balkonów po sam wjazd na posesję.",
       "points": [
-        "Basen infinity",
-        "Zagospodarowany ogród z drzewem oliwnym",
-        "Wysokiej jakości nawierzchnie zewnętrzne",
-        "Strefa dzienna otwiera się bezpośrednio na taras i basen"
-      ]
-    },
-    {
-      "id": "basement",
-      "title": "Poziom podziemny",
-      "text": "Przestronna, elastyczna kondygnacja, którą można dopasować do własnego stylu życia.",
-      "points": [
-        "Miejsce do przechowywania",
-        "Pokój hobby",
-        "Przestrzeń do dowolnego wykorzystania"
+        "Pionowe drewniane lamele na balkonach",
+        "Automatyczne rolety zewnętrzne sterowane przełącznikiem lub pilotem",
+        "Automatyczna brama garażowa sterowana pilotem",
+        "Prywatny parking przynależny do willi",
+        "Wysokiej jakości materiały w całym domu"
       ]
     },
     {
@@ -34,6 +25,17 @@
         "Kuchnia otwarta na salon",
         "Ściana TV usytuowana z uwzględnieniem położenia słońca",
         "Przestrzeń o podwójnej wysokości, która wnosi światło i oddech"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Ogród i basen infinity",
+      "text": "Prywatna przestrzeń zewnętrzna, zaprojektowana równie starannie jak wnętrza.",
+      "points": [
+        "Basen infinity",
+        "Zagospodarowany ogród z drzewem oliwnym",
+        "Wysokiej jakości nawierzchnie zewnętrzne",
+        "Strefa dzienna otwiera się bezpośrednio na taras i basen"
       ]
     },
     {
@@ -55,15 +57,13 @@
       ]
     },
     {
-      "id": "privacy",
-      "title": "Prywatność, przyjazd i parkowanie",
-      "text": "Detale, które chronią prywatność każdej willi przed wzrokiem sąsiadów – od balkonów po sam wjazd na posesję.",
+      "id": "basement",
+      "title": "Poziom podziemny",
+      "text": "Przestronna, elastyczna kondygnacja, którą można dopasować do własnego stylu życia.",
       "points": [
-        "Pionowe drewniane lamele na balkonach",
-        "Automatyczne rolety zewnętrzne sterowane przełącznikiem lub pilotem",
-        "Automatyczna brama garażowa sterowana pilotem",
-        "Prywatny parking przynależny do willi",
-        "Wysokiej jakości materiały w całym domu"
+        "Miejsce do przechowywania",
+        "Pokój hobby",
+        "Przestrzeń do dowolnego wykorzystania"
       ]
     }
   ],

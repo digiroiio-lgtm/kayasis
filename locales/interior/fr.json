@@ -5,24 +5,15 @@
   "overview_sentence": "Chaque villa s’organise sur quatre niveaux – sous-sol, rez-de-chaussée, étage et toit-terrasse vitré – avec un jardin paysager, une piscine à débordement, un stationnement privatif et ses propres raccordements indépendants aux réseaux.",
   "cards": [
     {
-      "id": "garden",
-      "title": "Jardin et piscine à débordement",
-      "text": "Un espace extérieur privé, conçu avec le même soin que l’intérieur.",
+      "id": "privacy",
+      "title": "Intimité, arrivée et stationnement",
+      "text": "Des détails qui préservent chaque villa du regard des voisins, des balcons jusqu’à votre arrivée en voiture.",
       "points": [
-        "Piscine à débordement",
-        "Jardin paysager avec un olivier",
-        "Revêtements extérieurs de grande qualité",
-        "Le séjour s’ouvre directement sur la terrasse et la piscine"
-      ]
-    },
-    {
-      "id": "basement",
-      "title": "Sous-sol",
-      "text": "Un niveau généreux et modulable, qui s’adapte à votre façon de vivre.",
-      "points": [
-        "Rangements",
-        "Salle de loisirs",
-        "Un espace à aménager selon vos besoins"
+        "Lames verticales en bois sur les balcons",
+        "Volets roulants automatiques, commandés par interrupteur ou télécommande",
+        "Porte de garage automatique télécommandée",
+        "Stationnement privatif pour la villa",
+        "Des matériaux de grande qualité dans toute la maison"
       ]
     },
     {
@@ -34,6 +25,17 @@
         "Cuisine ouverte sur le séjour",
         "Mur TV positionné en fonction de la course du soleil",
         "Vide en double hauteur, pour la lumière et l’espace"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Jardin et piscine à débordement",
+      "text": "Un espace extérieur privé, conçu avec le même soin que l’intérieur.",
+      "points": [
+        "Piscine à débordement",
+        "Jardin paysager avec un olivier",
+        "Revêtements extérieurs de grande qualité",
+        "Le séjour s’ouvre directement sur la terrasse et la piscine"
       ]
     },
     {
@@ -55,15 +57,13 @@
       ]
     },
     {
-      "id": "privacy",
-      "title": "Intimité, arrivée et stationnement",
-      "text": "Des détails qui préservent chaque villa du regard des voisins, des balcons jusqu’à votre arrivée en voiture.",
+      "id": "basement",
+      "title": "Sous-sol",
+      "text": "Un niveau généreux et modulable, qui s’adapte à votre façon de vivre.",
       "points": [
-        "Lames verticales en bois sur les balcons",
-        "Volets roulants automatiques, commandés par interrupteur ou télécommande",
-        "Porte de garage automatique télécommandée",
-        "Stationnement privatif pour la villa",
-        "Des matériaux de grande qualité dans toute la maison"
+        "Rangements",
+        "Salle de loisirs",
+        "Un espace à aménager selon vos besoins"
       ]
     }
   ],

@@ -5,24 +5,15 @@
   "overview_sentence": "Each villa is planned over four levels, a basement, ground floor, upper floor and glass-enclosed roof terrace, with a landscaped garden, infinity pool, private parking and its own independent utility connections.",
   "cards": [
     {
-      "id": "garden",
-      "title": "Garden and infinity pool",
-      "text": "A private outdoor space designed as carefully as the interior.",
+      "id": "privacy",
+      "title": "Privacy, arrival and parking",
+      "text": "Details that keep each villa private from its neighbours, from the balconies to the moment you drive in.",
       "points": [
-        "Infinity pool",
-        "Landscaped garden with an olive tree",
-        "High-quality outdoor paving",
-        "The living area opens directly onto the terrace and pool"
-      ]
-    },
-    {
-      "id": "basement",
-      "title": "Basement",
-      "text": "A generous, flexible level that adapts to the way you live.",
-      "points": [
-        "Storage",
-        "Hobby room",
-        "Space to use as you need"
+        "Vertical timber screens on the balconies",
+        "Automatic shutters, operated by switch or remote control",
+        "Remote-controlled automatic garage door",
+        "Private parking for the villa",
+        "High-quality materials throughout"
       ]
     },
     {
@@ -34,6 +25,17 @@
         "Kitchen open to the living area",
         "TV wall placed with the sun’s position in mind",
         "Double-height gallery void for light and space"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Garden and infinity pool",
+      "text": "A private outdoor space designed as carefully as the interior.",
+      "points": [
+        "Infinity pool",
+        "Landscaped garden with an olive tree",
+        "High-quality outdoor paving",
+        "The living area opens directly onto the terrace and pool"
       ]
     },
     {
@@ -55,15 +57,13 @@
       ]
     },
     {
-      "id": "privacy",
-      "title": "Privacy, arrival and parking",
-      "text": "Details that keep each villa private from its neighbours, from the balconies to the moment you drive in.",
+      "id": "basement",
+      "title": "Basement",
+      "text": "A generous, flexible level that adapts to the way you live.",
       "points": [
-        "Vertical timber screens on the balconies",
-        "Automatic shutters, operated by switch or remote control",
-        "Remote-controlled automatic garage door",
-        "Private parking for the villa",
-        "High-quality materials throughout"
+        "Storage",
+        "Hobby room",
+        "Space to use as you need"
       ]
     }
   ],
