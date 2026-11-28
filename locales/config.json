@@ -5,32 +5,38 @@
     {
       "code": "tr",
       "label": "Türkçe",
-      "guideSlug": "konum-rehberi"
+      "guideSlug": "konum-rehberi",
+      "partnerSlug": "is-ortakligi"
     },
     {
       "code": "en",
       "label": "English",
-      "guideSlug": "location-guide"
+      "guideSlug": "location-guide",
+      "partnerSlug": "partners"
     },
     {
       "code": "de",
       "label": "Deutsch",
-      "guideSlug": "lage-ratgeber"
+      "guideSlug": "lage-ratgeber",
+      "partnerSlug": "partner"
     },
     {
       "code": "fr",
       "label": "Français",
-      "guideSlug": "guide-du-quartier"
+      "guideSlug": "guide-du-quartier",
+      "partnerSlug": "partenaires"
     },
     {
       "code": "pl",
       "label": "Polski",
-      "guideSlug": "przewodnik-po-okolicy"
+      "guideSlug": "przewodnik-po-okolicy",
+      "partnerSlug": "partnerzy"
     },
     {
       "code": "nl",
       "label": "Nederlands",
-      "guideSlug": "locatiegids"
+      "guideSlug": "locatiegids",
+      "partnerSlug": "partners"
     }
   ]
 }

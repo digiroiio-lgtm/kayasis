@@ -319,9 +319,9 @@ GUIDE_CSS = (
 def guide_path(code):
     return page_path(code) + SLUGS[code] + "/"
 
-def guide_language_menu(code, msg):
+def sub_language_menu(code, msg, path_of):
     links = "".join(
-        f'<a href="{guide_path(item["code"])}" lang="{item["code"]}" hreflang="{item["code"]}"'
+        f'<a href="{path_of(item["code"])}" lang="{item["code"]}" hreflang="{item["code"]}"'
         + (' aria-current="page"' if item["code"] == code else "")
         + f'>{html.escape(item["label"])}</a>'
         for item in LOCALES
@@ -329,6 +329,41 @@ def guide_language_menu(code, msg):
     return (
         f'<details class="language-picker"><summary>{code.upper()}</summary>'
         f'<nav aria-label="{escape(msg["languages"])}">{links}</nav></details>'
+    )
+
+def guide_language_menu(code, msg):
+    return sub_language_menu(code, msg, guide_path)
+
+PARTNER_SLUGS = {item["code"]: item["partnerSlug"] for item in LOCALES}
+
+def partner_path(code):
+    return page_path(code) + PARTNER_SLUGS[code] + "/"
+
+FOOTER_CSS = (
+    ".site-footer{width:88%;margin:auto;border-top:1px solid var(--line);padding:50px 0 34px;font-size:12px}"
+    ".site-footer .cols{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:40px}.site-footer h2{font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}"
+    ".site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{margin:0 0 9px}.site-footer a{text-decoration:none}.site-footer a:hover{text-decoration:underline}"
+    ".site-footer .b2b{background:var(--sand);padding:24px}.site-footer .b2b p{color:#4b5348;margin:0 0 14px;max-width:44ch}.site-footer .b2b a{font-weight:600}"
+    ".site-footer .base{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:#62695e;font-size:11px}"
+    "@media(max-width:700px){.site-footer .cols{grid-template-columns:1fr;gap:28px}}"
+)
+
+def footer(code, fmsg, on_home):
+    home = "" if on_home else page_path(code)
+    link = lambda anchor, label: f'<li><a href="{home}#{anchor}">{escape(label)}</a></li>'
+    return (
+        '<footer class="site-footer"><div class="cols">'
+        f'<nav aria-label="{escape(fmsg["col_project"])}"><h2>{escape(fmsg["col_project"])}</h2><ul>'
+        + link("mimari", fmsg["architecture"]) + link("villa-tipleri", fmsg["villa_types"])
+        + link("villalar", fmsg["villas"]) + link("galeri", fmsg["gallery"]) + "</ul></nav>"
+        f'<nav aria-label="{escape(fmsg["col_info"])}"><h2>{escape(fmsg["col_info"])}</h2><ul>'
+        f'<li><a href="{guide_path(code)}">{escape(fmsg["location_guide"])}</a></li>'
+        + link("sss", fmsg["faq"]) + link("iletisim", fmsg["contact"])
+        + f'<li><a href="https://www.kadarchitect.com/portfolio/kayasis-villas/">{escape(fmsg["architect"])}</a></li></ul></nav>'
+        f'<div class="b2b"><h2>{escape(fmsg["col_b2b"])}</h2><p>{escape(fmsg["b2b_text"])}</p>'
+        f'<a href="{partner_path(code)}">{escape(fmsg["b2b_link"])}</a></div>'
+        '</div><div class="base"><span>© 2026 Kayasis Villas</span>'
+        f'<a href="#top">{escape(fmsg["back_to_top"])}</a></div></footer>'
     )
 
 def build_guide(code, msg, guide):
@@ -378,8 +413,8 @@ def build_guide(code, msg, guide):
         f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
         '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
         f'<meta content="{escape(guide["meta_description"])}" name="description"/>\n'
-        f'<title>{escape(guide["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}</style>\n'
-        + "\n".join(head_links) + "\n" + ld + "\n</head>\n<body>\n"
+        f'<title>{escape(guide["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}{FOOTER_CSS}</style>\n'
+        + "\n".join(head_links) + "\n" + ld + "\n</head>\n<body id=\"top\">\n"
         f'<header class="guide-head"><a class="brand" href="{home}">KAYASIS</a>'
         f'<div class="language-switch">{guide_language_menu(code, msg)}</div></header>\n'
         f'<main class="guide"><nav aria-label="Breadcrumb" class="crumbs"><a href="{home}">{escape(guide["breadcrumb_home"])}</a> / '
@@ -391,7 +426,7 @@ def build_guide(code, msg, guide):
         + f'<div class="plan-visit"><div><h3>{escape(guide["cta_heading"])}</h3><p>{escape(guide["cta_text"])}</p></div>'
         f'<div class="visit-actions"><a class="cta visit" href="{home}?topic=viewing#iletisim">{escape(guide["cta_button"])}</a>'
         f'{whatsapp_cta(msg)}</div></div></main>\n'
-        f'<footer><span>Kayasis Villas</span><a href="{home}">{escape(guide["back_home"])}</a></footer>\n</body>\n</html>\n'
+        + footer(code, partners[code]["footer"], False) + "\n</body>\n</html>\n"
     )
 
 GUIDE_REFERENCE = json.loads((ROOT / "locales/guide/en.json").read_text())
@@ -405,6 +440,88 @@ def check_guide(code, guide):
     texts += [t for c in guide["categories"] for t in [c["title"], c["intro"]] + [x for i in c["items"] for x in (i["q"], i["a"])]]
     if any(not t.strip() for t in texts):
         raise ValueError(f"Empty guide text: {code}")
+
+def build_partner(code, msg, p):
+    home = page_path(code)
+    url = ORIGIN + partner_path(code)
+    blocks = "".join(
+        f'<article><span class="num">0{i}</span><h3>{escape(b["title"])}</h3><p>{escape(b["text"])}</p></article>'
+        for i, b in enumerate(p["blocks"], 1)
+    )
+    opt = lambda value, key: f'<option value="{value}">{escape(p[key])}</option>'
+    form = (
+        f'<form class="partner-form" hidden id="partner-form">'
+        f'<label>{escape(p["f_company"])}<input name="company" required maxlength="120" autocomplete="organization"/></label>'
+        f'<label>{escape(p["f_country"])}<input name="country" required maxlength="80" autocomplete="country-name"/></label>'
+        f'<label>{escape(p["f_website"])}<input name="website" required maxlength="200" type="url" placeholder="https://"/></label>'
+        f'<label>{escape(p["f_contact"])}<input name="contact" required maxlength="100" autocomplete="name"/></label>'
+        f'<label>{escape(p["f_email"])}<input name="email" required maxlength="254" type="email" autocomplete="email"/></label>'
+        f'<label>{escape(p["f_markets"])}<input name="markets" required maxlength="160" placeholder="{escape(p["f_markets_hint"])}"/></label>'
+        f'<label>{escape(p["f_focus"])}<select name="focus">{opt("villas","o_focus_villas")}{opt("residences","o_focus_residences")}{opt("investment","o_focus_investment")}</select></label>'
+        f'<label>{escape(p["f_experience"])}<select name="experience">{opt("none","o_exp_none")}{opt("short","o_exp_short")}{opt("long","o_exp_long")}</select></label>'
+        f'<label class="wide">{escape(p["f_interest"])}<select name="interest">{opt("cobroker","o_int_cobroker")}{opt("referral","o_int_referral")}{opt("buyer","o_int_buyer")}{opt("info","o_int_info")}</select></label>'
+        f'<label class="wide">{escape(p["f_message"])}<textarea name="message" rows="4" maxlength="1200"></textarea></label>'
+        f'<div class="wide"><button class="cta" type="submit">{escape(p["f_submit"])}</button><p class="note">{escape(p["f_help"])}</p></div>'
+        '</form>'
+        f'<p class="partner-fallback">{escape(p["f_noscript"])} <a href="mailto:sales@kayasisvillas.com">sales@kayasisvillas.com</a></p>'
+    )
+    copy = {k: p[k] for k in p if k.startswith(("f_", "o_")) or k == "mail_subject"}
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "url": url,
+         "inLanguage": code, "description": p["meta_description"]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": p["breadcrumb_home"], "item": absolute(code)},
+            {"@type": "ListItem", "position": 2, "name": p["breadcrumb_page"], "item": url}]},
+    ]
+    head_links = [f'<link rel="canonical" href="{url}">']
+    head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + partner_path(i["code"])}">' for i in LOCALES]
+    head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + partner_path(DEFAULT)}">')
+    ld = "".join(
+        '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        for x in schema
+    )
+    return (
+        f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
+        '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
+        f'<meta content="{escape(p["meta_description"])}" name="description"/>\n'
+        f'<title>{escape(p["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}{FOOTER_CSS}{PARTNER_CSS}</style>\n'
+        + "\n".join(head_links) + "\n" + ld + '\n</head>\n<body id="top">\n'
+        f'<header class="guide-head"><a class="brand" href="{home}">KAYASIS</a>'
+        f'<div class="language-switch">{sub_language_menu(code, msg, partner_path)}</div></header>\n'
+        f'<main class="guide partner"><nav aria-label="Breadcrumb" class="crumbs"><a href="{home}">{escape(p["breadcrumb_home"])}</a> / '
+        f'<span aria-current="page">{escape(p["breadcrumb_page"])}</span></nav>'
+        f'<p class="eyebrow">{escape(p["eyebrow"])}</p><h1>{escape(p["h1"])}</h1><p class="loc-sub">{escape(p["subtitle"])}</p>'
+        f'<p class="lead">{escape(p["intro"])}</p>'
+        f'<div class="partner-actions"><a class="cta visit" data-interest="cobroker" href="#apply">{escape(p["cta_partner"])}</a>'
+        f'<a class="cta ghost" data-interest="buyer" href="#apply">{escape(p["cta_buyer"])}</a></div>'
+        f'<section aria-labelledby="offer"><h2 id="offer">{escape(p["blocks_heading"])}</h2><div class="offer-grid">{blocks}</div></section>'
+        f'<section class="apply" id="apply" aria-labelledby="apply-h"><h2 id="apply-h">{escape(p["form_heading"])}</h2><p>{escape(p["form_intro"])}</p>{form}</section>'
+        '</main>\n'
+        + footer(code, p["footer"], False)
+        + '\n<script id="partner-copy" type="application/json">' + json.dumps(copy, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        '<script defer src="/partners.js"></script>\n</body>\n</html>\n'
+    )
+
+PARTNER_CSS = (
+    ".partner .loc-sub{margin:-8px 0 18px}.partner-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 80px}.partner .cta.visit{background:var(--ink);color:var(--paper);border-color:var(--ink)}"
+    ".offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.offer-grid article{border-top:1px solid var(--line);padding:22px 0 26px}.offer-grid .num{font-size:10px;letter-spacing:.2em;color:#8c7250}"
+    ".offer-grid h3{font-size:22px;margin:8px 0 10px}.offer-grid p{color:#4b5348;margin:0}"
+    ".apply{background:#303d34;color:#f2efe8;padding:50px;margin-top:20px}.apply>p{color:#d2d6ce}"
+    ".partner-form:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.partner-form label{display:grid;gap:8px;font-size:10px;letter-spacing:.04em}"
+    ".partner-form input,.partner-form select,.partner-form textarea{min-width:0;width:100%;padding:10px 0;border:0;border-bottom:1px solid #829084;border-radius:0;background:transparent;color:#f2efe8;font-size:13px}"
+    ".partner-form select option{background:#303d34}.partner-form .note{color:#d2d6ce;margin-top:14px}.partner-form button{width:100%}.apply .partner-fallback{font-size:12px;margin-top:24px}"
+    "@media(max-width:700px){.offer-grid,.partner-form:not([hidden]){grid-template-columns:1fr}.apply{padding:28px}}"
+)
+
+PARTNER_REFERENCE = json.loads((ROOT / "locales/partners/en.json").read_text())
+partners = {}
+for locale in LOCALES:
+    code = locale["code"]
+    data = json.loads((ROOT / f"locales/partners/{code}.json").read_text())
+    if (data.keys() != PARTNER_REFERENCE.keys() or data["footer"].keys() != PARTNER_REFERENCE["footer"].keys()
+            or len(data["blocks"]) != len(PARTNER_REFERENCE["blocks"])):
+        raise ValueError(f"Partner content differs from English: {code}")
+    partners[code] = data
 
 guides = {}
 for locale in LOCALES:
@@ -459,6 +576,8 @@ for locale in LOCALES:
         f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
     ))
     page = page.replace("@@GUIDE_LINK@@", f'<a class="guide-link" href="{guide_path(code)}">{escape(guides[code]["home_link_label"])}</a>')
+    page = page.replace("@@FOOTER@@", footer(code, partners[code]["footer"], True))
+    page = page.replace("@@FOOTER_CSS@@", FOOTER_CSS)
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
     page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages)]))
@@ -474,6 +593,9 @@ for locale in LOCALES:
     guide_dir = ROOT / guide_path(code).strip("/")
     guide_dir.mkdir(parents=True, exist_ok=True)
     (guide_dir / "index.html").write_text(build_guide(code, messages, guides[code]), encoding="utf-8")
+    partner_dir = ROOT / partner_path(code).strip("/")
+    partner_dir.mkdir(parents=True, exist_ok=True)
+    (partner_dir / "index.html").write_text(build_partner(code, messages, partners[code]), encoding="utf-8")
 
 # The legacy Turkish address is served by a permanent redirect in Vercel.
 legacy = ROOT / DEFAULT / "index.html"
@@ -487,7 +609,7 @@ XHTML = "http://www.w3.org/1999/xhtml"
 ET.register_namespace("", SITEMAP)
 ET.register_namespace("xhtml", XHTML)
 urlset = ET.Element(f"{{{SITEMAP}}}urlset")
-for url_of in (absolute, lambda c: ORIGIN + guide_path(c)):
+for url_of in (absolute, lambda c: ORIGIN + guide_path(c), lambda c: ORIGIN + partner_path(c)):
     for locale in LOCALES:
         item = ET.SubElement(urlset, f"{{{SITEMAP}}}url")
         ET.SubElement(item, f"{{{SITEMAP}}}loc").text = url_of(locale["code"])
@@ -503,4 +625,4 @@ ET.indent(urlset)
 (ROOT / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\nDisallow: /locales/\nDisallow: /scripts/\n\nSitemap: {ORIGIN}/sitemap.xml\n"
 )
-print(f"Built {len(LOCALES)} localized landing pages and {len(LOCALES)} location guides.")
+print(f"Built {len(LOCALES)} landing pages, {len(LOCALES)} location guides and {len(LOCALES)} partner pages.")
