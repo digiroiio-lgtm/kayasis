@@ -215,6 +215,35 @@ def sales_contact(msg, code):
         return ""
     return f'<div class="sales-contact"><p class="eyebrow">{escape(msg["your_contact"])}</p><dl>{"".join(lines)}</dl></div>'
 
+WHY_CARDS = [
+    # (key, own photo or None, icon for cards without a Kayasis photo)
+    ("peace", "yerlesim", None),
+    ("edu", None, "education"),
+    ("health", None, "health"),
+    ("coast", None, "coast"),
+    ("growth", "panorama", None),
+]
+ICON_PATHS["coast"] = '<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/>'
+
+def why_cards(msg):
+    """Location advantages. Only Kayasis's own photography is used; other
+    cards show an icon until licensed photos are supplied."""
+    cards = []
+    for key, photo, icon_name in WHY_CARDS:
+        if photo:
+            visual = (
+                f'<img alt="" decoding="async" loading="lazy" height="1200" width="1600" '
+                f'sizes="(max-width:700px) 90vw, 30vw" src="/images/{photo}-640.webp" '
+                f'srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>'
+            )
+        else:
+            visual = f'<div class="why-icon">{icon(icon_name).replace("26", "54")}</div>'
+        cards.append(
+            f'<article class="why-card">{visual}<h3>{escape(msg["why_" + key + "_t"])}</h3>'
+            f'<p>{escape(msg["why_" + key])}</p></article>'
+        )
+    return f'<div class="why-location"><h3 class="why-title">{escape(msg["why_heading"])}</h3><div class="why-grid">{"".join(cards)}</div></div>'
+
 def whatsapp_cta(msg):
     number = DATA["sales"]["whatsapp"]
     if not number:
@@ -274,6 +303,7 @@ for locale in LOCALES:
     page = page.replace("@@DELIVERY@@", delivery(messages, code))
     page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
     page = page.replace("@@WHATSAPP_CTA@@", whatsapp_cta(messages))
+    page = page.replace("@@WHY_CARDS@@", why_cards(messages))
     page = page.replace("@@SALES_CONTACT@@", sales_contact(messages, code))
     page = page.replace("@@VILLA_OPTIONS@@", "".join(
         f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
