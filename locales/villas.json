@@ -230,5 +230,9 @@
     "phone": null,
     "whatsapp": "+90 532 577 88 74",
     "languages": []
+  },
+  "neighborhood_gallery": {
+    "_how": "Çevre galerisi en az 3 fotoğraf eklenince sitede görünür. Her kayıt: photo = images/ klasöründeki dosya adı kökü (images/<photo>-640.webp ve -1600.webp), place = konum rehberindeki yer anahtarı (konyaalti, kaleici, termessos...), credit = isteğe bağlı fotoğraf sahibi (düz metin, link değil). Yalnızca kullanma hakkınız olan fotoğrafları ekleyin.",
+    "photos": []
   }
 }

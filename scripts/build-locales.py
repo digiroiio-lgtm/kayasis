@@ -244,6 +244,36 @@ def why_cards(msg):
         )
     return f'<div class="why-location"><h3 class="why-title">{escape(msg["why_heading"])}</h3><div class="why-grid">{"".join(cards)}</div></div>'
 
+NEIGHBOURHOOD = DATA.get("neighborhood_gallery", {}).get("photos", [])
+for shot in NEIGHBOURHOOD:
+    if not re.fullmatch(r"[a-z0-9-]+", shot["photo"]):
+        raise ValueError(f"Invalid photo name: {shot['photo']}")
+    for size in (640, 1600):
+        if not (ROOT / f"images/{shot['photo']}-{size}.webp").exists():
+            raise ValueError(f"Missing images/{shot['photo']}-{size}.webp")
+
+def neighbourhood_gallery(msg):
+    """Shown only once at least three licensed photos are listed."""
+    if len(NEIGHBOURHOOD) < 3:
+        return ""
+    figures = []
+    for shot in NEIGHBOURHOOD:
+        name = escape(msg["place_" + shot["place"]])
+        credit = f'<small>{escape(shot["credit"])}</small>' if shot.get("credit") else ""
+        figures.append(
+            f'<figure><img alt="{name}" decoding="async" loading="lazy" height="1200" width="1600" '
+            f'sizes="(max-width:700px) 82vw, 40vw" src="/images/{shot["photo"]}-1600.webp" '
+            f'srcset="/images/{shot["photo"]}-640.webp 640w, /images/{shot["photo"]}-1600.webp 1600w"/>'
+            f'<figcaption>{name}<span>{escape(msg["why_" + shot["place"]])}</span>{credit}</figcaption></figure>'
+        )
+    return (
+        f'<section id="cevre"><p class="eyebrow">{escape(msg["nbg_eyebrow"])}</p><h2>{escape(msg["nbg_heading"])}</h2>'
+        f'<p class="nbg-intro">{escape(msg["nbg_intro"])}</p><div class="nbg-strip">{"".join(figures)}</div></section>'
+    )
+
+def nbg_menu(msg):
+    return f'<a href="#cevre">{escape(msg["nbg_eyebrow"])}</a>' if len(NEIGHBOURHOOD) >= 3 else ""
+
 def whatsapp_cta(msg):
     number = DATA["sales"]["whatsapp"]
     if not number:
@@ -304,6 +334,8 @@ for locale in LOCALES:
     page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
     page = page.replace("@@WHATSAPP_CTA@@", whatsapp_cta(messages))
     page = page.replace("@@WHY_CARDS@@", why_cards(messages))
+    page = page.replace("@@NEIGHBOURHOOD_GALLERY@@", neighbourhood_gallery(messages))
+    page = page.replace("@@NBG_MENU@@", nbg_menu(messages))
     page = page.replace("@@SALES_CONTACT@@", sales_contact(messages, code))
     page = page.replace("@@VILLA_OPTIONS@@", "".join(
         f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
