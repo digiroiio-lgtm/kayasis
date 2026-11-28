@@ -6,114 +6,19 @@
 <meta name="description" content="Antalya Döşemealtı’nda KAD Architect imzalı 10 müstakil villa. Kayasis’in mimarisini keşfedin, iki villa tipinin kat planları için bilgi alın.">
 <title>Kayasis Villas | Döşemealtı, Antalya</title>
 <style>
-:root {
-  color-scheme: light;
-  --brand-1: #8c7e6d;
-  --brand-2: #c8b89a;
-  --brand-3: #3b82f6;
-  --brand-4: #ddd0bc;
-  --paper: var(--brand-4);
-  --ink: #211e1a;
-  --line: var(--brand-1);
-  --sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--sans)}
-a{color:inherit}
-header,main,footer{width:min(1160px,92%);margin:auto}
-header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
-header,footer{padding:1.4rem 0;border-bottom:1px solid var(--line)}
-.brand{font:600 1.6rem var(--sans);letter-spacing:-.06em;text-decoration:none}
-nav a{font-size:.9rem;text-underline-offset:.25em}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;background:var(--brand-2);color:var(--ink);margin:2rem 0 4rem;overflow:hidden}
-.hero-copy{padding:clamp(1.6rem,6vw,5rem)}
-h1,h2,h3{font-family:inherit;letter-spacing:-.045em;font-weight:normal;line-height:1.05;margin:.35em 0}
-h1{font-size:clamp(3rem,7vw,6.6rem)}
-h2{font-size:clamp(2rem,4vw,3.7rem)}
-h3{font-size:2rem}
-.eyebrow{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase}
-.cta{display:inline-block;margin-top:1rem;padding:.75rem 1rem;background:var(--brand-3);color:#101318;font-weight:650;text-decoration:none}
-section{margin-bottom:4rem;scroll-margin-top:1rem}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-article{border:1px solid var(--line);padding:1.5rem}
-details{margin-top:1rem}
-summary{cursor:pointer;color:var(--ink);font-weight:650}
-.villas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem}
-.villas li{border:1px solid var(--line);padding:.8rem .5rem;text-align:center}
-footer{border-top:1px solid var(--line);border-bottom:0}
-@media(max-width:640px){.hero,.cards{grid-template-columns:1fr}.villas{grid-template-columns:repeat(2,1fr)}}
-.cover{width:100%;height:100%;min-height:300px;object-fit:cover}.gallery{margin:0}.gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--brand-2);display:block}.controls{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.controls button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:.6rem 1rem;cursor:pointer}footer a{padding:.4em}
-article { background:var(--brand-2); border:0; border-top:3px solid var(--brand-1); }
-:focus-visible { outline:3px solid var(--brand-3); outline-offset:4px; }
-.controls button:hover { background:var(--brand-2); }
-.spread { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,7vw,6rem); padding-top:2rem; border-top:1px solid var(--line); }
-.spread p { max-width:52ch; }
-.secondary { display:inline-block; padding:.75rem; text-underline-offset:.25em; }
-dl { margin-top:2rem; }
-dl div,.requests a { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line); }
-dd { font-size:1.45rem; margin:0; }
-.requests a { text-decoration:none; }
-.requests a span:first-child { font-size:1.45rem; }
-.requests a:hover span:last-child { text-decoration:underline; }
-.contact { padding:clamp(1.5rem,5vw,4rem); background:var(--ink); color:var(--paper); }
-.contact p { max-width:57ch; }
-@media(max-width:700px){.spread{grid-template-columns:1fr;gap:1rem}nav{gap:1rem}.hero-copy{padding:1.6rem}}
-#enquiry:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; margin:2rem 0; }
-#enquiry label { display:grid; gap:.4rem; }
-#enquiry input,#enquiry select,#enquiry textarea { width:100%; min-width:0; padding:.8rem; border:1px solid var(--line); border-radius:0; background:var(--paper); color:var(--ink); font:inherit; }
-#enquiry textarea { resize:vertical; }
-#enquiry .wide { grid-column:1/-1; }
-#enquiry button { font:inherit; font-weight:650; border:0; cursor:pointer; }
-@media(max-width:640px){#enquiry:not([hidden]){grid-template-columns:1fr}}
-.masthead { position:absolute; inset:0 0 auto; z-index:3; width:90%; padding:1.4rem 0; color:white; border-bottom:1px solid #ffffff70; }
-.masthead .brand { font:500 1.25rem var(--sans); letter-spacing:.28em; }
-.menu { position:relative; margin:0; }
-.menu summary { color:white; list-style:none; padding:.5rem; font-weight:500; }
-.menu summary::-webkit-details-marker { display:none; }
-.menu nav { position:absolute; right:0; top:100%; display:grid; gap:0; min-width:12rem; padding:.5rem; background:var(--paper); color:var(--ink); }
-.menu nav a { padding:.65rem 1rem; }
-.hero { display:flex; align-items:flex-end; isolation:isolate; position:relative; margin:0 calc(50% - 50vw) 4rem; min-height:100vh; min-height:100svh; color:white; background:#272a28; }
-.hero .cover { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:50% 58%; }
-.hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#0007,transparent 30%,transparent 50%,#101613e3); }
-.hero-copy { width:100%; padding:6rem 5vw clamp(2rem,6vh,5rem); }
-.hero h1 { font:400 clamp(3.6rem,8vw,8rem)/1.06 Georgia,serif; letter-spacing:-.055em; margin:.15em 0 .25em; }
-.hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1.6rem; }
-.hero-actions a { text-underline-offset:.35em; }
-.hero-actions a:first-child { background:var(--paper); color:var(--ink); padding:.65rem 1.4rem; text-decoration:none; }
-
-:root { --paper:#f1eee7; --brand-2:#d9d0bf; --line:#b9ae9d; --ink:#292c28; }
-body { font-size:15px; line-height:1.75; }
-main { width:min(1280px,90%); }
-section { margin-bottom:clamp(4rem,9vw,9rem); }
-h2 { font-family:Georgia,serif; font-size:clamp(2.2rem,4.2vw,4rem); line-height:1.15; letter-spacing:-.035em; }
-h3 { font-family:Georgia,serif; }
-.eyebrow { font-size:.65rem; letter-spacing:.2em; }
-.hero h1 { font-size:clamp(2.8rem,7.4vw,7rem); overflow-wrap:normal; }
-.hero-actions { gap:1rem; margin-top:2rem; }
-.hero-actions a,.cta { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.9rem 1.8rem; font-family:var(--sans); font-size:.65rem; line-height:1.4; font-weight:500; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; border:1px solid #e9e3d5a0; background:transparent; color:#f5f1e8; transition:background .2s,color .2s; }
-.hero-actions a:first-child { padding:.9rem 1.8rem; background:#ded4c0; color:#292c28; border-color:#ded4c0; }
-.hero-actions a:hover,.cta:hover { background:#f1eee7; color:#292c28; }
-.hero-actions a:first-child:hover { background:#f1eee7; }
-.spread { padding-top:3rem; }
-.spread p { color:#595b54; }
-dl div { padding:.85rem 0; }
-dt { font-size:.75rem; }
-dd { font-family:Georgia,serif; font-size:1.25rem; text-align:right; }
-summary { font-size:.75rem; letter-spacing:.035em; }
-.requests a span:first-child { font-family:Georgia,serif; font-size:1.7rem; }
-.requests a span:last-child { font-size:.65rem; letter-spacing:.08em; }
-.gallery img { background:#d9d0bf; }
-.controls button { border:0; font-size:.7rem; letter-spacing:.08em; }
-.contact { background:#303a33; padding:clamp(2rem,6vw,6rem); }
-.contact>p { color:#d7d9d1; }
-#enquiry input,#enquiry select,#enquiry textarea { background:transparent; color:#f1eee7; border-color:#879086; }
-#enquiry select option { background:#303a33; }
-#enquiry label { font-size:.75rem; letter-spacing:.03em; }
-#enquiry button { background:#ded4c0; color:#292c28; font-size:.65rem; font-weight:500; }
-#enquiry .wide p { font-size:.75rem; color:#c6cbc4; }
-footer { font-size:.75rem; padding:2rem 0; }
-@media(max-width:640px){.hero-copy{padding-bottom:3rem}.hero-actions{gap:.7rem}.hero-actions a{padding:.9rem 1rem}.hero-actions a:first-child{padding:.9rem 1rem}.hero h1{font-size:clamp(2.6rem,10vw,4rem)}.masthead .brand{font-size:1rem}.spread{padding-top:2rem}dd{max-width:55%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--paper:#f2efe8;--ink:#30382f;--line:#c5bcad;--sand:#dfd5c2;--sans:ui-sans-serif,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.8 var(--sans)}a{color:inherit;text-underline-offset:5px}button,input,select,textarea{font:inherit}button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid #aa8b5e;outline-offset:5px}
+main,footer{width:min(1280px,88%);margin:auto}section{margin-bottom:100px;scroll-margin-top:30px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.04em}h2{font-size:clamp(2.3rem,4.1vw,4rem);margin:12px 0 28px}p{margin:0 0 22px}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase}img{display:block;max-width:100%;height:auto}figure{margin:0}figcaption{font-size:12px;color:#62695e;margin-top:14px}
+.masthead{position:absolute;inset:0 0 auto;width:88%;margin:auto;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:28px 0;color:#fff;border-bottom:1px solid #ffffff60}.brand{text-decoration:none;font-size:18px;letter-spacing:.3em}.menu{position:relative}.menu summary{cursor:pointer;list-style:none;font-size:11px;letter-spacing:.15em}.menu summary::-webkit-details-marker{display:none}.menu nav{position:absolute;right:0;top:35px;display:grid;min-width:190px;padding:16px;background:var(--paper);color:var(--ink)}.menu nav a{padding:8px;text-decoration:none;font-size:12px}
+.hero{margin:0 calc(50% - 50vw) 100px;min-height:100svh;position:relative;isolation:isolate;display:flex;align-items:flex-end;color:white;background:#30382f}.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;z-index:-2}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0005,transparent 35%,#0f1b16cc)}.hero-copy{padding:150px 6vw 65px;width:100%}.hero h1{font-size:clamp(3rem,8vw,8rem);margin:10px 0 32px}.hero-actions{display:flex;flex-wrap:wrap;gap:14px}.hero-actions a,.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:15px 28px;border:1px solid #e9e3d580;text-decoration:none;text-transform:uppercase;font:500 10px/1.5 var(--sans);letter-spacing:.17em;background:transparent;color:inherit;cursor:pointer}.hero-actions a:first-child,.cta{background:var(--sand);color:var(--ink);border-color:var(--sand)}.hero-actions a:hover,.cta:hover{background:#f2efe8;color:var(--ink)}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}.spread p{max-width:52ch;color:#62695e}dl{margin:28px 0}dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding:12px 0}dt{font-size:11px;max-width:50%}dd{margin:0;text-align:right;font-family:Georgia,serif;font-size:18px;max-width:60%}details{margin-top:16px}summary{cursor:pointer;font-size:12px}details p{margin-top:20px}.architecture-images{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start}.architecture-images figure:last-child{margin-top:110px}.architecture-images img{width:100%;aspect-ratio:4/5;object-fit:cover}
+#galeri>h2{margin-bottom:35px}.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover}.controls{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.controls button{background:none;border:0;padding:8px 0;cursor:pointer;font-size:11px;letter-spacing:.08em;color:var(--ink)}#position{font-size:11px}
+#villa-tipleri{border-top:1px solid var(--line);padding-top:55px}.requests a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:24px 0;border-bottom:1px solid var(--line);gap:20px}.requests a span:first-child{font:26px Georgia,serif}.requests a span:last-child{font-size:10px;letter-spacing:.1em}.requests a:hover{color:#8c7250}
+.location-photo{margin-bottom:45px}.location-photo img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 65%}#konum a{font-size:12px}
+.contact{background:#303d34;color:#f2efe8;padding:65px;display:grid;grid-template-columns:1fr 1.2fr;gap:9%}.contact h2{font-size:clamp(2rem,3.4vw,3.3rem)}.contact p{color:#d2d6ce;font-size:13px}.sales-link{font-size:13px}.contact .eyebrow{font-size:9px}#enquiry:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:20px}#enquiry label{display:grid;gap:8px;font-size:10px;letter-spacing:.04em}#enquiry input,#enquiry select,#enquiry textarea{min-width:0;width:100%;padding:10px 0;border:0;border-bottom:1px solid #829084;border-radius:0;background:transparent;color:#f2efe8;font-size:13px}#enquiry select option{background:#303d34}#enquiry textarea{resize:vertical}.wide{grid-column:1/-1}#enquiry .wide p{font-size:10px;margin-top:15px}#enquiry button{width:100%}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap;padding:35px 0 50px;font-size:11px}footer span{letter-spacing:.18em;text-transform:uppercase}
+@media(max-width:700px){section{margin-bottom:60px}.hero{margin-bottom:60px}.hero-copy{padding-bottom:45px}.hero h1{font-size:12vw}.brand{font-size:15px}.spread{grid-template-columns:1fr;gap:25px}.architecture-images{gap:20px}.architecture-images figure:last-child{margin-top:50px}.architecture-images figcaption{font-size:10px}.contact{padding:30px;grid-template-columns:1fr;gap:25px}#enquiry:not([hidden]){grid-template-columns:1fr}.location-photo img{aspect-ratio:4/3}.hero-actions a{padding:14px 18px;font-size:9px}dd{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -146,18 +51,18 @@ footer { font-size:.75rem; padding:2rem 0; }
 </dl>
 </details>
 </div></section>
-<section id="galeri"><h2>Proje galerisi</h2><figure class="gallery"><img id="frame" loading="lazy" decoding="async" src="images/avlu-1600.webp" srcset="images/avlu-640.webp 640w, images/avlu-1600.webp 1600w" sizes="(max-width: 1260px) 92vw, 1160px" width="1600" height="1200" alt="Havuz terasından ahşap balkon panellerine bakış"><figcaption class="controls"><button id="prev" type="button">← Önceki</button><span id="position" aria-live="polite">1 / 5</span><button id="next" type="button">Sonraki →</button></figcaption></figure></section>
+<section class="architecture-images" aria-label="Mimari detaylar"><figure><img class="" src="images/balkon-1600.webp" srcset="images/balkon-640.webp 640w, images/balkon-1600.webp 1600w" sizes="(max-width:700px) 90vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Kayasis’in geniş cam yüzeyleri ve ahşap balkon panelleri"><figcaption>Işık, malzeme ve yalın çizgiler.</figcaption></figure><figure><img class="" src="images/yerlesim-1600.webp" srcset="images/yerlesim-640.webp 640w, images/yerlesim-1600.webp 1600w" sizes="(max-width:700px) 90vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Kayasis villalarının bahçeleri ve ara mesafeleri"><figcaption>Her eve kendi alanını açan bir yerleşim.</figcaption></figure></section><section id="galeri"><p class="eyebrow">Dış mekânlar</p><h2>Yaşamın dışa açıldığı yer.</h2><figure class="gallery"><img id="frame" loading="lazy" decoding="async" src="images/avlu-1600.webp" srcset="images/avlu-640.webp 640w, images/avlu-1600.webp 1600w" sizes="(max-width: 1260px) 92vw, 1160px" width="1600" height="1200" alt="Havuz terasından ahşap balkon panellerine bakış"><figcaption class="controls"><button id="prev" type="button">← Önceki</button><span id="position" aria-live="polite">1 / 5</span><button id="next" type="button">Sonraki →</button></figcaption></figure></section>
 <section id="villa-tipleri" class="spread">
-<div><p class="eyebrow">Villa tipleri</p><h2>Kat planları</h2><p>Oda dağılımını, katlar arasındaki bağlantıyı ve kullanım alanlarını karşılaştırmak için Kayasis Villas satış ekibinden plan isteyebilirsiniz.</p></div>
-<div class="requests"><a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Tip%20A%20kat%20plan%C4%B1%20talebi"><span>Tip A</span><span>Plan talep edin</span></a>
-<a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Tip%20B%20kat%20plan%C4%B1%20talebi"><span>Tip B</span><span>E-postayla iste ↗</span></a>
-<a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Her%20iki%20plan%20kat%20plan%C4%B1%20talebi"><span>Her iki plan</span><span>E-postayla iste ↗</span></a></div></section>
-<section id="konum" class="spread"><div><p class="eyebrow">Konum</p><h2>Döşemealtı, Antalya</h2></div><div><p>Proje Antalya’nın Döşemealtı ilçesinde yer alıyor.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=D%C3%B6%C5%9Femealt%C4%B1%2C+Antalya">Döşemealtı’nı haritada gör ↗</a></div></section>
-<section id="iletisim" class="contact">
+<div><p class="eyebrow">Villa tipleri</p><h2>İki farklı plan.<br>Size ait bir yaşam.</h2><p>İki villa tipini keşfetmek ve güncel plan bilgisi almak için satış ekibimizle görüşün.</p></div>
+<div class="requests"><a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Tip%20A%20kat%20plan%C4%B1%20talebi"><span>Tip A</span><span>Plan talebi</span></a>
+<a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Tip%20B%20kat%20plan%C4%B1%20talebi"><span>Tip B</span><span>Plan talep edin</span></a>
+<a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Her%20iki%20plan%20kat%20plan%C4%B1%20talebi"><span>Her iki plan</span><span>Plan talep edin</span></a><p style="margin-top:28px;font-size:12px">Villa başına yaklaşık talep edilen fiyat<br><strong style="font:24px Georgia,serif;color:var(--ink)">€820.000 – €850.000</strong></p></div></section>
+<section class="location-photo" aria-label="Yerleşim ve çevresi"><img class="" src="images/panorama-1600.webp" srcset="images/panorama-640.webp 640w, images/panorama-1600.webp 1600w" sizes="(max-width:700px) 90vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Kayasis’in tamamı ve Döşemealtı çevresinin havadan görünümü"></section><section id="konum" class="spread"><div><p class="eyebrow">Konum</p><h2>Döşemealtı, Antalya</h2></div><div><p>Antalya’nın Döşemealtı ilçesinde, on müstakil villadan oluşan bir yerleşim.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=D%C3%B6%C5%9Femealt%C4%B1%2C+Antalya">Döşemealtı’nı haritada gör ↗</a></div></section>
+<section id="iletisim" class="contact"><div class="contact-intro">
 <p class="eyebrow">Kayasis Villas · Döşemealtı</p>
 <h2>Kayasis’i yakından tanıyın</h2>
 <p>Fiyat ve müsaitlik sorabilir, kat planı isteyebilir veya özel ziyaret için tarih önerebilirsiniz.</p>
-<form id="enquiry" hidden>
+<a class="sales-link" href="mailto:sales@kayasisvillas.com">sales@kayasisvillas.com</a></div><form id="enquiry" hidden>
 <label>Ad soyad<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>E-posta<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>İlgilendiğiniz villa<select name="villa"><option>Henüz karar vermedim</option><option>Tip A</option><option>Tip B</option><option>Her iki tip</option></select></label>
@@ -167,7 +72,6 @@ footer { font-size:.75rem; padding:2rem 0; }
 <div class="wide"><button class="cta" type="submit">Görüşme talebi oluştur</button>
 <p>Taslağı e-posta uygulamanızdan Kayasis Villas satış ekibine gönderebilirsiniz.</p></div>
 </form>
-<a href="mailto:sales@kayasisvillas.com">sales@kayasisvillas.com</a>
 </section>
 </main>
 <footer><span>Kayasis Villas</span><a href="https://www.kadarchitect.com/portfolio/kayasis-villas/">Mimarın proje dosyası ↗</a><a href="#baslik">Başa dön</a></footer>
