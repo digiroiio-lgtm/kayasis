@@ -304,7 +304,7 @@ SLUGS = {item["code"]: item["guideSlug"] for item in LOCALES}
 STYLE = re.search(r"<style>(.*?)</style>", SOURCE, re.S)[1].replace("@@FOOTER_CSS@@", "")
 GUIDE_CSS = (
     ".guide-head{display:flex;align-items:center;justify-content:space-between;gap:25px;width:88%;margin:auto;padding:28px 0;border-bottom:1px solid var(--line)}"
-    ".guide-head .brand{text-decoration:none;font-size:18px;letter-spacing:.3em}"
+    ".guide-head .brand{text-decoration:none;font-size:26px;line-height:1;letter-spacing:.3em}"
     ".guide{width:min(980px,88%);margin:60px auto 0}.crumbs{font-size:11px;letter-spacing:.04em;margin-bottom:40px}.crumbs a{color:#62695e}"
     ".guide h1{font-size:clamp(2.6rem,5.5vw,5rem);margin:10px 0 26px}.guide .lead{font-size:17px;max-width:62ch;color:#4b5348}"
     ".toc{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 70px}.toc a{border:1px solid var(--line);padding:9px 16px;font-size:12px;text-decoration:none}.toc a:hover{background:var(--sand)}"
@@ -313,7 +313,7 @@ GUIDE_CSS = (
     ".qa summary::-webkit-details-marker{display:none}.qa summary:after{content:\"+\";position:absolute;right:4px;top:20px;font:22px var(--sans)}.qa[open] summary:after{content:\"\\2013\"}"
     ".qa h3{font-size:20px;line-height:1.35;letter-spacing:-.01em;margin:0}.qa p{margin:0 0 14px;max-width:66ch;color:#4b5348}.qa .more{display:inline-block;margin-bottom:22px;font-size:12px}"
     ".guide .plan-visit{margin:30px 0 80px}.guide footer{width:100%}"
-    "@media(max-width:700px){.guide{margin-top:35px}.qa h3{font-size:17px}.guide .plan-visit{padding:28px}}"
+    "@media(max-width:700px){.guide-head .brand{font-size:19px;letter-spacing:.24em}.guide{margin-top:35px}.qa h3{font-size:17px}.guide .plan-visit{padding:28px}}"
 )
 
 def guide_path(code):
