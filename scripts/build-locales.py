@@ -156,6 +156,21 @@ def number(value, code):
     point = "." if code == "en" else ","
     return whole.replace(",", separator) + (point + decimals if decimals else "")
 
+ICON_PATHS = {
+    "transport": '<path d="M2 16l20-6-20-6 3 6-3 6z"/><path d="M5 10h9"/>',
+    "education": '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/>',
+    "health": '<path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/><path d="M7 12h3l1.5-2.5 2 5 1.5-2.5h2"/>',
+    "shopping": '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    "leisure": '<path d="M12 21v-6"/><path d="M12 15c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6z"/><path d="M3 21h18"/>',
+}
+
+def icon(category):
+    return (
+        '<svg aria-hidden="true" class="cat-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" '
+        'stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">'
+        + ICON_PATHS[category] + "</svg>"
+    )
+
 def location_guide(msg, code):
     """Five categories of nearby places. Distances appear only once they have
     been measured from the villas themselves (measured_from == "project")."""
@@ -177,7 +192,7 @@ def location_guide(msg, code):
                 f'<li><span><strong>{escape(msg["place_" + item["place"]])}</strong>'
                 f'<small>{escape(msg["why_" + item["place"]])}</small></span>{distance}</li>'
             )
-        blocks.append(f'<div class="place-group"><h3>{escape(msg["cat_" + category])}</h3><ul>{"".join(rows)}</ul></div>')
+        blocks.append(f'<div class="place-group">{icon(category)}<h3>{escape(msg["cat_" + category])}</h3><ul>{"".join(rows)}</ul></div>')
     note = msg["loc_measured_note"] if any_measured else msg["loc_pending_note"]
     return f'<div class="place-grid">{"".join(blocks)}</div><p class="note">{escape(note)}</p>'
 
