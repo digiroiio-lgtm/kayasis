@@ -65,14 +65,29 @@ dd { font-size:1.45rem; margin:0; }
 #enquiry .wide { grid-column:1/-1; }
 #enquiry button { font:inherit; font-weight:650; border:0; cursor:pointer; }
 @media(max-width:640px){#enquiry:not([hidden]){grid-template-columns:1fr}}
+.masthead { position:absolute; inset:0 0 auto; z-index:3; width:90%; padding:1.4rem 0; color:white; border-bottom:1px solid #ffffff70; }
+.masthead .brand { font:500 1.25rem var(--sans); letter-spacing:.28em; }
+.menu { position:relative; margin:0; }
+.menu summary { color:white; list-style:none; padding:.5rem; font-weight:500; }
+.menu summary::-webkit-details-marker { display:none; }
+.menu nav { position:absolute; right:0; top:100%; display:grid; gap:0; min-width:12rem; padding:.5rem; background:var(--paper); color:var(--ink); }
+.menu nav a { padding:.65rem 1rem; }
+.hero { display:flex; align-items:flex-end; isolation:isolate; position:relative; margin:0 calc(50% - 50vw) 4rem; min-height:100vh; min-height:100svh; color:white; background:#272a28; }
+.hero .cover { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:50% 58%; }
+.hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#0007,transparent 30%,transparent 50%,#101613e3); }
+.hero-copy { width:100%; padding:6rem 5vw clamp(2rem,6vh,5rem); }
+.hero h1 { font:400 clamp(3.6rem,8vw,8rem)/1.06 Georgia,serif; letter-spacing:-.055em; margin:.15em 0 .25em; }
+.hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1.6rem; }
+.hero-actions a { text-underline-offset:.35em; }
+.hero-actions a:first-child { background:var(--paper); color:var(--ink); padding:.65rem 1.4rem; text-decoration:none; }
 </style>
 </head>
 <body>
-<header><a class="brand" href="#">Kayasis Villas</a><nav aria-label="Bölümler"><a href="#mimari">Proje</a><a href="#galeri">Galeri</a><a href="#villa-tipleri">Kat planları</a><a href="#konum">Konum</a><a href="#iletisim">İletişim</a></nav></header>
+<header class="masthead"><a class="brand" href="#baslik" aria-label="Kayasis Villas">KAYASIS</a><details class="menu"><summary>Menü ☰</summary><nav aria-label="Bölümler"><a href="#mimari">Proje</a><a href="#galeri">Galeri</a><a href="#villa-tipleri">Kat planları</a><a href="#konum">Konum</a><a href="#iletisim">İletişim</a></nav></details></header>
 <main>
 <section class="hero" aria-labelledby="baslik">
-<div class="hero-copy"><p class="eyebrow">Döşemealtı, Antalya</p><h1 id="baslik">Kayasis Villas</h1><p>Mahremiyeti gözeten bir yerleşimde 10 müstakil villa.</p><a class="cta" href="#villa-tipleri">Kat planlarını sor</a> <a class="secondary" href="#galeri">Galeriyi gez ↓</a></div>
-<img class="cover" fetchpriority="high" decoding="async" src="images/cephe-1600.webp" srcset="images/cephe-640.webp 640w, images/cephe-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1260px) 44vw, 552px" width="1600" height="1200" alt="Kayasis villasının cam balkonlu köşe cephesi">
+<div class="hero-copy"><p class="eyebrow">Döşemealtı / Antalya</p><h1 id="baslik">Kayasis Villas</h1><div class="hero-actions"><a href="#iletisim">Bilgi alın ↗</a><a href="#galeri">Galeriyi keşfedin ↓</a></div></div>
+<img class="cover" fetchpriority="high" decoding="async" src="images/cephe-1600.webp" srcset="images/cephe-640.webp 640w, images/cephe-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Kayasis villasının cam balkonlu köşe cephesi">
 </section>
 <section id="mimari" class="spread">
 <div><p class="eyebrow">KAD Architect</p><h2>Bir balkonun mahremiyeti yerleşim planında başlar.</h2></div>
@@ -157,6 +172,14 @@ function changeImage(step) {
 }
 document.getElementById('prev').onclick = () => changeImage(-1);
 document.getElementById('next').onclick = () => changeImage(1);
+const menu = document.querySelector('.menu');
+menu.querySelector('nav').addEventListener('click', () => { menu.open = false; });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
 const enquiry = document.getElementById('enquiry');
 enquiry.hidden = false;
 document.querySelectorAll('.requests a').forEach(link => {
