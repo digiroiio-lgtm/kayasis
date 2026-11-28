@@ -80,17 +80,51 @@ dd { font-size:1.45rem; margin:0; }
 .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1.6rem; }
 .hero-actions a { text-underline-offset:.35em; }
 .hero-actions a:first-child { background:var(--paper); color:var(--ink); padding:.65rem 1.4rem; text-decoration:none; }
+
+:root { --paper:#f1eee7; --brand-2:#d9d0bf; --line:#b9ae9d; --ink:#292c28; }
+body { font-size:15px; line-height:1.75; }
+main { width:min(1280px,90%); }
+section { margin-bottom:clamp(4rem,9vw,9rem); }
+h2 { font-family:Georgia,serif; font-size:clamp(2.2rem,4.2vw,4rem); line-height:1.15; letter-spacing:-.035em; }
+h3 { font-family:Georgia,serif; }
+.eyebrow { font-size:.65rem; letter-spacing:.2em; }
+.hero h1 { font-size:clamp(2.8rem,7.4vw,7rem); overflow-wrap:normal; }
+.hero-actions { gap:1rem; margin-top:2rem; }
+.hero-actions a,.cta { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.9rem 1.8rem; font-family:var(--sans); font-size:.65rem; line-height:1.4; font-weight:500; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; border:1px solid #e9e3d5a0; background:transparent; color:#f5f1e8; transition:background .2s,color .2s; }
+.hero-actions a:first-child { padding:.9rem 1.8rem; background:#ded4c0; color:#292c28; border-color:#ded4c0; }
+.hero-actions a:hover,.cta:hover { background:#f1eee7; color:#292c28; }
+.hero-actions a:first-child:hover { background:#f1eee7; }
+.spread { padding-top:3rem; }
+.spread p { color:#595b54; }
+dl div { padding:.85rem 0; }
+dt { font-size:.75rem; }
+dd { font-family:Georgia,serif; font-size:1.25rem; text-align:right; }
+summary { font-size:.75rem; letter-spacing:.035em; }
+.requests a span:first-child { font-family:Georgia,serif; font-size:1.7rem; }
+.requests a span:last-child { font-size:.65rem; letter-spacing:.08em; }
+.gallery img { background:#d9d0bf; }
+.controls button { border:0; font-size:.7rem; letter-spacing:.08em; }
+.contact { background:#303a33; padding:clamp(2rem,6vw,6rem); }
+.contact>p { color:#d7d9d1; }
+#enquiry input,#enquiry select,#enquiry textarea { background:transparent; color:#f1eee7; border-color:#879086; }
+#enquiry select option { background:#303a33; }
+#enquiry label { font-size:.75rem; letter-spacing:.03em; }
+#enquiry button { background:#ded4c0; color:#292c28; font-size:.65rem; font-weight:500; }
+#enquiry .wide p { font-size:.75rem; color:#c6cbc4; }
+footer { font-size:.75rem; padding:2rem 0; }
+@media(max-width:640px){.hero-copy{padding-bottom:3rem}.hero-actions{gap:.7rem}.hero-actions a{padding:.9rem 1rem}.hero-actions a:first-child{padding:.9rem 1rem}.hero h1{font-size:clamp(2.6rem,10vw,4rem)}.masthead .brand{font-size:1rem}.spread{padding-top:2rem}dd{max-width:55%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="masthead"><a class="brand" href="#baslik" aria-label="Kayasis Villas">KAYASIS</a><details class="menu"><summary>Menü ☰</summary><nav aria-label="Bölümler"><a href="#mimari">Proje</a><a href="#galeri">Galeri</a><a href="#villa-tipleri">Kat planları</a><a href="#konum">Konum</a><a href="#iletisim">İletişim</a></nav></details></header>
 <main>
 <section class="hero" aria-labelledby="baslik">
-<div class="hero-copy"><p class="eyebrow">Döşemealtı / Antalya</p><h1 id="baslik">Kayasis Villas</h1><div class="hero-actions"><a href="#iletisim">Bilgi alın ↗</a><a href="#galeri">Galeriyi keşfedin ↓</a></div></div>
+<div class="hero-copy"><p class="eyebrow">Döşemealtı / Antalya</p><h1 id="baslik">Kayasis Villas</h1><div class="hero-actions"><a href="#iletisim">Özel görüşme</a><a href="#galeri">Projeyi keşfedin</a></div></div>
 <img class="cover" fetchpriority="high" decoding="async" src="images/cephe-1600.webp" srcset="images/cephe-640.webp 640w, images/cephe-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Kayasis villasının cam balkonlu köşe cephesi">
 </section>
 <section id="mimari" class="spread">
-<div><p class="eyebrow">KAD Architect</p><h2>Bir balkonun mahremiyeti yerleşim planında başlar.</h2></div>
+<div><p class="eyebrow">KAD Architect</p><h2>Mahremiyetle şekillenen mimari.</h2></div>
 <div><p>Kayasis’te villalar arasındaki mesafe ve evlerin birbirine göre yönü, her konuta kendi yaşam alanını açıyor. Balkonlardaki dikey ahşap latalar komşu evlerden gelen bakışları süzüyor.</p>
 <dl><div><dt>Müstakil villa</dt><dd>10</dd></div><div><dt>Plan tipi</dt><dd>2</dd></div><div><dt>Toplam kapalı alan</dt><dd>4.697 m²</dd></div></dl>
 <details lang="en" id="project-overview">
@@ -115,13 +149,13 @@ dd { font-size:1.45rem; margin:0; }
 <section id="galeri"><h2>Proje galerisi</h2><figure class="gallery"><img id="frame" loading="lazy" decoding="async" src="images/avlu-1600.webp" srcset="images/avlu-640.webp 640w, images/avlu-1600.webp 1600w" sizes="(max-width: 1260px) 92vw, 1160px" width="1600" height="1200" alt="Havuz terasından ahşap balkon panellerine bakış"><figcaption class="controls"><button id="prev" type="button">← Önceki</button><span id="position" aria-live="polite">1 / 5</span><button id="next" type="button">Sonraki →</button></figcaption></figure></section>
 <section id="villa-tipleri" class="spread">
 <div><p class="eyebrow">Villa tipleri</p><h2>Kat planları</h2><p>Oda dağılımını, katlar arasındaki bağlantıyı ve kullanım alanlarını karşılaştırmak için Kayasis Villas satış ekibinden plan isteyebilirsiniz.</p></div>
-<div class="requests"><a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Tip%20A%20kat%20plan%C4%B1%20talebi"><span>Tip A</span><span>E-postayla iste ↗</span></a>
+<div class="requests"><a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Tip%20A%20kat%20plan%C4%B1%20talebi"><span>Tip A</span><span>Plan talep edin</span></a>
 <a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Tip%20B%20kat%20plan%C4%B1%20talebi"><span>Tip B</span><span>E-postayla iste ↗</span></a>
 <a href="mailto:sales@kayasisvillas.com?subject=Kayasis%20Villas%20%7C%20Her%20iki%20plan%20kat%20plan%C4%B1%20talebi"><span>Her iki plan</span><span>E-postayla iste ↗</span></a></div></section>
 <section id="konum" class="spread"><div><p class="eyebrow">Konum</p><h2>Döşemealtı, Antalya</h2></div><div><p>Proje Antalya’nın Döşemealtı ilçesinde yer alıyor.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=D%C3%B6%C5%9Femealt%C4%B1%2C+Antalya">Döşemealtı’nı haritada gör ↗</a></div></section>
 <section id="iletisim" class="contact">
 <p class="eyebrow">Kayasis Villas · Döşemealtı</p>
-<h2>Villalar hakkında bilgi alın</h2>
+<h2>Kayasis’i yakından tanıyın</h2>
 <p>Fiyat ve müsaitlik sorabilir, kat planı isteyebilir veya özel ziyaret için tarih önerebilirsiniz.</p>
 <form id="enquiry" hidden>
 <label>Ad soyad<input name="name" autocomplete="name" required maxlength="100"></label>
@@ -130,7 +164,7 @@ dd { font-size:1.45rem; margin:0; }
 <label>Talebiniz<select name="topic"><option>Fiyat ve müsaitlik</option><option>Kat planı</option><option>Özel ziyaret</option><option>Diğer</option></select></label>
 <label>Telefon (isteğe bağlı)<input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Ülke koduyla birlikte"></label>
 <label class="wide">Mesajınız (isteğe bağlı)<textarea name="note" rows="3" maxlength="600"></textarea></label>
-<div class="wide"><button class="cta" type="submit">E-posta taslağını aç ↗</button>
+<div class="wide"><button class="cta" type="submit">Görüşme talebi oluştur</button>
 <p>Taslağı e-posta uygulamanızdan Kayasis Villas satış ekibine gönderebilirsiniz.</p></div>
 </form>
 <a href="mailto:sales@kayasisvillas.com">sales@kayasisvillas.com</a>
