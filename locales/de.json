@@ -137,5 +137,6 @@
   "place_konyaalti": "Konyaaltı-Strand",
   "drive_minutes": "≈ {n} Min. mit dem Auto",
   "distances_title": "Entfernungen mit dem Auto",
-  "distances_note": "Schnellste Route laut Google Maps; Fahrzeiten je nach Verkehr."
+  "distances_note": "Schnellste Route laut Google Maps; Fahrzeiten je nach Verkehr.",
+  "place_kepez_hospital": "Staatliches Krankenhaus Kepez"
 }

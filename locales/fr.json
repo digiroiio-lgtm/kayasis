@@ -137,5 +137,6 @@
   "place_konyaalti": "Plage de Konyaaltı",
   "drive_minutes": "≈ {n} min en voiture",
   "distances_title": "Distances en voiture",
-  "distances_note": "Itinéraire le plus rapide sur Google Maps ; les temps varient selon le trafic."
+  "distances_note": "Itinéraire le plus rapide sur Google Maps ; les temps varient selon le trafic.",
+  "place_kepez_hospital": "Hôpital public de Kepez"
 }
