@@ -143,10 +143,12 @@ def delivery(msg, code):
         f'<dl>{"".join(rows[2:])}</dl>'
     )
 
-PLACES = {"airport": "distance_airport", "kaleici": "place_kaleici", "lara": "place_lara", "konyaalti": "place_konyaalti", "kepez_hospital": "place_kepez_hospital", "erasta": "place_erasta", "ozdilek": "place_ozdilek"}
+CATEGORIES = ["transport", "education", "health", "shopping", "leisure"]
 for item in DATA["location"]["destinations"]:
-    if item["place"] not in PLACES:
-        raise ValueError(f"Unknown destination: {item['place']}")
+    if item["category"] not in CATEGORIES:
+        raise ValueError(f"Unknown category for {item['place']}")
+    if item["measured_from"] not in {"project", "school", None}:
+        raise ValueError(f"measured_from must be project, school or null: {item['place']}")
 
 def number(value, code):
     whole, _, decimals = f"{value:,}".partition(".")
@@ -154,22 +156,30 @@ def number(value, code):
     point = "." if code == "en" else ","
     return whole.replace(",", separator) + (point + decimals if decimals else "")
 
-def distances(msg, code):
-    rows = [
-        row(
-            msg[PLACES[item["place"]]],
-            escape(f"{number(item['km'], code)} km")
-            + (f'<small>{escape(msg["drive_minutes"].replace("{n}", str(item["minutes"])))}</small>' if item.get("minutes") else ""),
-        )
-        for item in DATA["location"]["destinations"]
-        if item.get("km") is not None
-    ]
-    if not rows:
-        return ""
-    return (
-        f'<div class="distances"><p class="eyebrow">{escape(msg["distances_title"])}</p><dl>{"".join(rows)}</dl>'
-        f'<p class="note">{escape(msg["distances_note"])}</p></div>'
-    )
+def location_guide(msg, code):
+    """Five categories of nearby places. Distances appear only once they have
+    been measured from the villas themselves (measured_from == "project")."""
+    blocks = []
+    any_measured = False
+    for category in CATEGORIES:
+        rows = []
+        for item in DATA["location"]["destinations"]:
+            if item["category"] != category:
+                continue
+            distance = ""
+            if item["measured_from"] == "project" and item.get("km") is not None:
+                any_measured = True
+                distance = f'<span class="far">{escape(number(item["km"], code))}&nbsp;km'
+                if item.get("minutes"):
+                    distance += f'<small>{escape(msg["drive_minutes"].replace("{n}", str(item["minutes"])))}</small>'
+                distance += "</span>"
+            rows.append(
+                f'<li><span><strong>{escape(msg["place_" + item["place"]])}</strong>'
+                f'<small>{escape(msg["why_" + item["place"]])}</small></span>{distance}</li>'
+            )
+        blocks.append(f'<div class="place-group"><h3>{escape(msg["cat_" + category])}</h3><ul>{"".join(rows)}</ul></div>')
+    note = msg["loc_measured_note"] if any_measured else msg["loc_pending_note"]
+    return f'<div class="place-grid">{"".join(blocks)}</div><p class="note">{escape(note)}</p>'
 
 def sales_contact(msg, code):
     sales = DATA["sales"]
@@ -227,7 +237,7 @@ for locale in LOCALES:
     page = page.replace("@@TYPE_COMPARISON@@", type_comparison(messages, code))
     page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
     page = page.replace("@@DELIVERY@@", delivery(messages, code))
-    page = page.replace("@@DISTANCES@@", distances(messages, code))
+    page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
     page = page.replace("@@SALES_CONTACT@@", sales_contact(messages, code))
     page = page.replace("@@VILLA_OPTIONS@@", "".join(
         f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
