@@ -6,8 +6,6 @@
   "floor_plans": "Plattegronden",
   "location": "Ligging",
   "contact": "Contact",
-  "private_enquiry": "Persoonlijk contact",
-  "discover_kayasis": "Ontdek Kayasis",
   "architecture_shaped_by_privacy": "Architectuur met oog voor privacy.",
   "architecture_intro": "De doordachte opstelling geeft elke villa een meer beschutte omgeving. Verticale houten lamellen aan de balkons beperken directe inkijk tussen aangrenzende woningen.",
   "detached_villas": "Vrijstaande villa’s",
@@ -256,5 +254,9 @@
   "form_success": "Dank u, we hebben uw bericht ontvangen. Ons verkoopteam antwoordt per e-mail.",
   "form_error": "Uw bericht kon niet worden verstuurd. Probeer het opnieuw of schrijf ons rechtstreeks:",
   "form_privacy": "Uw gegevens worden alleen gebruikt om u te antwoorden en via de formulierdienst Formspree aan ons verkoopteam doorgegeven.",
-  "partner_submit": "Aanvraag versturen"
+  "partner_submit": "Aanvraag versturen",
+  "hero_tagline": "Wonen met meer privacy in Antalya.",
+  "hero_text": "Tien eigentijdse vrijstaande villa’s, ontworpen door KAD Architect, in Döşemealtı, Antalya.",
+  "hero_cta_primary": "Plan een persoonlijke bezichtiging",
+  "hero_cta_secondary": "Ontdek de villa’s"
 }

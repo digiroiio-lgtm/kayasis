@@ -6,8 +6,6 @@
   "floor_plans": "Rzuty",
   "location": "Lokalizacja",
   "contact": "Kontakt",
-  "private_enquiry": "Indywidualna konsultacja",
-  "discover_kayasis": "Odkryj Kayasis",
   "architecture_shaped_by_privacy": "Architektura z myślą o prywatności.",
   "architecture_intro": "Przemyślane rozmieszczenie zapewnia każdej willi bardziej osłonięte otoczenie. Pionowe drewniane lamele na balkonach ograniczają bezpośredni wgląd między sąsiednimi domami.",
   "detached_villas": "Wolnostojące wille",
@@ -256,5 +254,9 @@
   "form_success": "Dziękujemy, otrzymaliśmy wiadomość. Dział sprzedaży odpowie e-mailem.",
   "form_error": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do nas bezpośrednio:",
   "form_privacy": "Dane są wykorzystywane wyłącznie do udzielenia odpowiedzi i przekazywane do działu sprzedaży za pośrednictwem usługi formularzy Formspree.",
-  "partner_submit": "Wyślij zgłoszenie"
+  "partner_submit": "Wyślij zgłoszenie",
+  "hero_tagline": "Bardziej prywatne życie w Antalyi.",
+  "hero_text": "Dziesięć nowoczesnych wolnostojących willi zaprojektowanych przez KAD Architect w Döşemealtı, Antalya.",
+  "hero_cta_primary": "Umów prywatną wizytę",
+  "hero_cta_secondary": "Poznaj wille"
 }

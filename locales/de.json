@@ -6,8 +6,6 @@
   "floor_plans": "Grundrisse",
   "location": "Lage",
   "contact": "Kontakt",
-  "private_enquiry": "Persönliche Beratung",
-  "discover_kayasis": "Kayasis entdecken",
   "architecture_shaped_by_privacy": "Architektur mit Privatsphäre.",
   "architecture_intro": "Die durchdachte Anordnung schafft für jede Villa einen geschützteren Rahmen. Vertikale Holzlamellen an den Balkonen mildern direkte Einblicke zwischen benachbarten Häusern.",
   "detached_villas": "Freistehende Villen",
@@ -256,5 +254,9 @@
   "form_success": "Vielen Dank, Ihre Nachricht ist angekommen. Unser Vertriebsteam antwortet Ihnen per E-Mail.",
   "form_error": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt:",
   "form_privacy": "Ihre Angaben werden nur zur Beantwortung Ihrer Anfrage verwendet und über den Formulardienst Formspree an unser Vertriebsteam übermittelt.",
-  "partner_submit": "Bewerbung senden"
+  "partner_submit": "Bewerbung senden",
+  "hero_tagline": "Privater wohnen in Antalya.",
+  "hero_text": "Zehn moderne freistehende Villen von KAD Architect in Döşemealtı, Antalya.",
+  "hero_cta_primary": "Private Besichtigung vereinbaren",
+  "hero_cta_secondary": "Die Villen entdecken"
 }

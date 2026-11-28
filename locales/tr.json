@@ -6,8 +6,6 @@
   "floor_plans": "Kat planları",
   "location": "Konum",
   "contact": "İletişim",
-  "private_enquiry": "Özel görüşme",
-  "discover_kayasis": "Projeyi keşfedin",
   "architecture_shaped_by_privacy": "Mahremiyetle şekillenen mimari.",
   "architecture_intro": "Kayasis’te villalar arasındaki mesafe ve evlerin birbirine göre yönü, her konuta kendi yaşam alanını açıyor. Balkonlardaki dikey ahşap latalar komşu evlerden gelen bakışları süzüyor.",
   "detached_villas": "Müstakil villa",
@@ -256,5 +254,9 @@
   "form_success": "Teşekkürler, talebiniz alındı. Satış ekibimiz e-posta ile size dönecek.",
   "form_error": "Talebiniz gönderilemedi. Lütfen tekrar deneyin veya bize doğrudan yazın:",
   "form_privacy": "Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır ve form hizmeti Formspree aracılığıyla satış ekibimize iletilir.",
-  "partner_submit": "Başvuruyu gönder"
+  "partner_submit": "Başvuruyu gönder",
+  "hero_tagline": "Antalya’da daha mahrem bir yaşam.",
+  "hero_text": "KAD Architect imzalı, Antalya Döşemealtı’nda on çağdaş müstakil villadan oluşan bir proje.",
+  "hero_cta_primary": "Özel ziyaret ayarlayın",
+  "hero_cta_secondary": "Villaları keşfedin"
 }

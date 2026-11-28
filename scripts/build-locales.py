@@ -319,15 +319,31 @@ GUIDE_CSS = (
 def guide_path(code):
     return page_path(code) + SLUGS[code] + "/"
 
+FLAG_SVG = {
+    "tr": '<rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><polygon points="14.80,10.00 16.49,9.41 16.53,7.62 17.61,9.05 19.32,8.53 18.30,10.00 19.32,11.47 17.61,10.95 16.53,12.38 16.49,10.59" fill="#fff"/>',
+    "en": '<clipPath id="ID"><path d="M15,10h15v10zv10h-15zh-15v-10zv-10h15z"/></clipPath><rect width="30" height="20" fill="#012169"/><path d="M0,0L30,20M30,0L0,20" stroke="#fff" stroke-width="4"/><path d="M0,0L30,20M30,0L0,20" clip-path="url(#ID)" stroke="#C8102E" stroke-width="2"/><path d="M15,0v20M0,10h30" stroke="#fff" stroke-width="6"/><path d="M15,0v20M0,10h30" stroke="#C8102E" stroke-width="3.6"/>',
+    "de": '<rect width="30" height="20" fill="#FFCE00"/><rect width="30" height="13.34" fill="#DD0000"/><rect width="30" height="6.67" fill="#000"/>',
+    "fr": '<rect width="30" height="20" fill="#ED2939"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/>',
+    "pl": '<rect width="30" height="20" fill="#DC143C"/><rect width="30" height="10" fill="#fff"/>',
+    "nl": '<rect width="30" height="20" fill="#21468B"/><rect width="30" height="13.34" fill="#fff"/><rect width="30" height="6.67" fill="#AE1C28"/>',
+}
+_flag_ids = iter(range(1, 10**6))
+
+def flag(code):
+    """Small decorative flag; ids are unique so repeated flags never clash."""
+    body = FLAG_SVG[code].replace("ID", f"flag-clip-{next(_flag_ids)}")
+    return f'<svg aria-hidden="true" class="flag" viewBox="0 0 30 20" width="21" height="14" focusable="false">{body}</svg>'
+
 def sub_language_menu(code, msg, path_of):
     links = "".join(
         f'<a href="{path_of(item["code"])}" lang="{item["code"]}" hreflang="{item["code"]}"'
         + (' aria-current="page"' if item["code"] == code else "")
-        + f'>{html.escape(item["label"])}</a>'
+        + f'>{flag(item["code"])}<span>{html.escape(item["label"])}</span></a>'
         for item in LOCALES
     )
     return (
-        f'<details class="language-picker"><summary>{code.upper()}</summary>'
+        f'<details class="language-picker"><summary aria-label="{escape(msg["languages"])}: {code.upper()}">'
+        f'{flag(code)}<span>{code.upper()}</span></summary>'
         f'<nav aria-label="{escape(msg["languages"])}">{links}</nav></details>'
     )
 
@@ -554,20 +570,7 @@ for locale in LOCALES:
         for item in LOCALES
     ]
     links.append(f'<link rel="alternate" hreflang="x-default" href="{absolute(DEFAULT)}">')
-    language_links = "".join(
-        f'<a href="{page_path(item["code"])}" lang="{item["code"]}" '
-        f'hreflang="{item["code"]}"'
-        + (' aria-current="page"' if item["code"] == code else '')
-        + f'>{html.escape(item["label"])}</a>'
-        for item in LOCALES
-    )
-    language_menu = (
-        '<details class="language-picker"><summary>'
-        + code.upper()
-        + '</summary><nav aria-label="'
-        + html.escape(messages["languages"], quote=True)
-        + '">' + language_links + '</nav></details>'
-    )
+    language_menu = sub_language_menu(code, messages, page_path)
     page = page.replace("@@TYPE_COMPARISON@@", type_comparison(messages, code))
     page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
     page = page.replace("@@DELIVERY@@", delivery(messages, code))

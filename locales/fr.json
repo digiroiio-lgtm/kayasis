@@ -6,8 +6,6 @@
   "floor_plans": "Plans",
   "location": "Situation",
   "contact": "Contact",
-  "private_enquiry": "Échange privé",
-  "discover_kayasis": "Découvrir Kayasis",
   "architecture_shaped_by_privacy": "Une architecture pensée pour l’intimité.",
   "architecture_intro": "L’implantation soignée offre à chaque villa un cadre plus préservé. Les lames verticales en bois des balcons atténuent les vues directes entre les maisons voisines.",
   "detached_villas": "Villas individuelles",
@@ -256,5 +254,9 @@
   "form_success": "Merci, nous avons bien reçu votre message. Notre équipe commerciale vous répondra par e-mail.",
   "form_error": "Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous écrire directement :",
   "form_privacy": "Vos informations servent uniquement à vous répondre et sont transmises à notre équipe commerciale via le service de formulaires Formspree.",
-  "partner_submit": "Envoyer la candidature"
+  "partner_submit": "Envoyer la candidature",
+  "hero_tagline": "Une façon plus intime de vivre à Antalya.",
+  "hero_text": "Dix villas individuelles contemporaines signées KAD Architect, à Döşemealtı, Antalya.",
+  "hero_cta_primary": "Organiser une visite privée",
+  "hero_cta_secondary": "Découvrir les villas"
 }
