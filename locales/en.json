@@ -7,7 +7,7 @@
   "location": "Location",
   "contact": "Contact",
   "architecture_shaped_by_privacy": "Contemporary detached villas designed for privacy",
-  "architecture_intro": "Thoughtful positioning gives each villa a more sheltered setting. Vertical timber screens on the balconies help soften direct views between neighbouring homes.",
+  "architecture_intro": "KAD Architect’s design language is simple, geometric and timeless: modern architecture refined through minimalism, balancing function and beauty. Thoughtful positioning gives each villa a more sheltered setting. Vertical timber screens on the balconies help soften direct views between neighbouring homes.",
   "detached_villas": "Detached villas",
   "villa_types": "Villa types",
   "total_area_label": "Total enclosed area across the development",
@@ -15,7 +15,7 @@
   "project_overview": "Project overview",
   "overview_intro": "Kayasis Villas is a contemporary residential development designed by Kad Architect, comprising ten detached villas in two distinct layout types. The project has a total enclosed area of 4,697 m² across the development.",
   "overview_privacy": "Privacy is central to its architectural approach. The villas are positioned across the site to create more sheltered living environments, while vertical timber screens on the balconies help reduce direct views between neighbouring homes. Openings in the façades are designed to bring natural light into the interiors.",
-  "overview_design": "The architecture combines clean geometric forms with attention to privacy, daylight and climatic conditions, shaping the relationship between each villa and its surroundings.",
+  "overview_design": "Clean, geometric lines shape each villa, while large glazed surfaces let the interiors and gardens flow into one another. Privacy, daylight and the local climate guided every decision.",
   "project_facts": "Project facts",
   "architectural_design": "Architectural design",
   "project_type": "Project type",
@@ -256,10 +256,11 @@
   "form_privacy": "Your details are used only to reply to you and are passed to our sales team through the form service Formspree.",
   "partner_submit": "Send application",
   "hero_tagline": "A more private way to live in Antalya.",
-  "hero_text": "Kayasis Villas is a private development of ten contemporary detached villas, designed by KAD Architect, in Döşemealtı, Antalya.",
+  "hero_text": "Kayasis Villas is a private enclave of ten detached villas with clean, geometric lines, designed by KAD Architect, in Döşemealtı, Antalya.",
   "hero_cta_primary": "Arrange a private viewing",
   "hero_cta_secondary": "Explore the villas",
   "hero_point_villas": "10 contemporary villas",
   "hero_point_types": "Two distinct villa types",
-  "h1_keyword": "Private detached villas for sale in Döşemealtı, Antalya"
+  "h1_keyword": "Private detached villas for sale in Döşemealtı, Antalya",
+  "contact_tagline": "More than a home: architecture, comfort and quiet elegance under one roof."
 }

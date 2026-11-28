@@ -85,5 +85,8 @@
     "Own water supply",
     "Own natural gas connection",
     "Own infrastructure connections"
-  ]
+  ],
+  "light_eyebrow": "Light and shadow",
+  "light_text": "After dark, the architecture comes into its own: warm light, deep shadow and glass make the play of volumes clearly legible.",
+  "render_label": "Visualisation"
 }

@@ -85,5 +85,8 @@
     "Bağımsız su tesisatı",
     "Bağımsız doğalgaz bağlantısı",
     "Bağımsız altyapı bağlantıları"
-  ]
+  ],
+  "light_eyebrow": "Işık ve gölge",
+  "light_text": "Akşam olduğunda mimari kendini gösteriyor: sıcak ışık, derin gölgeler ve cam, kütlelerin oyununu net biçimde ortaya çıkarıyor.",
+  "render_label": "Görselleştirme"
 }

@@ -85,5 +85,8 @@
     "Własne przyłącze wody",
     "Własne przyłącze gazu ziemnego",
     "Własne przyłącza infrastruktury"
-  ]
+  ],
+  "light_eyebrow": "Światło i cień",
+  "light_text": "Po zmroku architektura w pełni się ujawnia: ciepłe światło, głęboki cień i szkło wyraźnie podkreślają grę brył.",
+  "render_label": "Wizualizacja"
 }

@@ -661,6 +661,20 @@ def interior_section(code, msg):
         f'<a class="cta" data-topic="specs" href="#iletisim">{escape(data["spec_cta"])}</a></div></section>'
     )
 
+def light_block(code):
+    """Full-width night visual with one sentence; hidden until a photo is set."""
+    block = DATA.get("light_block") or {}
+    photo = block.get("photo")
+    if not photo:
+        return ""
+    data = INTERIOR[code]
+    label = f'<span class="render-label">{escape(data["render_label"])}</span>' if block.get("is_render") else ""
+    return (
+        f'<figure class="light-block">{label}<img alt="{escape(data["light_text"])}" decoding="async" loading="lazy" height="1200" width="1600" '
+        f'sizes="100vw" src="/images/{photo}-1600.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>'
+        f'<figcaption><span class="eyebrow">{escape(data["light_eyebrow"])}</span>{escape(data["light_text"])}</figcaption></figure>'
+    )
+
 def gallery_data(code, msg):
     data = {"photos": [{"name": g["photo"], "alt": msg[g["alt"]], "category": g["category"]} for g in GALLERY],
             "categories": INTERIOR[code]["gallery_categories"]}
@@ -696,6 +710,7 @@ for locale in LOCALES:
     links.append(f'<link rel="alternate" hreflang="x-default" href="{absolute(DEFAULT)}">')
     language_menu = sub_language_menu(code, messages, page_path)
     page = page.replace("@@INTERIOR@@", interior_section(code, messages))
+    page = page.replace("@@LIGHT_BLOCK@@", light_block(code))
     page = page.replace("@@OVERVIEW_SENTENCE@@", f'<p>{escape(INTERIOR[code]["overview_sentence"])}</p>')
     page = page.replace("@@SPECS_OPTION@@", f'<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>')
     page = page.replace("@@EXTRA_FAQ@@", f'<details><summary>{escape(INTERIOR[code]["faq_q"])}</summary><p>{escape(INTERIOR[code]["faq_a"])}</p></details>')

@@ -7,7 +7,7 @@
   "location": "Ligging",
   "contact": "Contact",
   "architecture_shaped_by_privacy": "Eigentijdse vrijstaande villa’s, ontworpen voor privacy",
-  "architecture_intro": "De doordachte opstelling geeft elke villa een meer beschutte omgeving. Verticale houten lamellen aan de balkons beperken directe inkijk tussen aangrenzende woningen.",
+  "architecture_intro": "De vormentaal van KAD Architect is sober, geometrisch en tijdloos: moderne architectuur, verfijnd door minimalisme, in balans tussen functie en esthetiek. De doordachte opstelling geeft elke villa een meer beschutte omgeving. Verticale houten lamellen aan de balkons beperken directe inkijk tussen aangrenzende woningen.",
   "detached_villas": "Vrijstaande villa’s",
   "villa_types": "Villatypes",
   "total_area_label": "Totale omsloten oppervlakte van het project",
@@ -15,7 +15,7 @@
   "project_overview": "Projectoverzicht",
   "overview_intro": "Kayasis Villas is een eigentijds woonproject van Kad Architect met tien vrijstaande villa’s in twee indelingstypes. De totale omsloten oppervlakte van het gehele project bedraagt 4.697 m².",
   "overview_privacy": "Privacy staat centraal in het architectonische ontwerp. De villa’s zijn zo geplaatst dat meer beschutte leefruimtes ontstaan. Verticale houten lamellen aan de balkons beperken directe inkijk tussen aangrenzende woningen. Openingen in de gevels brengen natuurlijk licht naar binnen.",
-  "overview_design": "De architectuur combineert strakke geometrische vormen met aandacht voor privacy, daglicht en klimatologische omstandigheden en geeft zo vorm aan de relatie tussen elke villa en haar omgeving.",
+  "overview_design": "Strakke, geometrische lijnen bepalen elke villa, terwijl grote glazen gevels binnen en tuin naadloos in elkaar laten overlopen. Privacy, daglicht en klimaat stuurden elke keuze.",
   "project_facts": "Projectgegevens",
   "architectural_design": "Architectonisch ontwerp",
   "project_type": "Projecttype",
@@ -256,10 +256,11 @@
   "form_privacy": "Uw gegevens worden alleen gebruikt om u te antwoorden en via de formulierdienst Formspree aan ons verkoopteam doorgegeven.",
   "partner_submit": "Aanvraag versturen",
   "hero_tagline": "Wonen met meer privacy in Antalya.",
-  "hero_text": "Kayasis Villas is een kleinschalig project van tien eigentijdse vrijstaande villa’s, ontworpen door KAD Architect, in Döşemealtı, Antalya.",
+  "hero_text": "Kayasis Villas is een besloten ensemble van tien vrijstaande villa’s met strakke, geometrische lijnen, ontworpen door KAD Architect, in Döşemealtı, Antalya.",
   "hero_cta_primary": "Plan een persoonlijke bezichtiging",
   "hero_cta_secondary": "Ontdek de villa’s",
   "hero_point_villas": "10 eigentijdse villa’s",
   "hero_point_types": "Twee villatypes",
-  "h1_keyword": "Vrijstaande villa’s te koop in Döşemealtı, Antalya"
+  "h1_keyword": "Vrijstaande villa’s te koop in Döşemealtı, Antalya",
+  "contact_tagline": "Meer dan een huis: architectuur, comfort en ingetogen elegantie onder één dak."
 }

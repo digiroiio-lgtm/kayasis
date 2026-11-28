@@ -7,7 +7,7 @@
   "location": "Situation",
   "contact": "Contact",
   "architecture_shaped_by_privacy": "Des villas individuelles contemporaines pensées pour l’intimité",
-  "architecture_intro": "L’implantation soignée offre à chaque villa un cadre plus préservé. Les lames verticales en bois des balcons atténuent les vues directes entre les maisons voisines.",
+  "architecture_intro": "Le langage architectural de KAD Architect est épuré, géométrique et intemporel : une architecture moderne affinée par le minimalisme, en équilibre entre fonction et esthétique. L’implantation soignée offre à chaque villa un cadre plus préservé. Les lames verticales en bois des balcons atténuent les vues directes entre les maisons voisines.",
   "detached_villas": "Villas individuelles",
   "villa_types": "Types de villas",
   "total_area_label": "Surface close totale du programme",
@@ -15,7 +15,7 @@
   "project_overview": "Présentation du projet",
   "overview_intro": "Kayasis Villas est un programme résidentiel contemporain conçu par Kad Architect, composé de dix villas individuelles selon deux types de plans. La surface close totale du programme est de 4 697 m².",
   "overview_privacy": "L’intimité est au cœur de l’approche architecturale. L’implantation des villas crée des espaces de vie plus préservés. Les lames verticales en bois des balcons réduisent les vues directes entre les maisons voisines. Les ouvertures des façades apportent la lumière naturelle à l’intérieur.",
-  "overview_design": "L’architecture associe des formes géométriques épurées à une attention portée à l’intimité, à la lumière du jour et aux conditions climatiques, façonnant la relation entre chaque villa et son environnement.",
+  "overview_design": "Des lignes épurées et géométriques dessinent chaque villa, tandis que de larges surfaces vitrées font dialoguer sans rupture l’intérieur et le jardin. L’intimité, la lumière naturelle et le climat ont guidé chaque choix.",
   "project_facts": "Le projet en bref",
   "architectural_design": "Conception architecturale",
   "project_type": "Type de projet",
@@ -256,10 +256,11 @@
   "form_privacy": "Vos informations servent uniquement à vous répondre et sont transmises à notre équipe commerciale via le service de formulaires Formspree.",
   "partner_submit": "Envoyer la candidature",
   "hero_tagline": "Une façon plus intime de vivre à Antalya.",
-  "hero_text": "Kayasis Villas est un ensemble privé de dix villas individuelles contemporaines, conçues par KAD Architect, à Döşemealtı, Antalya.",
+  "hero_text": "Kayasis Villas est un domaine privé de dix villas individuelles aux lignes épurées et géométriques, conçues par KAD Architect, à Döşemealtı, Antalya.",
   "hero_cta_primary": "Organiser une visite privée",
   "hero_cta_secondary": "Découvrir les villas",
   "hero_point_villas": "10 villas contemporaines",
   "hero_point_types": "Deux types de villas",
-  "h1_keyword": "Villas individuelles à vendre à Döşemealtı, Antalya"
+  "h1_keyword": "Villas individuelles à vendre à Döşemealtı, Antalya",
+  "contact_tagline": "Plus qu’une maison : l’architecture, le confort et une élégance discrète sous un même toit."
 }

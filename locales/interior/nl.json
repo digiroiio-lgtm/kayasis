@@ -85,5 +85,8 @@
     "Eigen wateraansluiting",
     "Eigen aardgasaansluiting",
     "Eigen infrastructuuraansluitingen"
-  ]
+  ],
+  "light_eyebrow": "Licht en schaduw",
+  "light_text": "Na zonsondergang komt de architectuur tot haar recht: warm licht, diepe schaduw en glas maken het spel van volumes duidelijk zichtbaar.",
+  "render_label": "Visualisatie"
 }

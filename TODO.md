@@ -13,6 +13,9 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] **Maksimum optimizasyon:** her görsel için 640 ve 1600 px WebP (`images/<ad>-640.webp`, `-1600.webp`), doğru `width/height`, `srcset/sizes`, `loading="lazy"`, anlamlı ve 6 dilde `alt` metni; dosya boyutu düşük, kalite yüksek. Hero ve ilk ekran görsellerinde lazy yok.
 - [ ] Yerleşimden sonra masaüstü + telefonda ekran görüntüsüyle kontrol, önizlemeyi yenile.
 
+- [ ] **Işık ve gölge bloğu:** mimarın gece render'ı (izinli, logosuz, yüksek çözünürlük) gelince `locales/villas.json` → `light_block.photo`. Render'lar sitede 'Görselleştirme' etiketiyle gösterilir.
+- [ ] Mimardan render kullanım izni ve orijinal dosyalar.
+
 ## Veri bekleyenler
 
 - [ ] Proje yapısal verileri (kullanıcı gönderecek) → yapısal veri (schema) + ilgili alanlar.
@@ -30,6 +33,7 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] KVKK / GDPR aydınlatma ve gizlilik metni (form verileri Formspree'de).
 - [ ] Formspree: bildirim adresi sales@kayasisvillas.com, domain kısıtlaması kayasisvillas.com, aylık limit.
 - [ ] kayasisvillas.com alan adını Vercel projesine bağla, canlıda iki formu dene.
+- [ ] Cephe malzemesi: render'lardaki gri taş kaplama gerçek binada doğal taş mı? Doğruysa metne 'natural stone' eklenir.
 - [ ] Mimar adı yazımı: "KAD Architect" mi "Kad Architect" mi? Tek biçime getir.
 - [ ] Arama hacimlerini doğrula (Semrush birimi veya Keyword Planner) ve başlıkları rakama göre gözden geçir.
 

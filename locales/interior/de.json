@@ -85,5 +85,8 @@
     "Eigene Wasserversorgung",
     "Eigener Erdgasanschluss",
     "Eigene Infrastrukturanschlüsse"
-  ]
+  ],
+  "light_eyebrow": "Licht und Schatten",
+  "light_text": "Nach Einbruch der Dunkelheit kommt die Architektur ganz zur Geltung: warmes Licht, tiefe Schatten und Glas machen das Spiel der Volumen klar lesbar.",
+  "render_label": "Visualisierung"
 }

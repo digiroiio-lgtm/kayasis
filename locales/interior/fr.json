@@ -85,5 +85,8 @@
     "Alimentation en eau individuelle",
     "Raccordement individuel au gaz naturel",
     "Raccordements individuels aux infrastructures"
-  ]
+  ],
+  "light_eyebrow": "Ombre et lumière",
+  "light_text": "À la tombée de la nuit, l’architecture se révèle : lumière chaude, ombres profondes et verre rendent lisible le jeu des volumes.",
+  "render_label": "Visualisation"
 }

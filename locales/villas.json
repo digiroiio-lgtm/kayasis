@@ -264,5 +264,10 @@
         "category": "exterior"
       }
     ]
+  },
+  "light_block": {
+    "_how": "Işık ve gölge bloğu: photo = images/<photo>-640.webp ve -1600.webp (mimarın gece render'ı, izinle ve logosuz). Boş (null) kaldıkça blok sitede görünmez. is_render = true ise görselin üzerinde 'Görselleştirme' etiketi çıkar.",
+    "photo": null,
+    "is_render": true
   }
 }
