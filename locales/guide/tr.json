@@ -1,7 +1,7 @@
 {
-  "page_title": "Antalya Döşemealtı’nda Yaşam | Bölge Rehberi | Kayasis Villas",
+  "page_title": "Döşemealtı’nda Yaşam: Villa Alıcıları İçin Bölge Rehberi | Kayasis Villas",
   "meta_description": "Döşemealtı hakkında alıcıların sorduğu soruların yanıtları: günlük yaşam, okullar, hastaneler, ulaşım, plajlar, bölgenin gelişimi ve Kayasis’te villa satın almak.",
-  "h1": "Antalya Döşemealtı’nda Yaşam",
+  "h1": "Döşemealtı’nda yaşam: villa alıcıları için bölge rehberi",
   "intro": "Kayasis Villas’ı değerlendiren alıcılar için hazırlanmış bir bölge rehberi. Okullardan hastanelere, plajlardan ulaşıma ve bölgenin nasıl geliştiğine kadar, Döşemealtı’nda ev almadan önce sorulan soruları yanıtlıyor.",
   "updated": "Son güncelleme: Kasım 2026",
   "breadcrumb_home": "Kayasis Villas",
@@ -16,7 +16,7 @@
   "categories": [
     {
       "id": "living",
-      "title": "Döşemealtı’nda yaşam",
+      "title": "Döşemealtı yaşamak için iyi bir yer mi?",
       "intro": "Günlük yaşam, aileler ve yıl boyu yaşam.",
       "items": [
         {
@@ -59,7 +59,7 @@
     },
     {
       "id": "education-health",
-      "title": "Eğitim ve sağlık",
+      "title": "Döşemealtı’nda okullar ve hastaneler",
       "intro": "Okullar, üniversiteler, hastaneler ve günlük sağlık hizmetleri.",
       "items": [
         {
@@ -82,7 +82,7 @@
     },
     {
       "id": "connectivity",
-      "title": "Konum ve ulaşım",
+      "title": "Ulaşım: havalimanı, plajlar ve şehir merkezi",
       "intro": "Havalimanı, plajlar, alışveriş ve ulaşım.",
       "items": [
         {
@@ -115,7 +115,7 @@
     },
     {
       "id": "development",
-      "title": "Bölgenin gelişimi",
+      "title": "Döşemealtı’nda bölgesel gelişim",
       "intro": "Nüfus, altyapı ve planlanan projeler.",
       "items": [
         {

@@ -4,17 +4,29 @@
   "breadcrumb_home": "Kayasis Villas",
   "breadcrumb_page": "Partnerschaften",
   "eyebrow": "B2B · Partnerschaften für Agenturen",
-  "h1": "Partner von Kayasis Villas werden",
+  "h1": "Partner von Kayasis Villas: Gemeinschaftsgeschäft für internationale Makler",
   "subtitle": "Ihr Partner vor Ort für Kunden, die in Antalya kaufen.",
   "intro": "Wir arbeiten mit etablierten internationalen Immobilienagenturen, Immobilienberatern und unabhängigen Maklern zusammen, deren Kunden ein Eigenheim in der Türkei suchen. Stellen Sie Ihren Kunden Kayasis Villas vor – wir übernehmen alles vor Ort: Projektinformationen, Besichtigungen und die Koordination in Antalya.",
   "cta_partner": "Partner werden",
   "cta_buyer": "Suchauftrag übermitteln",
   "blocks_heading": "Was wir unseren Partnern bieten",
   "blocks": [
-    {"title": "Das Kayasis-Portfolio", "text": "Zehn freistehende Villen in zwei Grundrissvarianten, entworfen von KAD Architect, in Döşemealtı, Antalya. Aktuelle Verfügbarkeit und Preise bestätigt unser Vertriebsteam auf Anfrage."},
-    {"title": "Kundenvermittlung und Gemeinschaftsgeschäft", "text": "Vermitteln Sie einen Kunden oder verkaufen Sie gemeinsam mit uns. Provision und Zuständigkeiten werden für jede Partnerschaft schriftlich vereinbart, bevor ein Kunde vorgestellt wird."},
-    {"title": "Vertriebsunterlagen", "text": "Projektfotos, Informationen zur Architektur und Grundrisse auf Anfrage sowie eine Projektwebsite in sechs Sprachen, die Sie mit Ihren Kunden teilen können."},
-    {"title": "Unterstützung vor Ort", "text": "Persönliche Besichtigungen in Antalya, Online-Videoführungen für Kunden im Ausland und ein direkter Draht zu unserem Vertriebsteam per WhatsApp."}
+    {
+      "title": "Das Kayasis-Portfolio",
+      "text": "Zehn freistehende Villen in zwei Grundrissvarianten, entworfen von KAD Architect, in Döşemealtı, Antalya. Aktuelle Verfügbarkeit und Preise bestätigt unser Vertriebsteam auf Anfrage."
+    },
+    {
+      "title": "Kundenvermittlung und Gemeinschaftsgeschäft",
+      "text": "Vermitteln Sie einen Kunden oder verkaufen Sie gemeinsam mit uns. Provision und Zuständigkeiten werden für jede Partnerschaft schriftlich vereinbart, bevor ein Kunde vorgestellt wird."
+    },
+    {
+      "title": "Vertriebsunterlagen",
+      "text": "Projektfotos, Informationen zur Architektur und Grundrisse auf Anfrage sowie eine Projektwebsite in sechs Sprachen, die Sie mit Ihren Kunden teilen können."
+    },
+    {
+      "title": "Unterstützung vor Ort",
+      "text": "Persönliche Besichtigungen in Antalya, Online-Videoführungen für Kunden im Ausland und ein direkter Draht zu unserem Vertriebsteam per WhatsApp."
+    }
   ],
   "form_heading": "Partnerbewerbung",
   "form_intro": "Stellen Sie uns Ihre Agentur vor. Unser Vertriebsteam beantwortet jede Bewerbung per E-Mail.",

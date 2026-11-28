@@ -550,7 +550,7 @@ for locale in LOCALES:
     guides[code] = json.loads((ROOT / f"locales/guide/{code}.json").read_text())
     check_guide(code, guides[code])
 
-OPTIONAL_KEYS = {"h1_keyword"}
+OPTIONAL_KEYS = set()
 catalogues = {}
 for locale in LOCALES:
     code = locale["code"]

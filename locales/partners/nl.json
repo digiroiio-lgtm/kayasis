@@ -4,17 +4,29 @@
   "breadcrumb_home": "Kayasis Villas",
   "breadcrumb_page": "Samenwerking",
   "eyebrow": "B2B · Samenwerking met makelaars",
-  "h1": "Samenwerken met Kayasis Villas",
+  "h1": "Partner van Kayasis Villas: co-makelaardij voor internationale kantoren",
   "subtitle": "Een lokale partner voor uw klanten die in Antalya kopen.",
   "intro": "Wij werken samen met gevestigde internationale vastgoedkantoren, vastgoedadviseurs en zelfstandige makelaars van wie de klanten een woning in Türkiye zoeken. Breng uw klanten in contact met Kayasis Villas; wij verzorgen de lokale kant: projectinformatie, bezichtigingen en de coördinatie ter plaatse.",
   "cta_partner": "Word partner",
   "cta_buyer": "Zoekopdracht van een koper doorgeven",
   "blocks_heading": "Wat wij partners bieden",
   "blocks": [
-    {"title": "Het Kayasis-aanbod", "text": "Tien vrijstaande villa's in twee indelingen, ontworpen door KAD Architect, in Döşemealtı, Antalya. De actuele beschikbaarheid en prijzen worden op aanvraag door ons verkoopteam bevestigd."},
-    {"title": "Klantaanbreng en co-makelaardij", "text": "Draag een klant aan of verkoop samen met ons. Courtage en verantwoordelijkheden worden per samenwerking schriftelijk vastgelegd, nog vóór de eerste introductie."},
-    {"title": "Verkoopmateriaal", "text": "Projectfotografie, architectonische informatie en plattegronden op aanvraag, plus een projectwebsite in zes talen die u met uw klanten kunt delen."},
-    {"title": "Lokale ondersteuning", "text": "Persoonlijke bezichtigingen in Antalya, online videorondleidingen voor klanten in het buitenland en een directe lijn met ons verkoopteam via WhatsApp."}
+    {
+      "title": "Het Kayasis-aanbod",
+      "text": "Tien vrijstaande villa's in twee indelingen, ontworpen door KAD Architect, in Döşemealtı, Antalya. De actuele beschikbaarheid en prijzen worden op aanvraag door ons verkoopteam bevestigd."
+    },
+    {
+      "title": "Klantaanbreng en co-makelaardij",
+      "text": "Draag een klant aan of verkoop samen met ons. Courtage en verantwoordelijkheden worden per samenwerking schriftelijk vastgelegd, nog vóór de eerste introductie."
+    },
+    {
+      "title": "Verkoopmateriaal",
+      "text": "Projectfotografie, architectonische informatie en plattegronden op aanvraag, plus een projectwebsite in zes talen die u met uw klanten kunt delen."
+    },
+    {
+      "title": "Lokale ondersteuning",
+      "text": "Persoonlijke bezichtigingen in Antalya, online videorondleidingen voor klanten in het buitenland en een directe lijn met ons verkoopteam via WhatsApp."
+    }
   ],
   "form_heading": "Partneraanvraag",
   "form_intro": "Vertel ons over uw kantoor. Ons verkoopteam beantwoordt elke aanvraag per e-mail.",
