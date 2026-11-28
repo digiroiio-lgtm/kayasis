@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /locales/
+Disallow: /scripts/
+
+Sitemap: https://kayasisvillas.com/sitemap.xml
