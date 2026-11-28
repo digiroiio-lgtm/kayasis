@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kayasis Villas | Döşemealtı, Antalya</title>
+<style>
+:root{color-scheme:light;--paper:#f4efe4;--ink:#212820;--earth:#773d2c;--line:#c8bcaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:inherit}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
+header,footer{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.brand{font:1.8rem Georgia,serif;text-decoration:none}
+nav a{font-size:.9rem;text-underline-offset:.25em}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;background:#25362b;color:var(--paper);margin:2rem 0 4rem;overflow:hidden}
+.hero-copy{padding:clamp(1.6rem,6vw,5rem)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.05;margin:.35em 0}
+h1{font-size:clamp(3rem,7vw,6.6rem)}
+h2{font-size:clamp(2rem,4vw,3.7rem)}
+h3{font-size:2rem}
+.eyebrow{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase}
+.cta{display:inline-block;margin-top:1rem;padding:.75rem 1rem;background:var(--paper);color:var(--ink);text-decoration:none}
+.art{min-height:300px;background:linear-gradient(155deg,transparent 50%,#0003 50%),repeating-linear-gradient(90deg,#a87553 0 20px,#c3926f 20px 40px);display:grid;place-items:center;padding:2rem}
+.art span{background:#25362b;color:var(--paper);padding:.4rem .8rem}
+section{margin-bottom:4rem;scroll-margin-top:1rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+article{border:1px solid var(--line);padding:1.5rem}
+details{margin-top:1rem}
+summary{cursor:pointer;color:var(--earth);font-weight:650}
+.villas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem}
+.villas li{border:1px solid var(--line);padding:.8rem .5rem;text-align:center}
+footer{border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:640px){.hero,.cards{grid-template-columns:1fr}.art{min-height:160px}.villas{grid-template-columns:repeat(2,1fr)}}
+.cover{width:100%;height:100%;min-height:300px;object-fit:cover}.gallery{margin:0}.gallery img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#25362b;display:block}.controls{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}.controls button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);padding:.6rem 1rem;cursor:pointer}footer a{padding:.4em}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">Kayasis Villas</a><nav aria-label="Bölümler"><a href="#mimari">Mimari</a><a href="#villa-tipleri">Villa tipleri</a><a href="#galeri">Galeri</a><a href="#villalar">Villalar</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="baslik">
+<div class="hero-copy"><p class="eyebrow">Döşemealtı, Antalya</p><h1 id="baslik">Kayasis Villas</h1><p>Mahremiyeti gözeten bir yerleşimde 10 müstakil villa.</p><a class="cta" href="#villa-tipleri">Villa tiplerini incele</a></div>
+<img class="cover" src="https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-1.jpg" alt="Kayasis Villas mimari proje görseli">
+</section>
+<section id="mimari"><h2>Mimari</h2><p>Kad Architect imzalı projede taş kaplı zemin katlar ve ahşap balkon panelleri, villaların dış cephesini şekillendiriyor. Projenin toplam kapalı alanı 4.697 m².</p></section>
+<section id="galeri"><h2>Proje galerisi</h2><figure class="gallery"><img id="frame" loading="lazy" src="https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-2.jpg" alt="Kayasis Villas, proje görseli 1"><figcaption class="controls"><button id="prev" type="button">← Önceki</button><span id="position" aria-live="polite">1 / 3</span><button id="next" type="button">Sonraki →</button></figcaption></figure></section>
+<section id="villa-tipleri"><h2>İki villa tipi</h2><div class="cards">
+<article><h3>Tip A</h3><details><summary>Kat planı</summary><p>Tip A kat planı eklenecek.</p></details></article>
+<article><h3>Tip B</h3><details><summary>Kat planı</summary><p>Tip B kat planı eklenecek.</p></details></article>
+</div></section>
+<section id="villalar"><h2>10 müstakil villa</h2><p>Villa numaraları temsili olarak gösterilmiştir.</p><ol class="villas">
+<li>Villa 01</li><li>Villa 02</li><li>Villa 03</li><li>Villa 04</li><li>Villa 05</li><li>Villa 06</li><li>Villa 07</li><li>Villa 08</li><li>Villa 09</li><li>Villa 10</li>
+</ol></section>
+</main>
+<footer><span>Kayasis Villas</span><a href="mailto:office@kadarchitect.com">Mimarlık ofisine ulaşın</a><a href="#baslik">Başa dön</a></footer>
+<script>
+const images = ["https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-2.jpg","https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-3.jpg","https://www.kadarchitect.com/wp-content/uploads/2025/09/Kayasis-Villas-1.jpg"];
+let active = 0;
+function changeImage(step) {
+  active = (active + step + images.length) % images.length;
+  const frame = document.getElementById('frame');
+  frame.src = images[active];
+  frame.alt = 'Kayasis Villas, proje görseli ' + (active + 1);
+  document.getElementById('position').textContent = (active + 1) + ' / ' + images.length;
+}
+document.getElementById('prev').onclick = () => changeImage(-1);
+document.getElementById('next').onclick = () => changeImage(1);
+</script></body>
+</html>
