@@ -52,7 +52,17 @@ def main() -> int:
         data = json.loads(AESGCM(k).decrypt(d(p["iv"]), d(p["ct"]), None))
     else:
         data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    for key in ("title", "targets", "categories", "markets", "sprints", "keywords", "seed"):
+    # Public site facts come from the site config so links always match the live pages.
+    cfg = json.loads((ROOT / "locales/config.json").read_text(encoding="utf-8"))
+    villas = json.loads((ROOT / "locales/villas.json").read_text(encoding="utf-8"))
+    home = lambda c: "/" if c == cfg["defaultLocale"] else f"/{c}/"
+    data["site"] = {
+        "origin": cfg["origin"],
+        "email": "sales@kayasisvillas.com",
+        "whatsapp": villas["sales"]["whatsapp"] or "",
+        "pages": {l["code"]: {"home": home(l["code"]), "partners": home(l["code"]) + l["partnerSlug"] + "/"} for l in cfg["locales"]},
+    }
+    for key in ("title", "targets", "categories", "markets", "sprints", "keywords", "seed", "outreach"):
         if key not in data:
             print(f"source is missing '{key}'", file=sys.stderr)
             return 1

@@ -9,6 +9,42 @@
   "intro": "Vi samarbetar med etablerade internationella fastighetsbyråer, fastighetskonsulter och oberoende mäklare vars kunder vill köpa en bostad i Turkiet. Presentera Kayasis Villas för dina kunder, så sköter vi den lokala delen: projektinformation, visningar och samordning på plats.",
   "cta_partner": "Bli partner",
   "cta_buyer": "Skicka in en köpares önskemål",
+  "models_eyebrow": "Fyra sätt att samarbeta",
+  "models_heading": "Vi är öppna för samarbete med byråer och mäklare",
+  "models_intro": "Välj den modell som passar din verksamhet, eller kombinera flera. Provision och ansvar avtalas skriftligt innan någon kund presenteras.",
+  "models": [
+    {
+      "id": "list-villas",
+      "interest": "listing",
+      "title": "Lista våra villor",
+      "text": "Lista Kayasis-villorna på din webbplats och dina försäljningsplattformar. Vi tillhandahåller projektbilder, planritningar och skriftligt tillstånd att publicera; aktuella priser bekräftas av vårt säljteam.",
+      "cta": "Begär publiceringstillstånd"
+    },
+    {
+      "id": "refer-buyers",
+      "interest": "referral",
+      "title": "Hänvisa dina köpare",
+      "text": "Presentera en potentiell köpare för oss utan att lista projektet. Vi sköter registrering, visningar och försäljningsprocessen i Antalya.",
+      "cta": "Registrera en köpare"
+    },
+    {
+      "id": "sell-together",
+      "interest": "cobroker",
+      "title": "Sälj tillsammans",
+      "text": "Du behåller relationen med din kund och presenterar Kayasis för din privata kundkrets. Vi tar hand om den lokala försäljningen i Antalya.",
+      "cta": "Bli säljpartner"
+    },
+    {
+      "id": "private-viewing",
+      "interest": "viewing",
+      "title": "Privat visning",
+      "text": "Vi ordnar visningar på plats i Antalya eller online via video för dig eller din kund.",
+      "cta": "Boka en visning"
+    }
+  ],
+  "contact_direct": "Eller kontakta oss direkt:",
+  "contact_email": "E-post",
+  "wa_text": "Hej, jag skriver angående ett samarbete med Kayasis Villas.",
   "blocks_heading": "Vad vi erbjuder våra partner",
   "blocks": [
     {
@@ -46,9 +82,11 @@
   "o_exp_short": "1–3 år",
   "o_exp_long": "Mer än 3 år",
   "f_interest": "Typ av samarbete",
+  "o_int_listing": "Publiceringstillstånd",
   "o_int_cobroker": "Delad förmedling",
   "o_int_referral": "Kundhänvisning",
   "o_int_buyer": "Köpares önskemål",
+  "o_int_viewing": "Privat visning",
   "o_int_info": "Allmän information",
   "f_message": "Meddelande eller köpares önskemål (valfritt)",
   "f_submit": "Förbered din ansökan",
@@ -67,7 +105,7 @@
     "contact": "Kontakt",
     "architect": "Arkitektens projekt ↗",
     "col_b2b": "B2B · Samarbete med byråer",
-    "b2b_text": "Vi samarbetar med internationella fastighetsbyråer och mäklare vars kunder köper bostad i Turkiet.",
+    "b2b_text": "Vi är öppna för samarbete med internationella byråer och mäklare. Fyra sätt att samarbeta:",
     "b2b_link": "Bli partner →",
     "back_to_top": "Till toppen"
   }

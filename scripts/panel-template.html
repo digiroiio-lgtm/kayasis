@@ -24,7 +24,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 #lock .brand{font-size:22px;letter-spacing:.3em;margin-bottom:26px}
 #lock input{width:100%;padding:12px;border:1px solid var(--line);background:#fff;margin:8px 0 14px}
 #lock .err{color:var(--bad);min-height:20px;font-size:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-size:12px;letter-spacing:.06em}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;font-size:12px;letter-spacing:.06em}
 .btn:hover{background:#4a5546}.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--sand)}
 .btn.sm{min-height:30px;padding:4px 10px;font-size:11px}.btn:disabled{opacity:.4;cursor:default}
 /* app */
@@ -71,6 +71,13 @@ tr.row{cursor:pointer}tr.row:hover td{background:#f5f0e6}
 /* wizard */
 dialog{border:0;padding:0;width:min(760px,100vw - 24px);max-height:calc(100dvh - 24px);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #0004}
 dialog::backdrop{background:#0d120f99}
+.tabs{display:flex;gap:4px;margin:16px 0 10px}.tabs button{border:1px solid var(--line);background:#fff;padding:6px 12px;font-size:12px;cursor:pointer}.tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.msg{width:100%;min-height:230px;padding:10px;border:1px solid var(--line);background:#fff;font:13px/1.55 var(--sans);resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.logbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.logbtns .btn{justify-content:flex-start}
+.hist{list-style:none;margin:8px 0 0;padding:0;font-size:12px}.hist li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.hist li span:first-child{white-space:nowrap;color:var(--muted)}.hist button{margin-left:auto;border:0;background:none;cursor:pointer;color:var(--bad)}
+.res-sent{color:var(--ok)}.res-blocked{color:var(--bad)}.res-reply{color:var(--accent);font-weight:600}
+.mini{border:1px solid var(--line);background:#fff;padding:3px 8px;font-size:11px;cursor:pointer}.mini:hover{background:var(--sand)}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
 .wz-head{padding:20px 24px 12px;border-bottom:1px solid var(--line)}
 .steps{display:flex;gap:4px;margin-top:12px}
 .steps span{flex:1;height:4px;background:var(--sand)}.steps span.on{background:var(--accent)}
@@ -106,7 +113,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font
 <div id="app" hidden>
 <header class="top"><div class="wrap">
   <span class="brand">KAYASIS · PANEL</span>
-  <nav aria-label="Bölümler"><a href="#ozet">Özet</a><a href="#pazarlar">Pazarlar</a><a href="#sprintler">Sprintler</a><a href="#arama">Arama</a><a href="#firmalar">Firmalar</a><a href="#veri">Veri</a></nav>
+  <nav aria-label="Bölümler"><a href="#ozet">Özet</a><a href="#pazarlar">Pazarlar</a><a href="#sprintler">Sprintler</a><a href="#arama">Arama</a><a href="#firmalar">Firmalar</a><a href="#temas">Temaslar</a><a href="#veri">Veri</a></nav>
   <button class="btn sm" id="addbtn" type="button">+ Firma ekle</button>
   <button class="btn ghost sm" id="logout" type="button">Kilitle</button>
 </div></header>
@@ -130,6 +137,14 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font
     <p class="small muted" id="count"></p>
     <div class="tablewrap"><table id="ftable"></table></div>
   </section>
+  <section id="temas"><h2>Temas günlüğü</h2><p class="muted small">Firma satırındaki <b>✉ Mesaj</b> düğmesiyle firmanın dilinde kişisel mesaj hazırlanır; form, e-posta veya WhatsApp ile gönderdikten sonra sonucu kaydedin. Form gönderilemeyenler aşağıdaki e-posta listesine düşer.</p>
+    <div class="cards" id="tcards"></div>
+    <h3 style="margin-top:26px">E-postayla gönderilecekler</h3><p class="small muted">Formu doldurulamayan (reCAPTCHA, hata vb.) ve henüz e-postası gitmemiş firmalar.</p><div class="tablewrap"><table id="queue"></table></div>
+    <h3 style="margin-top:26px">Ülkelere göre</h3><div class="tablewrap"><table id="tcountry"></table></div>
+    <h3 style="margin-top:26px">Tüm temaslar</h3>
+    <div class="toolbar"><select id="lc" aria-label="Ülke"></select><select id="lch" aria-label="Kanal"></select><select id="lr" aria-label="Sonuç"></select><button class="btn ghost sm" id="logcsv" type="button">Temas günlüğünü indir (CSV)</button></div>
+    <div class="tablewrap"><table id="ltable"></table></div>
+  </section>
   <section id="veri"><h2>Veri ve yedek</h2>
     <p class="muted small">Kayıtlar yalnızca <b>bu tarayıcıda</b> saklanır; başka cihazda görünmez. Düzenli olarak Excel/JSON yedeği alın. Başka bir cihaza taşımak için JSON yedeğini orada içe aktarın.</p>
     <div class="toolbar">
@@ -138,6 +153,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font
       <label class="btn ghost" for="imp">İçe aktar (CSV/JSON)</label><input id="imp" type="file" accept=".csv,.json,text/csv,application/json" hidden>
       <button class="btn ghost" id="reset" type="button">Başlangıç listesine dön</button>
     </div>
+    <label class="f" style="max-width:420px;margin-top:18px">Mesajlardaki site adresi<input id="origin" type="url"></label>
+    <p class="hint">Alan adı bağlanana kadar önizleme adresini yazabilirsiniz; mesajlardaki linkler bu adresle başlar.</p>
     <h3 style="margin-top:26px">Skor modeli (100)</h3><div class="tablewrap"><table id="smodel"></table></div>
     <p class="note small" id="t-note"></p>
   </section>
@@ -157,6 +174,29 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font
       <button class="btn" type="button" id="wz-next">İleri</button>
     </div>
   </form>
+</dialog>
+<dialog id="ox" aria-labelledby="ox-title">
+  <div class="wz-head"><p class="eyebrow" id="ox-sub"></p><h2 id="ox-title"></h2></div>
+  <div class="wz-body">
+    <div class="grid2"><label class="f">Mesaj dili<select id="ox-lang"></select></label><label class="f">Hitap edilecek kişi<input id="ox-name" placeholder="Boşsa firmaya hitap edilir"></label></div>
+    <div class="tabs" role="tablist"><button type="button" data-v="form" class="on">İletişim formu metni</button><button type="button" data-v="email">E-posta</button></div>
+    <label class="f" id="ox-subj-wrap" hidden>Konu<input id="ox-subj"></label>
+    <textarea class="msg" id="ox-msg" aria-label="Mesaj"></textarea>
+    <div class="actions"><button class="btn sm" type="button" id="ox-copy">Metni kopyala</button><button class="btn ghost sm" type="button" id="ox-copysubj" hidden>Konuyu kopyala</button>
+      <a class="btn ghost sm" id="ox-form" target="_blank" rel="noopener noreferrer">İletişim formunu aç ↗</a><a class="btn ghost sm" id="ox-mail">E-posta uygulamasında aç</a><a class="btn ghost sm" id="ox-wa" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+    <p class="eyebrow" style="margin-top:18px">Ne oldu? Kaydedin</p>
+    <div class="grid2" style="margin-bottom:8px"><label class="f">Tarih<input id="ox-date" type="date"></label><label class="f">Not (isteğe bağlı)<input id="ox-note"></label></div>
+    <div class="logbtns">
+      <button class="btn ghost sm" type="button" data-log="form|sent">✓ Form gönderildi</button>
+      <button class="btn ghost sm" type="button" data-log="form|blocked">⚠ Form gönderilemedi → e-postaya</button>
+      <button class="btn ghost sm" type="button" data-log="email|sent">✓ E-posta gönderildi</button>
+      <button class="btn ghost sm" type="button" data-log="whatsapp|sent">✓ WhatsApp gönderildi</button>
+      <button class="btn ghost sm" type="button" data-log="linkedin|sent">✓ LinkedIn mesajı gönderildi</button>
+      <button class="btn ghost sm" type="button" data-log="any|reply">↩ Yanıt geldi</button>
+    </div>
+    <p class="eyebrow" style="margin-top:18px">Bu firmayla temaslar</p><ul class="hist" id="ox-hist"></ul>
+  </div>
+  <div class="wz-foot"><span style="margin-left:auto"></span><button class="btn" type="button" id="ox-close">Kapat</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -215,7 +255,7 @@ const FIELDS = [
  ['founder','Kurucu'],['ceo','CEO'],['sales_director','Satış direktörü'],['bd_manager','İş geliştirme'],
  ['email','Kurumsal e-posta'],['phone','Telefon'],['whatsapp','WhatsApp'],['linkedin','LinkedIn'],['form_url','İletişim formu'],
  ['b2b_program','B2B partner programı'],['commission','Komisyon modeli'],['potential','İş birliği potansiyeli'],
- ['source_url','Kaynak URL'],['verified_at','Doğrulama tarihi'],['status','İletişim durumu'],['notes','Notlar'],['score','Skor']
+ ['source_url','Kaynak URL'],['verified_at','Doğrulama tarihi'],['status','İletişim durumu'],['notes','Notlar'],['score','Skor'],['last_contact','Son temas'],['contact_count','Temas sayısı']
 ];
 const BOOL = new Set(['tr_sales','antalya','villas']);
 const SCORE = [
@@ -236,7 +276,7 @@ const norm = s => String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 const mk = (o={}) => Object.assign({id:uid(), name:'', country:'', city:'', website:'', category:'', languages:'', markets:[], tr_sales:false, antalya:false, villas:false, max_price:'',
   founder:'', ceo:'', sales_director:'', bd_manager:'', email:'', phone:'', whatsapp:'', linkedin:'', form_url:'', b2b_program:'', commission:'', potential:'',
-  source_url:'', verified_at:'', status:'Araştırılıyor', notes:'', created:new Date().toISOString().slice(0,10)}, o);
+  source_url:'', verified_at:'', status:'Araştırılıyor', notes:'', contacts:[], created:new Date().toISOString().slice(0,10)}, o);
 function seedFirms(){ return D.seed.map(s => mk({name:s.name, country:s.country, website:s.website, markets:s.markets, notes:s.note||''})); }
 function load(){ const raw = store.get(KEY); if (raw) { try { firms = JSON.parse(raw).map(f => mk(f)); return; } catch {} } firms = seedFirms(); save(); }
 function save(){ if (!store.set(KEY, JSON.stringify(firms))) toast('Tarayıcı kaydetmeye izin vermedi; yedek indirin.'); }
@@ -257,7 +297,7 @@ function init(){
   $('#smodel').innerHTML = '<thead><tr><th>Kriter</th><th class="num">Puan</th></tr></thead><tbody>' + SCORE.map(([l,p]) => `<tr><td>${esc(l)}</td><td class="num">${p}</td></tr>`).join('') + `</tbody><tfoot><tr><td>Nitelikli eşiği</td><td class="num">${D.targets.qualified_min_score}+</td></tr></tfoot>`;
   renderKw(); renderAll();
 }
-function renderAll(){ renderCards(); renderMarkets(); renderSprints(); renderFirms(); }
+function renderAll(){ renderCards(); renderMarkets(); renderSprints(); renderFirms(); renderLog(); }
 function renderCards(){
   const t = D.targets, q = firms.filter(f => score(f) >= t.qualified_min_score).length, a = firms.filter(f => f.status === 'Aktif partner').length;
   const card = (lab, n, tgt, sub) => `<div class="card"><p class="eyebrow">${esc(lab)}</p><div class="num">${fmt(n)} <small>/ ${fmt(tgt)}</small></div><div class="bar"><i style="width:${Math.min(100, n/tgt*100)}%"></i></div><p class="small muted" style="margin:8px 0 0">${esc(sub)}</p></div>`;
@@ -305,14 +345,14 @@ function filtered(){
 function renderFirms(){
   const list = filtered();
   $('#count').textContent = `${list.length} / ${firms.length} firma gösteriliyor`;
-  $('#ftable').innerHTML = '<thead><tr><th>Skor</th><th>Firma</th><th>Ülke</th><th>Kategori</th><th>Website</th><th>Karar verici</th><th>Durum</th><th>Doğrulama</th></tr></thead><tbody>'
+  $('#ftable').innerHTML = '<thead><tr><th>Skor</th><th>Firma</th><th>Ülke</th><th>Kategori</th><th>Website</th><th>Karar verici</th><th>Durum</th><th>Son temas</th><th></th></tr></thead><tbody>'
     + list.map(f => { const v = score(f), dm = f.ceo||f.founder||f.sales_director||f.bd_manager, d = domain(f.website);
       const st = f.status === 'Aktif partner' ? 'st-active' : f.status === 'Uygun değil' ? 'st-no' : f.status === 'Nitelikli' ? 'st-qual' : '';
       return `<tr class="row" data-id="${f.id}" tabindex="0"><td><span class="score ${v>=75?'q':v>=50?'m':''}">${v}</span></td><td>${esc(f.name)}${+f.max_price>=500000?'<span class="tag">€500k+</span>':''}</td><td>${esc(mname(f.country))}</td><td>${esc(cname(f.category))}</td>`
-       + `<td>${d ? `<a href="https://${esc(d)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(d)}</a>` : '<span class="muted">doğrulanacak</span>'}</td><td>${esc(dm||'—')}</td><td><span class="st ${st}">${esc(f.status)}</span></td><td>${esc(f.verified_at||'—')}</td></tr>`; }).join('')
+       + `<td>${d ? `<a href="https://${esc(d)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(d)}</a>` : '<span class="muted">doğrulanacak</span>'}</td><td>${esc(dm||'—')}</td><td><span class="st ${st}">${esc(f.status)}</span></td><td>${esc(lastContact(f)||'—')}${(f.contacts||[]).length ? ` <span class="muted small">(${f.contacts.length})</span>` : ''}</td><td><button class="mini" type="button" data-msg="${f.id}">✉ Mesaj</button></td></tr>`; }).join('')
     + '</tbody>';
 }
-$('#ftable').addEventListener('click', e => { const r = e.target.closest('tr.row'); if (r) openWizard(firms.find(f => f.id === r.dataset.id)); });
+$('#ftable').addEventListener('click', e => { const m = e.target.closest('[data-msg]'); if (m) { openOutreach(firms.find(f => f.id === m.dataset.msg)); return; } const r = e.target.closest('tr.row'); if (r) openWizard(firms.find(f => f.id === r.dataset.id)); });
 $('#ftable').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = e.target.closest('tr.row'); if (r) openWizard(firms.find(f => f.id === r.dataset.id)); } });
 
 /* ---------- wizard ---------- */
@@ -381,7 +421,7 @@ function download(name, text, type){ const a = document.createElement('a'); a.hr
 const stamp = () => new Date().toISOString().slice(0,10);
 const cell = v => { v = Array.isArray(v) ? v.join(', ') : typeof v === 'boolean' ? (v ? 'Evet' : 'Hayır') : String(v ?? ''); return /[";\n\r]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; };
 $('#csv').addEventListener('click', () => {
-  const rows = [FIELDS.map(([,l]) => l).join(';'), ...firms.map(f => FIELDS.map(([k]) => cell(k === 'score' ? score(f) : k === 'country' ? mname(f.country).replace(/^\S+\s/,'') + ` (${f.country})` : k === 'category' ? (f.category ? cname(f.category) : '') : f[k])).join(';'))];
+  const rows = [FIELDS.map(([,l]) => l).join(';'), ...firms.map(f => FIELDS.map(([k]) => cell(k === 'score' ? score(f) : k === 'last_contact' ? lastContact(f) : k === 'contact_count' ? (f.contacts||[]).length : k === 'country' ? mname(f.country).replace(/^\S+\s/,'') + ` (${f.country})` : k === 'category' ? (f.category ? cname(f.category) : '') : f[k])).join(';'))];
   download(`kayasis-partnerler-${stamp()}.csv`, '﻿' + rows.join('\r\n'), 'text/csv;charset=utf-8'); });
 $('#json').addEventListener('click', () => download(`kayasis-partnerler-${stamp()}.json`, JSON.stringify({version:1, exported:new Date().toISOString(), firms}, null, 1), 'application/json'));
 function parseCSV(t){ const rows = []; let r = [], c = '', q = false; t = t.replace(/^﻿/, '');
@@ -391,7 +431,7 @@ function parseCSV(t){ const rows = []; let r = [], c = '', q = false; t = t.repl
     else if (ch === '"') q = true; else if (ch === sep) { r.push(c); c = ''; } else if (ch === '\n') { r.push(c); rows.push(r); r = []; c = ''; } else if (ch !== '\r') c += ch; }
   if (c || r.length) { r.push(c); rows.push(r); } return rows.filter(r => r.some(x => x.trim())); }
 function fromCSV(rows){ const head = rows[0].map(h => h.trim()), keyOf = h => (FIELDS.find(([k,l]) => l === h || k === h)||[])[0];
-  return rows.slice(1).map(r => { const f = {}; head.forEach((h,i) => { const k = keyOf(h); if (!k || k === 'score') return; let v = (r[i]||'').trim();
+  return rows.slice(1).map(r => { const f = {}; head.forEach((h,i) => { const k = keyOf(h); if (!k || ['score','last_contact','contact_count'].includes(k)) return; let v = (r[i]||'').trim();
     if (BOOL.has(k)) v = /^(evet|true|1|yes)$/i.test(v);
     else if (k === 'markets') v = v ? v.split(/\s*,\s*/).map(x => (x.match(/\(([A-Z]+)\)$/)||[])[1] || D.markets.find(m => x.includes(m.name))?.code || (/global/i.test(x) ? 'GLOBAL' : x)) : [];
     else if (k === 'country') v = (v.match(/\(([A-Z]+)\)$/)||[])[1] || D.markets.find(m => m.name === v)?.code || (/global/i.test(v) ? 'GLOBAL' : v);
@@ -402,9 +442,85 @@ $('#imp').addEventListener('change', async e => {
   try { list = /\.json$/i.test(file.name) || t.trim().startsWith('{') ? (JSON.parse(t).firms || []).map(f => mk(f)) : fromCSV(parseCSV(t)); }
   catch { toast('Dosya okunamadı'); return; }
   let add = 0, upd = 0;
-  list.forEach(f => { const d = dupOf(Object.assign({}, f, {id:'__'})); if (d) { Object.assign(d, f, {id:d.id}); upd++; } else { firms.push(f); add++; } });
+  list.forEach(f => { const d = dupOf(Object.assign({}, f, {id:'__'})); if (d) { const keep = d.contacts || []; Object.assign(d, f, {id:d.id}); d.contacts = mergeContacts(keep, f.contacts || []); upd++; } else { firms.push(f); add++; } });
   save(); renderAll(); toast(`${add} yeni, ${upd} güncellenen kayıt`); e.target.value = '';
 });
+/* ---------- outreach & contact log ---------- */
+const CH = {form:'İletişim formu', email:'E-posta', whatsapp:'WhatsApp', linkedin:'LinkedIn', any:'—'};
+const RES = {sent:'Gönderildi', blocked:'Form gönderilemedi – e-postayla gönderilecek', reply:'Yanıt geldi'};
+const today = () => new Date().toISOString().slice(0,10);
+const OKEY = 'kayasis-panel-origin';
+const origin = () => (store.get(OKEY) || D.site.origin).replace(/\/+$/,'');
+const langOf = f => (D.markets.find(m => m.code === f.country)||{}).lang || 'en';
+const personOf = f => f.ceo || f.founder || f.sales_director || f.bd_manager || '';
+function lastContact(f){ return (f.contacts||[]).reduce((a,c) => c.date > a ? c.date : a, ''); }
+function mergeContacts(a, b){ const seen = new Set(a.map(c => c.id)); return a.concat(b.filter(c => !seen.has(c.id))); }
+function needsEmail(f){ const cs = [...(f.contacts||[])].sort((a,b) => a.date.localeCompare(b.date)); const i = cs.map(c => c.result).lastIndexOf('blocked');
+  return i >= 0 && !cs.slice(i).some(c => c.channel === 'email' && c.result === 'sent'); }
+let OX = null, oxVariant = 'form';
+function fill(t, f, lang, name){ const pg = D.site.pages[lang] || D.site.pages.en, o = D.outreach[lang];
+  const v = {name, company:f.name, site:origin() + pg.home, partners:origin() + pg.partners, email:D.site.email, wa:D.site.whatsapp};
+  v.greeting = (name ? o.hi_name : o.hi_team).replace(/\{(\w+)\}/g, (_,k) => v[k] ?? '');
+  return t.replace(/\{(\w+)\}/g, (_,k) => v[k] ?? ''); }
+function drawOutreach(){ const f = OX, lang = $('#ox-lang').value, name = $('#ox-name').value.trim(), o = D.outreach[lang];
+  $('#ox-subj').value = fill(o.subject, f, lang, name); $('#ox-msg').value = fill(oxVariant === 'email' ? o.email : o.form, f, lang, name);
+  $('#ox-subj-wrap').hidden = $('#ox-copysubj').hidden = oxVariant !== 'email';
+  document.querySelectorAll('#ox .tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === oxVariant));
+  const form = f.form_url || (domain(f.website) ? 'https://' + domain(f.website) : '');
+  $('#ox-form').hidden = !form; if (form) $('#ox-form').href = /^https?:/.test(form) ? form : 'https://' + form;
+  $('#ox-mail').href = `mailto:${encodeURIComponent(f.email||'')}?subject=${encodeURIComponent($('#ox-subj').value || fill(o.subject, f, lang, name))}&body=${encodeURIComponent(oxVariant === 'email' ? $('#ox-msg').value : fill(o.email, f, lang, name))}`;
+  const wa = String(f.whatsapp||'').replace(/\D/g,''); $('#ox-wa').hidden = !wa; if (wa) $('#ox-wa').href = `https://wa.me/${wa}?text=${encodeURIComponent(fill(o.form, f, lang, name))}`;
+  $('#ox-hist').innerHTML = [...(f.contacts||[])].sort((a,b) => b.date.localeCompare(a.date)).map(c => `<li><span>${esc(c.date)}</span><span>${esc(CH[c.channel]||c.channel)}</span><span class="res-${c.result}">${esc(RES[c.result]||c.result)}</span><span class="muted">${esc((D.lang_names[c.lang]||c.lang||'') + (c.note ? ' · ' + c.note : ''))}</span><button type="button" data-del="${c.id}" aria-label="Sil">×</button></li>`).join('') || '<li class="muted">Henüz temas yok.</li>';
+}
+function openOutreach(f, variant){ OX = f; oxVariant = variant || (needsEmail(f) ? 'email' : 'form');
+  $('#ox-title').textContent = f.name; $('#ox-sub').textContent = `${mname(f.country)} · ${f.email ? f.email : 'e-posta adresi yok'}`;
+  $('#ox-lang').innerHTML = Object.keys(D.outreach).map(l => `<option value="${l}"${l === langOf(f) ? ' selected' : ''}>${esc(D.lang_names[l]||l)}</option>`).join('');
+  $('#ox-name').value = personOf(f); $('#ox-date').value = today(); $('#ox-note').value = ''; drawOutreach(); $('#ox').showModal(); }
+['#ox-lang','#ox-name'].forEach(s => $(s).addEventListener('input', drawOutreach));
+$('#ox-msg').addEventListener('input', () => { if (oxVariant === 'email') { const f = OX; $('#ox-mail').href = `mailto:${encodeURIComponent(f.email||'')}?subject=${encodeURIComponent($('#ox-subj').value)}&body=${encodeURIComponent($('#ox-msg').value)}`; } });
+document.querySelectorAll('#ox .tabs button').forEach(b => b.addEventListener('click', () => { oxVariant = b.dataset.v; drawOutreach(); }));
+const copy = t => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Kopyalandı'), () => toast('Kopyalanamadı; metni seçip kopyalayın'));
+$('#ox-copy').addEventListener('click', () => copy($('#ox-msg').value));
+$('#ox-copysubj').addEventListener('click', () => copy($('#ox-subj').value));
+$('#ox-close').addEventListener('click', () => $('#ox').close());
+document.querySelectorAll('[data-log]').forEach(b => b.addEventListener('click', () => {
+  const [channel, result] = b.dataset.log.split('|'), f = OX;
+  f.contacts = f.contacts || [];
+  f.contacts.push({id:uid(), date:$('#ox-date').value || today(), channel, result, lang:$('#ox-lang').value, variant:oxVariant, note:$('#ox-note').value.trim()});
+  if (result === 'sent' && ['Araştırılıyor','Nitelikli'].includes(f.status)) f.status = 'İletişime geçildi';
+  $('#ox-note').value = ''; save(); renderAll(); drawOutreach();
+  toast(result === 'blocked' ? 'Kaydedildi; e-posta listesine eklendi' : 'Kaydedildi');
+  if (result === 'blocked') { oxVariant = 'email'; drawOutreach(); }
+}));
+$('#ox-hist').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b || !confirm('Bu temas kaydı silinsin mi?')) return;
+  OX.contacts = OX.contacts.filter(c => c.id !== b.dataset.del); save(); renderAll(); drawOutreach(); });
+function allContacts(){ return firms.flatMap(f => (f.contacts||[]).map(c => ({...c, f}))).sort((a,b) => b.date.localeCompare(a.date)); }
+let logInit = false;
+function renderLog(){
+  if (!logInit) { logInit = true;
+    $('#lc').innerHTML = '<option value="">Tüm ülkeler</option>' + D.markets.map(m => `<option value="${m.code}">${esc(m.flag+' '+m.name)}</option>`).join('') + '<option value="GLOBAL">🌐 Global</option>';
+    $('#lch').innerHTML = '<option value="">Tüm kanallar</option>' + Object.entries(CH).filter(([k]) => k !== 'any').map(([k,v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+    $('#lr').innerHTML = '<option value="">Tüm sonuçlar</option>' + Object.entries(RES).map(([k,v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+    ['#lc','#lch','#lr'].forEach(s => $(s).addEventListener('input', renderLog));
+    $('#origin').value = origin(); $('#origin').addEventListener('change', e => { const v = e.target.value.trim(); v && v !== D.site.origin ? store.set(OKEY, v) : store.del(OKEY); toast('Site adresi kaydedildi'); });
+    $('#queue').addEventListener('click', e => { const b = e.target.closest('[data-msg]'); if (b) openOutreach(firms.find(f => f.id === b.dataset.msg), 'email'); });
+  }
+  const all = allContacts(), firmsTouched = firms.filter(f => (f.contacts||[]).some(c => c.result === 'sent')).length, q = firms.filter(needsEmail);
+  const card = (l, n, sub) => `<div class="card"><p class="eyebrow">${esc(l)}</p><div class="num">${fmt(n)}</div><p class="small muted" style="margin:8px 0 0">${esc(sub)}</p></div>`;
+  $('#tcards').innerHTML = card('Temas kurulan firma', firmsTouched, 'En az bir mesaj gönderildi') + card('Form gönderimi', all.filter(c => c.channel === 'form' && c.result === 'sent').length, 'Başarılı form')
+    + card('E-postayla gönderilecek', q.length, 'Form gönderilemedi') + card('Yanıt gelen firma', firms.filter(f => (f.contacts||[]).some(c => c.result === 'reply')).length, 'En az bir yanıt');
+  $('#queue').innerHTML = q.length ? '<thead><tr><th>Firma</th><th>Ülke</th><th>Dil</th><th>E-posta</th><th>Form denemesi</th><th></th></tr></thead><tbody>' + q.map(f => `<tr><td>${esc(f.name)}</td><td>${esc(mname(f.country))}</td><td>${esc(D.lang_names[langOf(f)])}</td><td>${f.email ? esc(f.email) : '<span class="muted">adres bulunmalı</span>'}</td><td>${esc(((f.contacts||[]).filter(c => c.result === 'blocked').map(c => c.date).sort().pop()) || '')}</td><td><button class="mini" type="button" data-msg="${f.id}">✉ E-postayı hazırla</button></td></tr>`).join('') + '</tbody>' : '<tbody><tr><td class="muted">Bekleyen yok.</td></tr></tbody>';
+  const rows = [...D.markets.map(m => m.code), 'GLOBAL'].map(code => { const fs = firms.filter(f => f.country === code), cs = fs.flatMap(f => f.contacts||[]);
+    return {code, firms:fs.length, touched:fs.filter(f => (f.contacts||[]).some(c => c.result === 'sent')).length, form:cs.filter(c => c.channel === 'form' && c.result === 'sent').length, blocked:fs.filter(needsEmail).length, email:cs.filter(c => c.channel === 'email' && c.result === 'sent').length, reply:fs.filter(f => (f.contacts||[]).some(c => c.result === 'reply')).length}; })
+    .filter(r => r.firms);
+  $('#tcountry').innerHTML = '<thead><tr><th>Ülke</th><th class="num">Firma</th><th class="num">Temas kurulan</th><th class="num">Form</th><th class="num">E-posta bekleyen</th><th class="num">E-posta</th><th class="num">Yanıt</th></tr></thead><tbody>'
+    + rows.map(r => `<tr><td>${esc(mname(r.code))}</td><td class="num">${r.firms}</td><td class="num">${r.touched}</td><td class="num">${r.form}</td><td class="num">${r.blocked}</td><td class="num">${r.email}</td><td class="num">${r.reply}</td></tr>`).join('') + '</tbody>';
+  const c = $('#lc').value, ch = $('#lch').value, r = $('#lr').value;
+  const list = all.filter(x => (!c || x.f.country === c) && (!ch || x.channel === ch) && (!r || x.result === r));
+  $('#ltable').innerHTML = list.length ? '<thead><tr><th>Tarih</th><th>Firma</th><th>Ülke</th><th>Kanal</th><th>Sonuç</th><th>Dil</th><th>Not</th></tr></thead><tbody>' + list.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.f.name)}</td><td>${esc(mname(x.f.country))}</td><td>${esc(CH[x.channel]||x.channel)}</td><td class="res-${x.result}">${esc(RES[x.result]||x.result)}</td><td>${esc(D.lang_names[x.lang]||'')}</td><td>${esc(x.note||'')}</td></tr>`).join('') + '</tbody>' : '<tbody><tr><td class="muted">Kayıt yok.</td></tr></tbody>';
+}
+$('#logcsv').addEventListener('click', () => { const rows = [['Tarih','Firma','Ülke','Website','Kanal','Sonuç','Dil','Mesaj türü','Not'].join(';'), ...allContacts().map(x => [x.date, x.f.name, mname(x.f.country).replace(/^\S+\s/,''), x.f.website, CH[x.channel]||x.channel, RES[x.result]||x.result, D.lang_names[x.lang]||'', x.variant === 'email' ? 'E-posta' : 'Form', x.note].map(cell).join(';'))];
+  download(`kayasis-temaslar-${stamp()}.csv`, '\ufeff' + rows.join('\r\n'), 'text/csv;charset=utf-8'); });
 $('#reset').addEventListener('click', () => { if (!confirm('Bu tarayıcıdaki tüm kayıtlar silinip 17 başlangıç firmasına dönülecek. Önce yedek aldınız mı?')) return; store.del(KEY); load(); renderAll(); toast('Başlangıç listesi yüklendi'); });
 })();
 </script>

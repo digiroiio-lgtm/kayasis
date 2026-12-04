@@ -5,6 +5,7 @@ The public origin is configured in locales/config.json.
 """
 import html
 import json
+from urllib.parse import quote
 import re
 from pathlib import Path
 from urllib.parse import urlparse
@@ -403,10 +404,23 @@ FOOTER_CSS = (
     ".site-footer{display:block;width:88%;margin:auto;border-top:1px solid var(--line);padding:50px 0 34px;font-size:12px}"
     ".site-footer .cols{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:40px}.site-footer .f-head{font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}"
     ".site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{margin:0 0 9px}.site-footer a{text-decoration:none}.site-footer a:hover{text-decoration:underline}"
-    ".site-footer .b2b{background:var(--sand);padding:24px}.site-footer .b2b p{color:#4b5348;margin:0 0 14px;max-width:44ch}.site-footer .b2b a{font-weight:600}"
+    ".site-footer .b2b{background:var(--sand);padding:24px}.site-footer .b2b p{color:#4b5348;margin:0 0 14px;max-width:44ch}.site-footer .b2b .b2b-cta{font-weight:600}"
+    ".site-footer .b2b-models{margin:0 0 16px}.site-footer .b2b-models li{margin:0 0 6px}.site-footer .b2b-models a::before{content:'→ ';color:#8c7250}.site-footer .b2b .b2b-direct{margin:12px 0 0;font-size:11px}"
     ".site-footer .base{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:#62695e;font-size:11px}"
     "@media(max-width:700px){.site-footer .cols{grid-template-columns:1fr;gap:28px}}"
 )
+
+SALES_EMAIL = "sales@kayasisvillas.com"
+
+def partner_direct(code):
+    p = partners[code]
+    links = []
+    number = DATA["sales"]["whatsapp"]
+    if number:
+        digits = re.sub(r"\D", "", number)
+        links.append(f'<a href="https://wa.me/{digits}?text={quote(p["wa_text"])}">WhatsApp</a>')
+    links.append(f'<a href="mailto:{SALES_EMAIL}?subject={quote("Kayasis Villas | " + p["mail_subject"])}">{escape(p["contact_email"])}</a>')
+    return " · ".join(links)
 
 def footer(code, fmsg, on_home):
     home = "" if on_home else page_path(code)
@@ -422,7 +436,10 @@ def footer(code, fmsg, on_home):
         + link("sss", fmsg["faq"]) + link("iletisim", fmsg["contact"])
         + f'<li><a href="https://www.kadarchitect.com/portfolio/kayasis-villas/">{escape(fmsg["architect"])}</a></li></ul></nav>'
         f'<div class="b2b"><p class="f-head">{escape(fmsg["col_b2b"])}</p><p>{escape(fmsg["b2b_text"])}</p>'
-        f'<a href="{partner_path(code)}">{escape(fmsg["b2b_link"])}</a></div>'
+        + '<ul class="b2b-models">' + "".join(
+            f'<li><a href="{partner_path(code)}#{m["id"]}">{escape(m["title"])}</a></li>' for m in partners[code]["models"]) + '</ul>'
+        f'<a class="b2b-cta" href="{partner_path(code)}#apply">{escape(fmsg["b2b_link"])}</a>'
+        f'<p class="b2b-direct">{partner_direct(code)}</p></div>'
         '</div><div class="base"><span>© 2026 Kayasis Villas</span>'
         + (f'<a href="{privacy_path(code)}">{escape(PRIVACY[code]["footer_link"])}</a>' if PRIVACY_ON else "")
         +         f'<a href="#top">{escape(fmsg["back_to_top"])}</a></div></footer>'
@@ -504,12 +521,25 @@ def check_guide(code, guide):
     if any(not t.strip() for t in texts):
         raise ValueError(f"Empty guide text: {code}")
 
+_svg = lambda body: f'<svg class="model-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{body}</svg>'
+MODEL_ICONS = {
+    "listing": _svg('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>'),
+    "referral": _svg('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/>'),
+    "cobroker": _svg('<path d="M2 12l4-4 4 2 3-2 3 1 4-1 2 4-6 6-3-1-3 2-3-2-3 1z"/><path d="M10 10l3 3M12 15l2 2"/>'),
+    "viewing": _svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>'),
+}
+
 def build_partner(code, msg, p):
     home = page_path(code)
     url = ORIGIN + partner_path(code)
     blocks = "".join(
         f'<article><span class="num">0{i}</span><h3>{escape(b["title"])}</h3><p>{escape(b["text"])}</p></article>'
         for i, b in enumerate(p["blocks"], 1)
+    )
+    models = "".join(
+        f'<article class="model" id="{m["id"]}">{MODEL_ICONS[m["interest"]]}<div><h3>{escape(m["title"])}</h3><p>{escape(m["text"])}</p>'
+        f'<a class="model-cta" data-interest="{m["interest"]}" href="#apply">{escape(m["cta"])} →</a></div></article>'
+        for m in p["models"]
     )
     opt = lambda value, key: f'<option value="{value}">{escape(p[key])}</option>'
     form = (
@@ -525,7 +555,7 @@ def build_partner(code, msg, p):
         f'<label>{escape(p["f_markets"])}<input name="markets" required maxlength="160" placeholder="{escape(p["f_markets_hint"])}"/></label>'
         f'<label>{escape(p["f_focus"])}<select name="focus">{opt("villas","o_focus_villas")}{opt("residences","o_focus_residences")}{opt("investment","o_focus_investment")}</select></label>'
         f'<label>{escape(p["f_experience"])}<select name="experience">{opt("none","o_exp_none")}{opt("short","o_exp_short")}{opt("long","o_exp_long")}</select></label>'
-        f'<label class="wide">{escape(p["f_interest"])}<select name="interest">{opt("cobroker","o_int_cobroker")}{opt("referral","o_int_referral")}{opt("buyer","o_int_buyer")}<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>{opt("info","o_int_info")}</select></label>'
+        f'<label class="wide">{escape(p["f_interest"])}<select name="interest">{opt("cobroker","o_int_cobroker")}{opt("listing","o_int_listing")}{opt("referral","o_int_referral")}{opt("buyer","o_int_buyer")}{opt("viewing","o_int_viewing")}<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>{opt("info","o_int_info")}</select></label>'
         f'<label class="wide">{escape(p["f_message"])}<textarea name="message" rows="4" maxlength="1200"></textarea></label>'
         f'<div class="wide"><button class="cta" type="submit">{escape(msg["partner_submit"])}</button><p class="note">{escape(msg["email_help"])}</p>'
         f'<p class="form-privacy">{escape(msg["form_privacy"])}{privacy_link(code)}</p><p aria-live="polite" class="form-status" role="status"></p></div>'
@@ -563,6 +593,9 @@ def build_partner(code, msg, p):
         f'<p class="lead">{escape(p["intro"])}</p>'
         f'<div class="partner-actions"><a class="cta visit" data-interest="cobroker" href="#apply">{escape(p["cta_partner"])}</a>'
         f'<a class="cta ghost" data-interest="buyer" href="#apply">{escape(p["cta_buyer"])}</a></div>'
+        f'<section class="models" aria-labelledby="models-h"><p class="eyebrow">{escape(p["models_eyebrow"])}</p><h2 id="models-h">{escape(p["models_heading"])}</h2>'
+        f'<p>{escape(p["models_intro"])}</p><div class="model-grid">{models}</div>'
+        f'<p class="model-direct">{escape(p["contact_direct"])} {partner_direct(code)} · <a href="mailto:{SALES_EMAIL}">{SALES_EMAIL}</a></p></section>'
         f'<section aria-labelledby="offer"><h2 id="offer">{escape(p["blocks_heading"])}</h2><div class="offer-grid">{blocks}</div></section>'
         f'<section class="apply" id="apply" aria-labelledby="apply-h"><h2 id="apply-h">{escape(p["form_heading"])}</h2><p>{escape(p["form_intro"])}</p>{form}</section>'
         '</main>\n'
@@ -572,6 +605,11 @@ def build_partner(code, msg, p):
     )
 
 PARTNER_CSS = (
+    ".models{margin-bottom:80px}.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}"
+    ".model{display:flex;gap:18px;background:var(--paper);padding:28px;scroll-margin-top:30px}.model:target{background:var(--sand)}.model-icon{flex:none;width:44px;height:44px;padding:10px;background:var(--sand);color:var(--ink)}"
+    ".model h3{font-size:1.45rem;margin:4px 0 12px}.model p{font-size:14px;margin:0 0 14px}.model-cta{font-size:12px;font-weight:600;letter-spacing:.04em;text-decoration:none}.model-cta:hover{text-decoration:underline}"
+    ".model-direct{font-size:13px;margin-top:22px}.model:target .model-icon{background:var(--paper)}"
+    "@media(max-width:700px){.model-grid{grid-template-columns:1fr}.model{padding:22px}.model-cta{display:inline-block;padding:8px 0}}"
     ".partner .loc-sub{margin:-8px 0 18px}.partner-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 80px}.partner .cta.visit{background:var(--ink);color:var(--paper);border-color:var(--ink)}"
     ".offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.offer-grid article{border-top:1px solid var(--line);padding:22px 0 26px}.offer-grid .num{font-size:10px;letter-spacing:.2em;color:#8c7250}"
     ".offer-grid h3{font-size:22px;margin:8px 0 10px}.offer-grid p{color:#4b5348;margin:0}"
@@ -588,7 +626,8 @@ for locale in LOCALES:
     code = locale["code"]
     data = json.loads((ROOT / f"locales/partners/{code}.json").read_text())
     if (data.keys() != PARTNER_REFERENCE.keys() or data["footer"].keys() != PARTNER_REFERENCE["footer"].keys()
-            or len(data["blocks"]) != len(PARTNER_REFERENCE["blocks"])):
+            or len(data["blocks"]) != len(PARTNER_REFERENCE["blocks"])
+            or [m["id"] for m in data["models"]] != [m["id"] for m in PARTNER_REFERENCE["models"]]):
         raise ValueError(f"Partner content differs from English: {code}")
     partners[code] = data
 

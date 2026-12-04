@@ -9,6 +9,42 @@
   "intro": "Wij werken samen met gevestigde internationale vastgoedkantoren, vastgoedadviseurs en zelfstandige makelaars van wie de klanten een woning in Türkiye zoeken. Breng uw klanten in contact met Kayasis Villas; wij verzorgen de lokale kant: projectinformatie, bezichtigingen en de coördinatie ter plaatse.",
   "cta_partner": "Word partner",
   "cta_buyer": "Zoekopdracht van een koper doorgeven",
+  "models_eyebrow": "Vier manieren om samen te werken",
+  "models_heading": "Wij staan open voor samenwerking met makelaars en vastgoedkantoren",
+  "models_intro": "Kies het model dat bij uw bedrijf past, of combineer er meerdere. Commissie en verantwoordelijkheden worden schriftelijk vastgelegd vóór elke introductie.",
+  "models": [
+    {
+      "id": "list-villas",
+      "interest": "listing",
+      "title": "Bied onze villa’s aan",
+      "text": "Plaats de Kayasis-villa’s op uw website en verkoopplatforms. Wij leveren projectfoto’s, plattegronden en schriftelijke toestemming voor publicatie; actuele prijzen worden bevestigd door ons verkoopteam.",
+      "cta": "Vraag toestemming voor publicatie"
+    },
+    {
+      "id": "refer-buyers",
+      "interest": "referral",
+      "title": "Verwijs uw kopers",
+      "text": "Stel ons een potentiële koper voor zonder het project aan te bieden. Wij verzorgen de registratie, de bezichtigingen en het verkoopproces in Antalya.",
+      "cta": "Registreer een koper"
+    },
+    {
+      "id": "sell-together",
+      "interest": "cobroker",
+      "title": "Samen verkopen",
+      "text": "U houdt de relatie met uw klant en presenteert Kayasis aan uw eigen klantenkring. Wij nemen de lokale verkoop in Antalya voor onze rekening.",
+      "cta": "Word verkooppartner"
+    },
+    {
+      "id": "private-viewing",
+      "interest": "viewing",
+      "title": "Privébezichtiging",
+      "text": "Wij organiseren bezichtigingen ter plaatse in Antalya of online via video voor u of uw klant.",
+      "cta": "Plan een bezichtiging"
+    }
+  ],
+  "contact_direct": "Of neem direct contact met ons op:",
+  "contact_email": "E-mail",
+  "wa_text": "Goedendag, ik neem contact op over een samenwerking met Kayasis Villas.",
   "blocks_heading": "Wat wij partners bieden",
   "blocks": [
     {
@@ -46,9 +82,11 @@
   "o_exp_short": "1–3 jaar",
   "o_exp_long": "Meer dan 3 jaar",
   "f_interest": "Gewenste samenwerking",
+  "o_int_listing": "Toestemming voor publicatie",
   "o_int_cobroker": "Co-makelaardij",
   "o_int_referral": "Klantaanbreng",
   "o_int_buyer": "Zoekopdracht van een koper",
+  "o_int_viewing": "Privébezichtiging",
   "o_int_info": "Algemene informatie",
   "f_message": "Bericht of zoekopdracht van een koper (optioneel)",
   "f_submit": "Aanvraag voorbereiden",
@@ -67,7 +105,7 @@
     "contact": "Contact",
     "architect": "Project van de architect ↗",
     "col_b2b": "B2B · Samenwerking met makelaars",
-    "b2b_text": "Wij werken samen met internationale vastgoedkantoren en makelaars met klanten die vastgoed in Türkiye kopen.",
+    "b2b_text": "Wij staan open voor samenwerking met internationale makelaars en vastgoedkantoren. Vier manieren om samen te werken:",
     "b2b_link": "Word partner →",
     "back_to_top": "Naar boven"
   }

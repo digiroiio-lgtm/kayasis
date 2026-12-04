@@ -9,6 +9,42 @@
   "intro": "Teemme yhteistyötä vakiintuneiden kansainvälisten kiinteistönvälitysyritysten, kiinteistökonsulttien ja itsenäisten välittäjien kanssa, joiden asiakkaat etsivät kotia Turkista. Esittele asiakkaillesi Kayasis Villas, niin me hoidamme paikallisen puolen: hanketiedot, esittelyt ja koordinoinnin paikan päällä.",
   "cta_partner": "Ryhdy kumppaniksi",
   "cta_buyer": "Lähetä ostajan toiveet",
+  "models_eyebrow": "Neljä tapaa tehdä yhteistyötä",
+  "models_heading": "Olemme avoimia yhteistyölle välitystoimistojen ja välittäjien kanssa",
+  "models_intro": "Valitse liiketoimintaasi sopiva malli tai yhdistä useampia. Palkkio ja vastuut sovitaan kirjallisesti ennen asiakkaan esittelyä.",
+  "models": [
+    {
+      "id": "list-villas",
+      "interest": "listing",
+      "title": "Listaa huvilamme",
+      "text": "Listaa Kayasis-huvilat verkkosivuillasi ja myyntikanavissasi. Toimitamme projektikuvat, pohjapiirustukset ja kirjallisen julkaisuluvan; ajantasaiset hinnat vahvistaa myyntitiimimme.",
+      "cta": "Pyydä julkaisulupa"
+    },
+    {
+      "id": "refer-buyers",
+      "interest": "referral",
+      "title": "Ohjaa ostajasi meille",
+      "text": "Esittele meille mahdollinen ostaja listaamatta projektia. Hoidamme asiakkaan rekisteröinnin, esittelyt ja myyntiprosessin Antalyassa.",
+      "cta": "Rekisteröi ostaja"
+    },
+    {
+      "id": "sell-together",
+      "interest": "cobroker",
+      "title": "Myydään yhdessä",
+      "text": "Asiakassuhde säilyy sinulla, ja esittelet Kayasiksen omalle asiakaskunnallesi. Me hoidamme paikallisen myynnin Antalyassa.",
+      "cta": "Ryhdy myyntikumppaniksi"
+    },
+    {
+      "id": "private-viewing",
+      "interest": "viewing",
+      "title": "Yksityisesittely",
+      "text": "Järjestämme esittelyn paikan päällä Antalyassa tai verkossa videon välityksellä sinulle tai asiakkaallesi.",
+      "cta": "Varaa esittely"
+    }
+  ],
+  "contact_direct": "Tai ota meihin yhteyttä suoraan:",
+  "contact_email": "Sähköposti",
+  "wa_text": "Hei, kirjoitan yhteistyöstä Kayasis Villasin kanssa.",
   "blocks_heading": "Mitä tarjoamme kumppaneille",
   "blocks": [
     {
@@ -46,9 +82,11 @@
   "o_exp_short": "1–3 vuotta",
   "o_exp_long": "Yli 3 vuotta",
   "f_interest": "Kiinnostava kumppanuusmuoto",
+  "o_int_listing": "Julkaisulupa",
   "o_int_cobroker": "Yhteisvälitys",
   "o_int_referral": "Ostajasuositus",
   "o_int_buyer": "Ostajan toiveet",
+  "o_int_viewing": "Yksityisesittely",
   "o_int_info": "Yleisiä tietoja",
   "f_message": "Viesti tai ostajan toiveet (valinnainen)",
   "f_submit": "Valmistele hakemus",
@@ -67,7 +105,7 @@
     "contact": "Yhteystiedot",
     "architect": "Arkkitehdin hanke ↗",
     "col_b2b": "B2B · Välittäjäkumppanuudet",
-    "b2b_text": "Teemme yhteistyötä kansainvälisten kiinteistönvälitysyritysten ja välittäjien kanssa, joiden asiakkaat ostavat kiinteistöjä Turkista.",
+    "b2b_text": "Olemme avoimia yhteistyölle kansainvälisten välitystoimistojen ja välittäjien kanssa. Neljä tapaa tehdä yhteistyötä:",
     "b2b_link": "Ryhdy kumppaniksi →",
     "back_to_top": "Takaisin ylös"
   }

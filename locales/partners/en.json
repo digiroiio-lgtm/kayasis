@@ -9,6 +9,42 @@
   "intro": "We work with established international real estate agencies, property consultants and independent brokers whose clients are looking to buy a home in Türkiye. Introduce your clients to Kayasis Villas, and we handle the local side: project information, viewings and coordination on the ground.",
   "cta_partner": "Become a partner",
   "cta_buyer": "Submit a buyer requirement",
+  "models_eyebrow": "Four ways to work with us",
+  "models_heading": "We are open to partnerships with agencies and brokers",
+  "models_intro": "Choose the model that suits your business, or combine them. Commission and responsibilities are agreed in writing before any introduction.",
+  "models": [
+    {
+      "id": "list-villas",
+      "interest": "listing",
+      "title": "List our villas",
+      "text": "List Kayasis villas on your website and sales platforms. We provide project photography, floor plans and written listing permission; current prices are confirmed by our sales team.",
+      "cta": "Request listing permission"
+    },
+    {
+      "id": "refer-buyers",
+      "interest": "referral",
+      "title": "Refer your buyers",
+      "text": "Introduce a potential buyer without listing the project. We handle registration, viewings and the sales process in Antalya.",
+      "cta": "Register a buyer"
+    },
+    {
+      "id": "sell-together",
+      "interest": "cobroker",
+      "title": "Sell together",
+      "text": "You keep the relationship with your client and present Kayasis to your private portfolio. We take care of the local sales operation in Antalya.",
+      "cta": "Become a sales partner"
+    },
+    {
+      "id": "private-viewing",
+      "interest": "viewing",
+      "title": "Arrange a private viewing",
+      "text": "We organise in-person viewings in Antalya or online video viewings for you or your client.",
+      "cta": "Book a viewing"
+    }
+  ],
+  "contact_direct": "Or contact us directly:",
+  "contact_email": "Email",
+  "wa_text": "Hello, I am contacting you about a partnership with Kayasis Villas.",
   "blocks_heading": "What we offer partners",
   "blocks": [
     {
@@ -46,9 +82,11 @@
   "o_exp_short": "1–3 years",
   "o_exp_long": "More than 3 years",
   "f_interest": "Partnership interest",
+  "o_int_listing": "Listing permission",
   "o_int_cobroker": "Co-brokerage",
   "o_int_referral": "Buyer referral",
   "o_int_buyer": "Buyer requirement",
+  "o_int_viewing": "Private viewing",
   "o_int_info": "General information",
   "f_message": "Message or buyer requirement (optional)",
   "f_submit": "Prepare your application",
@@ -67,7 +105,7 @@
     "contact": "Contact",
     "architect": "Architect’s project ↗",
     "col_b2b": "B2B · Agency partnerships",
-    "b2b_text": "We work with international real estate agencies and brokers whose clients buy property in Türkiye.",
+    "b2b_text": "We are open to partnerships with international agencies and brokers. Four ways to work together:",
     "b2b_link": "Become a partner →",
     "back_to_top": "Back to top"
   }

@@ -9,6 +9,42 @@
   "intro": "Vi samarbeider med etablerte internasjonale eiendomsmeglerforetak, eiendomsrådgivere og uavhengige meglere med kunder som ønsker å kjøpe bolig i Tyrkia. Presenter Kayasis Villas for kundene dine, så tar vi oss av den lokale delen: prosjektinformasjon, visninger og koordinering på stedet.",
   "cta_partner": "Bli partner",
   "cta_buyer": "Send inn et kjøperbehov",
+  "models_eyebrow": "Fire måter å samarbeide på",
+  "models_heading": "Vi er åpne for samarbeid med byråer og meglere",
+  "models_intro": "Velg modellen som passer virksomheten din, eller kombiner flere. Provisjon og ansvar avtales skriftlig før noen kunde introduseres.",
+  "models": [
+    {
+      "id": "list-villas",
+      "interest": "listing",
+      "title": "List våre villaer",
+      "text": "List Kayasis-villaene på nettstedet og salgsplattformene dine. Vi leverer prosjektbilder, plantegninger og skriftlig tillatelse til å publisere; aktuelle priser bekreftes av salgsteamet vårt.",
+      "cta": "Be om publiseringstillatelse"
+    },
+    {
+      "id": "refer-buyers",
+      "interest": "referral",
+      "title": "Henvis kjøperne dine",
+      "text": "Introduser en potensiell kjøper for oss uten å liste prosjektet. Vi tar oss av registrering, visninger og salgsprosessen i Antalya.",
+      "cta": "Registrer en kjøper"
+    },
+    {
+      "id": "sell-together",
+      "interest": "cobroker",
+      "title": "Selg sammen",
+      "text": "Du beholder relasjonen til kunden og presenterer Kayasis for din private kundekrets. Vi tar oss av det lokale salget i Antalya.",
+      "cta": "Bli salgspartner"
+    },
+    {
+      "id": "private-viewing",
+      "interest": "viewing",
+      "title": "Privat visning",
+      "text": "Vi arrangerer visninger på stedet i Antalya eller online via video for deg eller kunden din.",
+      "cta": "Bestill en visning"
+    }
+  ],
+  "contact_direct": "Eller kontakt oss direkte:",
+  "contact_email": "E-post",
+  "wa_text": "Hei, jeg skriver angående et samarbeid med Kayasis Villas.",
   "blocks_heading": "Hva vi tilbyr partnere",
   "blocks": [
     {
@@ -46,9 +82,11 @@
   "o_exp_short": "1–3 år",
   "o_exp_long": "Mer enn 3 år",
   "f_interest": "Ønsket samarbeid",
+  "o_int_listing": "Publiseringstillatelse",
   "o_int_cobroker": "Felles megling",
   "o_int_referral": "Kundehenvisning",
   "o_int_buyer": "Kjøperbehov",
+  "o_int_viewing": "Privat visning",
   "o_int_info": "Generell informasjon",
   "f_message": "Melding eller kjøperbehov (valgfritt)",
   "f_submit": "Klargjør søknaden din",
@@ -67,7 +105,7 @@
     "contact": "Kontakt",
     "architect": "Arkitektens prosjekt ↗",
     "col_b2b": "B2B · Meglersamarbeid",
-    "b2b_text": "Vi samarbeider med internasjonale eiendomsmeglerforetak og meglere med kunder som kjøper bolig i Tyrkia.",
+    "b2b_text": "Vi er åpne for samarbeid med internasjonale byråer og meglere. Fire måter å samarbeide på:",
     "b2b_link": "Bli partner →",
     "back_to_top": "Til toppen"
   }
