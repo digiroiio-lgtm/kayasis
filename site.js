@@ -36,6 +36,8 @@ if (used.length > 1) {
   const tabs = document.getElementById('gallery-tabs');
   const show = category => {
     images = category ? galleryData.photos.filter(photo => photo.category === category) : galleryData.photos;
+    // A tab never opens on the same photo as 'Gallery': that photo moves to the end of the tab.
+    if (category && images.length > 1 && images[0] === galleryData.photos[0]) images = [...images.slice(1), images[0]];
     showImage(0);
     tabs.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === (category || ''))));
     // Desktop: keep tabs, photo and controls on one screen.
