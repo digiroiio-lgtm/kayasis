@@ -241,31 +241,37 @@ def why_cards(msg, code):
     return f'<div class="why-location"><h3 class="why-title">{escape(msg["why_heading"])}</h3><div class="why-grid">{"".join(cards)}</div></div>'
 
 NEIGHBOURHOOD = DATA.get("neighborhood_gallery", {}).get("photos", [])
-for shot in NEIGHBOURHOOD:
-    if not re.fullmatch(r"[a-z0-9-]+", shot["photo"]):
-        raise ValueError(f"Invalid photo name: {shot['photo']}")
-    for size in (640, 1600):
-        if not (ROOT / f"images/{shot['photo']}-{size}.webp").exists():
-            raise ValueError(f"Missing images/{shot['photo']}-{size}.webp")
 
-def neighbourhood_gallery(msg):
-    """Shown only once at least three licensed photos are listed."""
+def neighbourhood_gallery(msg, code):
+    """Aerial strip around the villas (Kayasis' own drone photos). Shown with 3+ photos."""
     if len(NEIGHBOURHOOD) < 3:
         return ""
     figures = []
     for shot in NEIGHBOURHOOD:
-        name = escape(msg["place_" + shot["place"]])
-        credit = f'<small>{escape(shot["credit"])}</small>' if shot.get("credit") else ""
-        figures.append(
-            f'<figure><img alt="{name}" decoding="async" loading="lazy" height="1200" width="1600" '
-            f'sizes="(max-width:700px) 82vw, 40vw" src="/images/{shot["photo"]}-1600.webp" '
-            f'srcset="/images/{shot["photo"]}-640.webp 640w, /images/{shot["photo"]}-1600.webp 1600w"/>'
-            f'<figcaption>{name}<span>{escape(msg["why_" + shot["place"]])}</span>{credit}</figcaption></figure>'
-        )
+        caption = ""
+        if shot.get("place"):
+            credit = f'<small>{escape(shot["credit"])}</small>' if shot.get("credit") else ""
+            caption = f'<figcaption>{escape(msg["place_" + shot["place"]])}<span>{escape(msg["why_" + shot["place"]])}</span>{credit}</figcaption>'
+        figures.append(f'<figure>{picture(shot["photo"], code, "(max-width:700px) 82vw, 40vw")}{caption}</figure>')
     return (
         f'<section id="cevre"><p class="eyebrow">{escape(msg["nbg_eyebrow"])}</p><h2>{escape(msg["nbg_heading"])}</h2>'
         f'<p class="nbg-intro">{escape(msg["nbg_intro"])}</p><div class="nbg-strip">{"".join(figures)}</div></section>'
     )
+
+STRAIGHT_LINE = DATA["location"]["straight_line"]
+MAP_PHOTOS = ("map-01", "map-02", "map-03", "map-04")
+
+def straight_line_panel(msg, code):
+    """Straight-line distances measured from the villas, next to the distance maps."""
+    if STRAIGHT_LINE["measured_from"] != "project":
+        return ""
+    rows = "".join(
+        f'<li><span>{escape(msg[item["label"]])}</span><strong>{escape(number(item["km"], code))}&nbsp;km</strong></li>'
+        for item in STRAIGHT_LINE["items"])
+    img = picture(MAP_PHOTOS[0], code, "(max-width:700px) 92vw, 60vw").replace("<img ", '<img data-set="maps" ', 1)
+    return (f'<div class="crow" aria-labelledby="h-crow"><div><p class="eyebrow">{escape(msg["sl_eyebrow"])}</p>'
+            f'<h3 id="h-crow">{escape(msg["sl_heading"])}</h3><ul class="crow-list">{rows}</ul>'
+            f'<p class="note">{escape(msg["sl_note"])}</p></div><figure>{img}</figure></div>')
 
 def nbg_menu(msg):
     return f'<a href="#cevre">{escape(msg["nbg_eyebrow"])}</a>' if len(NEIGHBOURHOOD) >= 3 else ""
@@ -347,6 +353,7 @@ def social_tags(code, title, description, url):
         f'<meta property="og:image" content="{image}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:type" content="image/jpeg">',
         f'<meta property="og:locale" content="{OG_LOCALES[code]}">',
     ]
     tags += [f'<meta property="og:locale:alternate" content="{OG_LOCALES[c]}">' for c in OG_LOCALES if c != code]
@@ -699,7 +706,7 @@ GALLERY = DATA["gallery"]["photos"]
 for _shot in GALLERY:
     if _shot["category"] not in INTERIOR["en"]["gallery_categories"] or _shot["photo"] not in PHOTOS:
         raise ValueError(f"Invalid gallery entry: {_shot['photo']}")
-for _slug in ROOM_PHOTOS.values():
+for _slug in list(ROOM_PHOTOS.values()) + [x["photo"] for x in NEIGHBOURHOOD] + list(MAP_PHOTOS):
     if _slug not in PHOTOS:
         raise ValueError(f"Unknown room photo: {_slug}")
 
@@ -794,6 +801,7 @@ def room_tour(code):
              f'<h2 id="h-olive">{escape(data["olive_h2"])}</h2><p>{escape(data["olive_text"])}</p>'
              f'{picture(OLIVE_PHOTOS[1], code, "(max-width:700px) 90vw, 40vw")}</div>'
              f'<div>{picture(OLIVE_PHOTOS[0], code, "(max-width:700px) 90vw, 45vw")}</div></section>')
+    sets["maps"] = [{"full": f"/images/{x}-full.webp", "alt": PHOTO_ALT[code][PHOTOS[x]["alt"]]} for x in MAP_PHOTOS]
     sets_json = json.dumps(sets, ensure_ascii=False).replace("<", "\\u003c")
     return (f'<section class="room-tour" id="oda-oda" aria-labelledby="h-tour"><div class="head"><div><p class="eyebrow">{escape(data["tour_eyebrow"])}</p>'
             f'<h2 id="h-tour">{escape(data["tour_h2"])}</h2></div><div><p>{escape(data["tour_intro"])}</p></div></div>'
@@ -802,8 +810,19 @@ def room_tour(code):
             f'<h2 id="h-details">{escape(data["details_h2"])}</h2><div class="details-grid">{details}</div></section>' + olive)
 
 HERO_PHOTO = "pool-06"
+SCHEMA_PHOTOS = ("pool-06", "aerial-12", "exterior-01", "living-02", "bedroom-09", "roof-01")
+
+def image_schema(msg, code, url):
+    """WebPage JSON-LD listing the main project photos as ImageObjects."""
+    images = [{"@type": "ImageObject", "contentUrl": f"{ORIGIN}/images/{x}-full.webp", "width": PHOTOS[x]["width"],
+               "height": PHOTOS[x]["height"], "caption": PHOTO_ALT[code][PHOTOS[x]["alt"]]} for x in SCHEMA_PHOTOS]
+    data = {"@context": "https://schema.org", "@type": "WebPage", "name": msg["page_title"], "url": url,
+            "inLanguage": code, "primaryImageOfPage": images[0], "image": images}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}</script>'
+
 ARCH_PHOTOS = ("exterior-01", "aerial-02")
 LOCATION_PHOTO = "aerial-12"
+AREA_PHOTO = "aerial-09"
 
 def page_images(page, code):
     first = GALLERY[0]["photo"]
@@ -811,6 +830,7 @@ def page_images(page, code):
     page = page.replace("@@ARCH_IMG_1@@", picture(ARCH_PHOTOS[0], code, "(max-width:700px) 45vw, 45vw"))
     page = page.replace("@@ARCH_IMG_2@@", picture(ARCH_PHOTOS[1], code, "(max-width:700px) 45vw, 45vw"))
     page = page.replace("@@LOCATION_IMG@@", picture(LOCATION_PHOTO, code, "(max-width:1260px) 92vw, 1160px"))
+    page = page.replace("@@AREA_IMG@@", picture(AREA_PHOTO, code, "(max-width:700px) 92vw, 40vw", cls="area-photo"))
     frame = picture(first, code, "(max-width: 1260px) 92vw, 1160px", zoom=True).replace("<img ", '<img id="frame" ', 1)
     page = page.replace("@@GALLERY_FRAME@@", frame)
     return page.replace("@@GALLERY_POSITION@@", f"1 / {len(GALLERY)}")
@@ -858,7 +878,8 @@ for locale in LOCALES:
     page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
     page = page.replace("@@WHATSAPP_CTA@@", whatsapp_cta(messages))
     page = page.replace("@@WHY_CARDS@@", why_cards(messages, code))
-    page = page.replace("@@NEIGHBOURHOOD_GALLERY@@", neighbourhood_gallery(messages))
+    page = page.replace("@@NEIGHBOURHOOD_GALLERY@@", neighbourhood_gallery(messages, code))
+    page = page.replace("@@STRAIGHT_LINE@@", straight_line_panel(messages, code))
     page = page.replace("@@NBG_MENU@@", nbg_menu(messages))
     page = page.replace("@@SALES_CONTACT@@", sales_contact(messages, code))
     page = page.replace("@@VILLA_OPTIONS@@", "".join(
@@ -871,7 +892,8 @@ for locale in LOCALES:
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
     links += social_tags(code, messages["page_title"], messages["meta_description"], absolute(code))
-    page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages, (INTERIOR[code]["faq_q"], INTERIOR[code]["faq_a"]))]))
+    page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages, (INTERIOR[code]["faq_q"], INTERIOR[code]["faq_a"])),
+                                                      image_schema(messages, code, absolute(code))]))
     page = page.replace('<script id="page-copy"', gallery_data(code, messages) + '<script id="page-copy"')
     page = page.replace(
         "@@PAGE_COPY@@",
@@ -910,8 +932,10 @@ if legacy.exists():
 
 SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML = "http://www.w3.org/1999/xhtml"
+IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1"
 ET.register_namespace("", SITEMAP)
 ET.register_namespace("xhtml", XHTML)
+ET.register_namespace("image", IMAGE_NS)
 urlset = ET.Element(f"{{{SITEMAP}}}urlset")
 for url_of in (absolute, lambda c: ORIGIN + guide_path(c), lambda c: ORIGIN + buying_path(c), lambda c: ORIGIN + partner_path(c)):
     for locale in LOCALES:
@@ -924,6 +948,10 @@ for url_of in (absolute, lambda c: ORIGIN + guide_path(c), lambda c: ORIGIN + bu
                 "hreflang": alt_code,
                 "href": url_of(DEFAULT if alt_code == "x-default" else alt_code),
             })
+        if url_of is absolute:
+            for slug in [HERO_PHOTO] + [x["photo"] for x in GALLERY if x["photo"] != HERO_PHOTO]:
+                image = ET.SubElement(item, f"{{{IMAGE_NS}}}image")
+                ET.SubElement(image, f"{{{IMAGE_NS}}}loc").text = f"{ORIGIN}/images/{slug}-full.webp"
 ET.indent(urlset)
 (ROOT / "sitemap.xml").write_bytes(ET.tostring(urlset, encoding="utf-8", xml_declaration=True))
 (ROOT / "robots.txt").write_text(
