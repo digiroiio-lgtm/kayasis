@@ -73,10 +73,14 @@
   "faq_q": "Que comprend chaque villa ?",
   "faq_a": "Chacune des dix villas s’organise sur quatre niveaux : un sous-sol modulable pour le rangement ou les loisirs ; un rez-de-chaussée avec vestiaire d’entrée, cuisine ouverte sur le séjour et vide en double hauteur, qui s’ouvre sur la terrasse et la piscine à débordement ; un étage avec une chambre principale et son dressing, ainsi que d’autres chambres ; et un grand toit-terrasse vitré. Les lames en bois des balcons, les volets roulants automatiques commandés par interrupteur ou télécommande, la porte de garage télécommandée et le stationnement privatif renforcent l’intimité. Chaque villa dispose de ses propres raccordements à l’électricité, à l’eau, au gaz naturel et aux infrastructures, sans aucune facture partagée avec les voisins. Un descriptif technique est disponible sur demande.",
   "gallery_categories": {
-    "exterior": "Extérieurs",
-    "garden": "Jardin et piscine",
-    "interior": "Intérieurs",
-    "terrace": "Terrasse"
+    "exterior": "Extérieur",
+    "pool": "Piscine et jardin",
+    "living": "Séjour et cuisine",
+    "bedroom": "Chambres et dressing",
+    "bath": "Salles de bains",
+    "stairs": "Escalier et mezzanine",
+    "roof": "Toit et sous-sol",
+    "aerial": "Vues aériennes"
   },
   "independent_title": "Une maison entièrement indépendante",
   "independent_text": "Chaque villa dispose de ses propres raccordements aux réseaux. Aucune facture partagée et aucune alimentation énergétique commune avec les villas voisines.",

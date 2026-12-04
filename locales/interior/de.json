@@ -74,9 +74,13 @@
   "faq_a": "Jede der zehn Villen erstreckt sich über vier Ebenen: ein flexibles Untergeschoss für Stauraum oder Hobbys; ein Erdgeschoss mit Garderobe im Eingangsbereich, zum Wohnbereich offener Küche und Galerie mit doppelter Raumhöhe, das sich zur Terrasse und zum Infinity-Pool öffnet; ein Obergeschoss mit Hauptschlafzimmer samt begehbarem Ankleideraum und weiteren Schlafzimmern; sowie eine große, verglaste Dachterrasse. Holzlamellen an den Balkonen, automatische Rollläden mit Bedienung per Schalter oder Fernbedienung, ein Garagentor mit Fernbedienung und ein privater Parkplatz sorgen für zusätzliche Privatsphäre. Jede Villa verfügt über eigene Anschlüsse für Strom, Wasser, Erdgas und Infrastruktur – ohne gemeinsame Rechnungen mit den Nachbarn. Eine Baubeschreibung erhalten Sie auf Anfrage.",
   "gallery_categories": {
     "exterior": "Außen",
-    "garden": "Garten und Pool",
-    "interior": "Innenräume",
-    "terrace": "Terrasse"
+    "pool": "Pool und Garten",
+    "living": "Wohnen und Küche",
+    "bedroom": "Schlafen und Ankleide",
+    "bath": "Bäder",
+    "stairs": "Treppe und Galerie",
+    "roof": "Dach und Untergeschoss",
+    "aerial": "Luftbilder"
   },
   "independent_title": "Ein vollständig unabhängiges Zuhause",
   "independent_text": "Jede Villa hat ihre eigenen Versorgungsanschlüsse. Es gibt keine gemeinsamen Rechnungen und keine gemeinsame Energieversorgung mit den Nachbarvillen.",

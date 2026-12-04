@@ -216,26 +216,22 @@ def sales_contact(msg, code):
     return f'<div class="sales-contact"><p class="eyebrow">{escape(msg["your_contact"])}</p><dl>{"".join(lines)}</dl></div>'
 
 WHY_CARDS = [
-    # (key, own photo or None, icon for cards without a Kayasis photo)
-    ("peace", "yerlesim", None),
+    # (key, own photo slug from locales/photos.json or None, icon for cards without a Kayasis photo)
+    ("peace", "aerial-03", None),
     ("edu", None, "education"),
     ("health", None, "health"),
     ("coast", None, "coast"),
-    ("growth", "panorama", None),
+    ("growth", "aerial-12", None),
 ]
 ICON_PATHS["coast"] = '<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/>'
 
-def why_cards(msg):
+def why_cards(msg, code):
     """Location advantages. Only Kayasis's own photography is used; other
     cards show an icon until licensed photos are supplied."""
     cards = []
     for key, photo, icon_name in WHY_CARDS:
         if photo:
-            visual = (
-                f'<img alt="" decoding="async" loading="lazy" height="1200" width="1600" '
-                f'sizes="(max-width:700px) 90vw, 30vw" src="/images/{photo}-640.webp" '
-                f'srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>'
-            )
+            visual = picture(photo, code, "(max-width:700px) 45vw, 18vw", zoom=False)
         else:
             visual = f'<div class="why-icon">{icon(icon_name).replace("26", "54")}</div>'
         cards.append(
@@ -695,19 +691,22 @@ def picture(slug, code, sizes, lazy=True, cls="", zoom=True, alt=None):
         attrs.append(f'data-zoom="/images/{slug}-full.webp"')
     return f'<img {" ".join(attrs)}/>'
 
-ROOM_PHOTOS = {}  # interior photos per card, e.g. {"garden": "<slug>"} from locales/photos.json
+ROOM_PHOTOS = {"privacy": "exterior-03", "ground": "living-02", "garden": "pool-07",
+               "upper": "bedroom-09", "roof": "roof-01", "basement": "basement-02"}  # slugs from locales/photos.json
 GALLERY = DATA["gallery"]["photos"]
 for _shot in GALLERY:
-    if _shot["category"] not in INTERIOR["en"]["gallery_categories"] or _shot["alt"] not in REFERENCE:
+    if _shot["category"] not in INTERIOR["en"]["gallery_categories"] or _shot["photo"] not in PHOTOS:
         raise ValueError(f"Invalid gallery entry: {_shot['photo']}")
+for _slug in ROOM_PHOTOS.values():
+    if _slug not in PHOTOS:
+        raise ValueError(f"Unknown room photo: {_slug}")
 
 def interior_section(code, msg):
     data = INTERIOR[code]
     cards = []
     for card in data["cards"]:
         photo = ROOM_PHOTOS.get(card["id"])
-        img = (f'<img alt="" decoding="async" loading="lazy" height="1200" width="1600" sizes="(max-width:700px) 90vw, 30vw" '
-               f'src="/images/{photo}-640.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>') if photo else (
+        img = picture(photo, code, "(max-width:700px) 82vw, 30vw") if photo else (
             f'<div class="img-placeholder" role="img" aria-label="{escape(data["placeholder_label"])}">'
             f'{PLACEHOLDER_ICON}<span>{escape(data["placeholder_label"])}</span></div>')
         cards.append(
@@ -750,9 +749,25 @@ def light_block(code):
             f'<figcaption><span class="eyebrow">{escape(data["light_eyebrow"])}</span>{escape(data["light_text"])}</figcaption></figure>')
 
 def gallery_data(code, msg):
-    data = {"photos": [{"name": g["photo"], "alt": msg[g["alt"]], "category": g["category"]} for g in GALLERY],
-            "categories": INTERIOR[code]["gallery_categories"]}
+    photos = [{"src": f"/images/{g['photo']}-1024.webp", "srcset": photo_srcset(g["photo"]),
+               "full": f"/images/{g['photo']}-full.webp", "alt": PHOTO_ALT[code][PHOTOS[g["photo"]]["alt"]],
+               "category": g["category"]} for g in GALLERY]
+    data = {"photos": photos, "categories": INTERIOR[code]["gallery_categories"]}
     return '<script id="gallery-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+
+HERO_PHOTO = "pool-06"
+ARCH_PHOTOS = ("exterior-01", "aerial-02")
+LOCATION_PHOTO = "aerial-12"
+
+def page_images(page, code):
+    first = GALLERY[0]["photo"]
+    page = page.replace("@@HERO_IMG@@", picture(HERO_PHOTO, code, "(orientation: portrait) 150vh, 100vw", lazy=False, cls="cover", zoom=False))
+    page = page.replace("@@ARCH_IMG_1@@", picture(ARCH_PHOTOS[0], code, "(max-width:700px) 45vw, 45vw"))
+    page = page.replace("@@ARCH_IMG_2@@", picture(ARCH_PHOTOS[1], code, "(max-width:700px) 45vw, 45vw"))
+    page = page.replace("@@LOCATION_IMG@@", picture(LOCATION_PHOTO, code, "(max-width:1260px) 92vw, 1160px"))
+    frame = picture(first, code, "(max-width: 1260px) 92vw, 1160px", zoom=True).replace("<img ", '<img id="frame" ', 1)
+    page = page.replace("@@GALLERY_FRAME@@", frame)
+    return page.replace("@@GALLERY_POSITION@@", f"1 / {len(GALLERY)}")
 
 guides = {}
 for locale in LOCALES:
@@ -785,6 +800,7 @@ for locale in LOCALES:
     language_menu = sub_language_menu(code, messages, page_path)
     page = page.replace("@@INTERIOR@@", interior_section(code, messages))
     page = page.replace("@@LIGHT_BLOCK@@", light_block(code))
+    page = page_images(page, code)
     page = page.replace("@@OVERVIEW_SENTENCE@@", f'<p>{escape(INTERIOR[code]["overview_sentence"])}</p>')
     page = page.replace("@@SPECS_OPTION@@", f'<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>')
     page = page.replace("@@EXTRA_FAQ@@", f'<details><summary>{escape(INTERIOR[code]["faq_q"])}</summary><p>{escape(INTERIOR[code]["faq_a"])}</p></details>')
@@ -794,7 +810,7 @@ for locale in LOCALES:
     page = page.replace("@@DELIVERY@@", delivery(messages, code))
     page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
     page = page.replace("@@WHATSAPP_CTA@@", whatsapp_cta(messages))
-    page = page.replace("@@WHY_CARDS@@", why_cards(messages))
+    page = page.replace("@@WHY_CARDS@@", why_cards(messages, code))
     page = page.replace("@@NEIGHBOURHOOD_GALLERY@@", neighbourhood_gallery(messages))
     page = page.replace("@@NBG_MENU@@", nbg_menu(messages))
     page = page.replace("@@SALES_CONTACT@@", sales_contact(messages, code))

@@ -4,19 +4,31 @@ const copy = JSON.parse(document.getElementById('page-copy').textContent);
 const galleryData = JSON.parse(document.getElementById('gallery-data').textContent);
 let images = galleryData.photos;
 let active = 0;
+const frame = document.getElementById('frame');
 
-function changeImage(step) {
-  active = (active + step + images.length) % images.length;
-  const frame = document.getElementById('frame');
-  const { name, alt } = images[active];
-  frame.srcset = `/images/${name}-640.webp 640w, /images/${name}-1600.webp 1600w`;
-  frame.src = `/images/${name}-1600.webp`;
+function showImage(index) {
+  active = (index + images.length) % images.length;
+  const { src, srcset, full, alt } = images[active];
+  frame.srcset = srcset;
+  frame.src = src;
   frame.alt = alt;
+  frame.dataset.zoom = full;
   document.getElementById('position').textContent = (active + 1) + ' / ' + images.length;
 }
+const changeImage = step => showImage(active + step);
 
 document.getElementById('prev').addEventListener('click', () => changeImage(-1));
 document.getElementById('next').addEventListener('click', () => changeImage(1));
+
+// Swipe on the gallery photo (phones).
+let swipeX = null;
+frame.addEventListener('touchstart', event => { swipeX = event.touches[0].clientX; }, { passive: true });
+frame.addEventListener('touchend', event => {
+  if (swipeX === null) return;
+  const dx = event.changedTouches[0].clientX - swipeX;
+  swipeX = null;
+  if (Math.abs(dx) > 40) { frame.dataset.swiped = '1'; changeImage(dx < 0 ? 1 : -1); }
+});
 
 // Category buttons appear once photos exist in at least two categories.
 const used = [...new Set(galleryData.photos.map(photo => photo.category))];
@@ -24,8 +36,7 @@ if (used.length > 1) {
   const tabs = document.getElementById('gallery-tabs');
   const show = category => {
     images = category ? galleryData.photos.filter(photo => photo.category === category) : galleryData.photos;
-    active = -1;
-    changeImage(1);
+    showImage(0);
     tabs.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === (category || ''))));
   };
   const all = document.createElement('button');
@@ -42,6 +53,60 @@ if (used.length > 1) {
   });
   tabs.hidden = false;
 }
+
+// Full-screen viewer: any photo with data-zoom opens at its native resolution.
+// The gallery opens its current list; other photos page through their own section.
+const viewer = document.getElementById('viewer');
+const viewerImg = document.getElementById('viewer-img');
+const viewerCaption = document.getElementById('viewer-caption');
+let viewerList = [];
+let viewerIndex = 0;
+function viewerShow(index) {
+  viewerIndex = (index + viewerList.length) % viewerList.length;
+  const item = viewerList[viewerIndex];
+  viewerImg.src = item.full;
+  viewerImg.alt = item.alt;
+  viewerCaption.textContent = item.alt;
+  const many = viewerList.length > 1;
+  document.getElementById('viewer-prev').hidden = !many;
+  document.getElementById('viewer-next').hidden = !many;
+  const next = viewerList[(viewerIndex + 1) % viewerList.length];
+  if (many) new Image().src = next.full;
+}
+function viewerStep(step) {
+  viewerShow(viewerIndex + step);
+  if (viewerList === images) showImage(viewerIndex);
+}
+document.addEventListener('click', event => {
+  const img = event.target.closest('img[data-zoom]');
+  if (!img || viewer.contains(img)) return;
+  if (img === frame) {
+    if (frame.dataset.swiped) { delete frame.dataset.swiped; return; }
+    viewerList = images;
+    viewerShow(active);
+  } else {
+    const group = [...(img.closest('section') || document).querySelectorAll('img[data-zoom]')];
+    viewerList = group.map(el => ({ full: el.dataset.zoom, alt: el.alt }));
+    viewerShow(group.indexOf(img));
+  }
+  viewer.showModal();
+});
+document.getElementById('viewer-prev').addEventListener('click', () => viewerStep(-1));
+document.getElementById('viewer-next').addEventListener('click', () => viewerStep(1));
+document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') viewerStep(1);
+  if (event.key === 'ArrowLeft') viewerStep(-1);
+});
+let viewerX = null;
+viewer.addEventListener('touchstart', event => { viewerX = event.touches[0].clientX; }, { passive: true });
+viewer.addEventListener('touchend', event => {
+  if (viewerX === null) return;
+  const dx = event.changedTouches[0].clientX - viewerX;
+  viewerX = null;
+  if (Math.abs(dx) > 40 && viewerList.length > 1) viewerStep(dx < 0 ? 1 : -1);
+});
 
 const menus = document.querySelectorAll('.menu, .language-picker');
 menus.forEach(menu => {
