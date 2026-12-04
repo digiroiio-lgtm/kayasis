@@ -43,6 +43,24 @@
       "label": "Русский",
       "guideSlug": "putevoditel-po-rayonu",
       "partnerSlug": "partnery"
+    },
+    {
+      "code": "sv",
+      "label": "Svenska",
+      "guideSlug": "omradesguide",
+      "partnerSlug": "partner"
+    },
+    {
+      "code": "no",
+      "label": "Norsk",
+      "guideSlug": "omradeguide",
+      "partnerSlug": "partnere"
+    },
+    {
+      "code": "fi",
+      "label": "Suomi",
+      "guideSlug": "alueopas",
+      "partnerSlug": "kumppanit"
     }
   ]
 }
