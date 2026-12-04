@@ -1,7 +1,7 @@
 {
  "slug": "privacy",
  "page_title": "Privacy Notice | Kayasis Villas",
- "meta_description": "How Kayasis Villas handles personal data on its website: what we collect, why, who receives it, how long we keep it and your KVKK/GDPR rights.",
+ "meta_description": "How Kayasis Villas handles personal data on its website: what we collect, why, who receives it, how long we keep it, how we protect it and your KVKK/GDPR rights.",
  "breadcrumb_home": "Home",
  "breadcrumb_page": "Privacy",
  "eyebrow": "Personal data",
@@ -12,18 +12,18 @@
  "updated_label": "Last updated",
  "sections": [
   {
-   "id": "controller",
-   "h2": "1. Controller",
+   "id": "sorumlu",
+   "h2": "1. Data controller",
    "paragraphs": [
-    "The controller of your personal data is [Company name], [Address], [Registration / tax no.].",
-    "Contact: sales@kayasisvillas.com · Registered e-mail (KEP): [KEP address]"
+    "The data controllers for your personal data are the owners of the villas, Yiğit Kadıoğlu and members of the Kadıoğlu and Akalın families (postal address: Altınkale Mah., Döşemealtı / Antalya), referred to in this notice as “Kayasis Villas” or “we”.",
+    "Contact: sales@kayasisvillas.com"
    ]
   },
   {
-   "id": "data",
-   "h2": "2. Data we collect",
+   "id": "veriler",
+   "h2": "2. Personal data we collect and how",
    "paragraphs": [
-    "We only process what you type into our forms or send us. The site uses no cookies, advertising pixels or visitor tracking."
+    "We only process what you enter in our forms or send us by e-mail or WhatsApp, plus the server logs needed to run the site. Data is collected electronically: directly from you through forms and messages, and automatically as server logs when you visit the site."
    ],
    "table": {
     "head": [
@@ -33,28 +33,28 @@
     "rows": [
      [
       "Enquiry form",
-      "Name, email, phone, villa type and number of interest, topic, your message, page language"
+      "Name, e-mail, phone, villa type and number of interest, subject, your message, page language"
      ],
      [
       "Partner form",
-      "Name, company, email, phone, country, website, markets, experience, focus, your message"
+      "Name, company, e-mail, phone, country, website, markets served, experience, area of interest, your message"
      ],
      [
-      "Email and WhatsApp",
-      "Contact details and message content you share"
+      "E-mail and WhatsApp",
+      "Contact details and message content you share with us"
      ],
      [
-      "Hosting (Vercel)",
-      "Server logs needed to run and secure the site (IP address, browser, time of visit)"
+      "Server logs",
+      "IP address, browser and device information, page visited and time"
      ]
     ]
    },
    "after": [
-    "Please do not send ID numbers, health data or other special-category data through the forms."
+    "Our forms do not ask for special categories of data such as ID numbers or health data; please do not share them. If you buy, the documents needed for the title deed and legal formalities are requested separately and used only for that purpose."
    ]
   },
   {
-   "id": "purposes",
+   "id": "amaclar",
    "h2": "3. Purposes and legal bases",
    "table": {
     "head": [
@@ -63,36 +63,44 @@
     ],
     "rows": [
      [
-      "Answering your enquiry: prices, availability, floor plans, viewings",
-      "Steps prior to a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+      "Answering your enquiry: prices, availability, floor plans, viewing appointments",
+      "Steps prior to entering into a contract (KVKK Art. 5/2-c; GDPR Art. 6(1)(b))"
      ],
      [
-      "Running the sale and staying in touch with you",
-      "Entering into and performing a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+      "Running the sales process and keeping in touch with you",
+      "Entering into and performing a contract (KVKK Art. 5/2-c; GDPR Art. 6(1)(b))"
      ],
      [
-      "Assessing partner applications",
-      "Steps prior to a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+      "Assessing partnership applications",
+      "Entering into a contract (KVKK Art. 5/2-c; GDPR Art. 6(1)(b))"
      ],
      [
-      "Legal duties (tax, title deed and anti-money-laundering records)",
-      "Legal obligation (GDPR 6(1)(c); KVKK 5/2-a, ç)"
+      "Legal obligations: tax, title deed, commercial books and anti-money-laundering records",
+      "Required by law and legal obligation (KVKK Art. 5/2-a, ç; GDPR Art. 6(1)(c))"
      ],
      [
-      "Keeping the site secure and preventing misuse",
-      "Legitimate interest (GDPR 6(1)(f); KVKK 5/2-f)"
+      "Website security and preventing misuse",
+      "Legitimate interests (KVKK Art. 5/2-f; GDPR Art. 6(1)(f))"
+     ],
+     [
+      "Establishing, exercising or defending legal claims",
+      "Establishment, exercise or protection of a right (KVKK Art. 5/2-e; GDPR Art. 6(1)(f))"
+     ],
+     [
+      "Information about new projects and offers",
+      "Only with your separate explicit consent and opt-in to commercial messages (KVKK Art. 5/1; GDPR Art. 6(1)(a); Turkish Law No. 6563)"
      ]
     ]
    },
    "after": [
-    "Marketing messages about new projects or offers are sent only with your separate consent."
+    "Marketing consent is never a condition for sending a form, and you can withdraw it at any time using the method in any message or by writing to us. You are not subject to decisions based solely on automated processing or to profiling."
    ]
   },
   {
-   "id": "transfers",
+   "id": "aktarim",
    "h2": "4. Recipients and international transfers",
    "paragraphs": [
-    "We never sell your data or share it for advertising. It is shared only with the recipients below, as far as their service requires."
+    "We never sell your data or share it for advertising. It is shared only with the recipients below, and only as far as needed to provide the service."
    ],
    "table": {
     "head": [
@@ -103,18 +111,18 @@
     "rows": [
      [
       "Formspree",
-      "Delivering form submissions to us by email",
+      "Forwarding form submissions to us by e-mail",
       "USA"
      ],
      [
       "Vercel",
-      "Hosting and server logs",
+      "Website hosting and server logs",
       "USA / EU"
      ],
      [
-      "[Email provider]",
-      "Correspondence",
-      "[Location]"
+      "Our e-mail service provider",
+      "Handling correspondence",
+      "Türkiye or abroad"
      ],
      [
       "WhatsApp (Meta)",
@@ -122,24 +130,29 @@
       "EU / USA"
      ],
      [
-      "[Sales agent / partner agency]",
-      "Following up your enquiry",
+      "Authorised sales advisers and real-estate partners",
+      "Following up your enquiry and the sales process",
       "Türkiye"
      ],
      [
-      "Public authorities",
-      "Title deed, tax and other legal duties",
+      "Lawyers, accountants and notaries",
+      "Sales transactions and legal obligations",
+      "Türkiye"
+     ],
+     [
+      "Competent public authorities",
+      "Title deed, tax and other legal obligations",
       "Türkiye"
      ]
     ]
    },
    "after": [
-    "Transfers outside Türkiye rely on [standard contractual clauses / your explicit consent] under KVKK Article 9, and on the EU standard contractual clauses for visitors from the EU."
+    "Transfers to service providers abroad rely on the appropriate safeguards set out in KVKK Art. 9 (standard contracts) or, where none are available, on your explicit consent for an occasional transfer. Transfers from the EU/EEA rely on European Commission adequacy decisions (such as the EU–US Data Privacy Framework) or standard contractual clauses (GDPR Arts. 45–46)."
    ]
   },
   {
-   "id": "retention",
-   "h2": "5. Retention",
+   "id": "saklama",
+   "h2": "5. Retention periods",
    "table": {
     "head": [
      "Data",
@@ -148,51 +161,78 @@
     "rows": [
      [
       "Enquiries that do not lead to a sale",
-      "[2 years] from the last contact"
+      "2 years from the last correspondence"
      ],
      [
-      "Customer records",
-      "[10 years] from the sale (Turkish commercial and tax law)"
+      "Customer and sales records",
+      "10 years from the sale (Turkish Commercial Code and tax law)"
      ],
      [
-      "Partner applications",
-      "[2 years] from the last contact"
+      "Partnership applications",
+      "2 years from the last correspondence"
+     ],
+     [
+      "Marketing consent",
+      "Until withdrawn, then 1 year as proof of consent"
      ],
      [
       "Server logs",
-      "As long as the host keeps them"
+      "As long as the hosting provider keeps them for security purposes"
      ]
     ]
    },
    "after": [
-    "Data is then deleted, destroyed or anonymised."
+    "When the period ends, data is deleted, destroyed or anonymised; if there is a dispute or official request, the relevant data may be kept until it is resolved."
    ]
   },
   {
-   "id": "cookies",
-   "h2": "6. Cookies",
+   "id": "guvenlik",
+   "h2": "6. Data security",
    "paragraphs": [
-    "The site uses no cookies, advertising pixels or analytics, so no cookie banner is shown. Google Maps and WhatsApp links open those services only when you click them; their own privacy policies apply from then on."
+    "The site and forms run over an encrypted connection (HTTPS). Only authorised people who need to handle your enquiry can access your data, and our service providers process it only to deliver their service and under their own data-processing terms. If we become aware of a data breach, we make the notifications required by KVKK and the GDPR."
    ]
   },
   {
-   "id": "rights",
-   "h2": "7. Your rights",
+   "id": "cerezler",
+   "h2": "7. Cookies",
    "paragraphs": [
-    "Under KVKK Article 11 and GDPR Articles 15–22 you may:"
+    "Our site uses no cookies, advertising pixels or visitor analytics, so no cookie banner is shown. Google Maps and WhatsApp links open those services only when you click them; from then on, that service’s privacy policy applies."
+   ]
+  },
+  {
+   "id": "cocuklar",
+   "h2": "8. Children",
+   "paragraphs": [
+    "Our site is not aimed at people under 18 and we do not knowingly collect their data. If such data has reached us, write to us and it will be deleted."
+   ]
+  },
+  {
+   "id": "haklar",
+   "h2": "9. Your rights and how to apply",
+   "paragraphs": [
+    "Under KVKK Art. 11 and GDPR Arts. 15–22 you have the right to:"
    ],
    "list": [
-    "Ask whether we process your data and request information about it",
+    "Find out whether your data is processed and request information about it",
     "Learn the purpose of processing and whether data is used accordingly",
-    "Learn who receives your data",
+    "Know the third parties your data is transferred to",
     "Have incomplete or inaccurate data corrected",
     "Have your data erased or destroyed",
-    "Object to an adverse outcome produced solely by automated analysis",
+    "Have corrections and erasures notified to third parties who received the data",
+    "Object to an outcome against you resulting solely from automated analysis",
     "Claim compensation for damage caused by unlawful processing",
-    "(GDPR) Data portability, objection to processing and withdrawal of consent"
+    "(GDPR) Restrict processing, receive your data (portability), object to processing and withdraw consent"
    ],
    "after": [
-    "Write to sales@kayasisvillas.com from the email address you used, or to [KEP address]. We reply free of charge within 30 days. You may also complain to the Turkish Personal Data Protection Authority or, in the EU, to your national data protection authority."
+    "You can send your request to sales@kayasisvillas.com from the e-mail address you used with us or in writing to the address above. Requests are answered free of charge within 30 days at the latest; we may ask for information to verify your identity.",
+    "If you are not satisfied with our answer, you can complain to the Turkish Personal Data Protection Board (KVKK) or, if you live in the EU, to your national data protection authority."
+   ]
+  },
+  {
+   "id": "degisiklikler",
+   "h2": "10. Changes to this notice",
+   "paragraphs": [
+    "We may update this notice as our services or the law change. The current version and the date of the last update are always shown on this page."
    ]
   }
  ]

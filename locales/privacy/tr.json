@@ -1,7 +1,7 @@
 {
  "slug": "gizlilik",
  "page_title": "Gizlilik ve KVKK Aydınlatma Metni | Kayasis Villas",
- "meta_description": "Kayasis Villas internet sitesinde kişisel verilerinizin nasıl işlendiği: toplanan veriler, amaçlar, aktarım, saklama süreleri ve KVKK/GDPR haklarınız.",
+ "meta_description": "Kayasis Villas internet sitesinde kişisel verilerinizin nasıl işlendiği: toplanan veriler, amaçlar, aktarım, saklama süreleri, güvenlik ve KVKK/GDPR haklarınız.",
  "breadcrumb_home": "Ana sayfa",
  "breadcrumb_page": "Gizlilik",
  "eyebrow": "Kişisel veriler",
@@ -15,15 +15,15 @@
    "id": "sorumlu",
    "h2": "1. Veri sorumlusu",
    "paragraphs": [
-    "Kişisel verilerinizin veri sorumlusu [Veri sorumlusu unvanı], [Adres], [MERSİS / vergi no]’dur.",
-    "İletişim: sales@kayasisvillas.com · KEP: [KEP adresi]"
+    "Kişisel verilerinizin veri sorumlusu, villaların sahipleri Yiğit Kadıoğlu ile Kadıoğlu ve Akalın ailelerinin üyeleridir (yazışma adresi: Altınkale Mah., Döşemealtı / Antalya); bu metinde “Kayasis Villas” veya “biz” olarak anılırlar.",
+    "İletişim: sales@kayasisvillas.com"
    ]
   },
   {
    "id": "veriler",
-   "h2": "2. Toplanan kişisel veriler",
+   "h2": "2. Toplanan kişisel veriler ve toplama yöntemi",
    "paragraphs": [
-    "Yalnızca formlara yazdığınız veya bize gönderdiğiniz bilgileri işleriz. Sitede çerez, reklam veya ziyaretçi takibi yapan bir araç yoktur."
+    "Yalnızca formlara yazdığınız, bize e-posta veya WhatsApp ile gönderdiğiniz bilgileri ve sitenin çalışması için zorunlu sunucu kayıtlarını işleriz. Veriler elektronik ortamda; formlar ve yazışmalar aracılığıyla sizden, sunucu kayıtları ise siteyi ziyaret ettiğinizde otomatik olarak toplanır."
    ],
    "table": {
     "head": [
@@ -44,13 +44,13 @@
       "Yazışmada paylaştığınız iletişim bilgileri ve mesaj içeriği"
      ],
      [
-      "Barındırma (Vercel)",
-      "Sitenin çalışması ve güvenliği için sunucu kayıtları (IP adresi, tarayıcı bilgisi, ziyaret zamanı)"
+      "Sunucu kayıtları",
+      "IP adresi, tarayıcı ve cihaz bilgisi, ziyaret edilen sayfa ve zamanı"
      ]
     ]
    },
    "after": [
-    "Formlarda kimlik numarası, sağlık verisi gibi özel nitelikli kişisel veri istenmez; lütfen paylaşmayınız."
+    "Formlarda kimlik numarası, sağlık verisi gibi özel nitelikli kişisel veri istenmez; lütfen paylaşmayınız. Satın alma aşamasında tapu ve yasal işlemler için gereken belgeler ayrıca ve yalnızca bu amaçla talep edilir."
    ]
   },
   {
@@ -64,28 +64,36 @@
     "rows": [
      [
       "Talebinize yanıt vermek: fiyat, müsaitlik, kat planı, ziyaret randevusu",
-      "Sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK 5/2-c; GDPR 6/1-b)"
+      "Sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK m.5/2-c; GDPR m.6/1-b)"
      ],
      [
       "Satış sürecini yürütmek ve sizinle iletişimde kalmak",
-      "Sözleşmenin kurulması ve ifası (KVKK 5/2-c; GDPR 6/1-b)"
+      "Sözleşmenin kurulması ve ifası (KVKK m.5/2-c; GDPR m.6/1-b)"
      ],
      [
       "İş ortaklığı başvurusunu değerlendirmek",
-      "Sözleşmenin kurulması (KVKK 5/2-c; GDPR 6/1-b)"
+      "Sözleşmenin kurulması (KVKK m.5/2-c; GDPR m.6/1-b)"
      ],
      [
-      "Yasal yükümlülükler (vergi, tapu, kara para aklamayla mücadele kayıtları)",
-      "Kanunlarda öngörülme ve hukuki yükümlülük (KVKK 5/2-a, ç; GDPR 6/1-c)"
+      "Yasal yükümlülükler: vergi, tapu, ticari defter ve kara para aklamayla mücadele kayıtları",
+      "Kanunlarda öngörülme ve hukuki yükümlülük (KVKK m.5/2-a, ç; GDPR m.6/1-c)"
      ],
      [
       "Sitenin güvenliği ve kötüye kullanımın önlenmesi",
-      "Meşru menfaat (KVKK 5/2-f; GDPR 6/1-f)"
+      "Meşru menfaat (KVKK m.5/2-f; GDPR m.6/1-f)"
+     ],
+     [
+      "Hukuki uyuşmazlıklarda hakların korunması",
+      "Bir hakkın tesisi, kullanılması veya korunması (KVKK m.5/2-e; GDPR m.6/1-f)"
+     ],
+     [
+      "Yeni projeler ve kampanyalar hakkında bilgilendirme",
+      "Yalnızca ayrıca vereceğiniz açık rıza ve ticari ileti onayı (KVKK m.5/1; GDPR m.6/1-a; 6563 sayılı Kanun)"
      ]
     ]
    },
    "after": [
-    "Yeni projeler veya kampanyalar hakkında pazarlama iletisi yalnızca ayrıca açık onay verirseniz gönderilir."
+    "Pazarlama onayı formların gönderilmesinin şartı değildir ve onayınızı istediğiniz zaman, aldığınız iletideki yöntemle veya bize yazarak geri alabilirsiniz. Verileriniz yalnızca otomatik işlemeye dayanan kararlara veya profillemeye konu edilmez."
    ]
   },
   {
@@ -112,9 +120,9 @@
       "ABD / AB"
      ],
      [
-      "[E-posta sağlayıcısı]",
-      "Yazışmalar",
-      "[Konum]"
+      "E-posta hizmet sağlayıcımız",
+      "Yazışmaların yürütülmesi",
+      "Türkiye veya yurt dışı"
      ],
      [
       "WhatsApp (Meta)",
@@ -122,19 +130,24 @@
       "AB / ABD"
      ],
      [
-      "[Satış danışmanı / emlak ortağı]",
-      "Talebinizin takibi",
+      "Yetkili satış danışmanları ve emlak iş ortakları",
+      "Talebinizin takibi ve satış süreci",
       "Türkiye"
      ],
      [
-      "Yetkili kamu kurumları",
-      "Tapu, vergi ve yasal yükümlülükler",
+      "Avukat, mali müşavir ve noter",
+      "Satış işlemleri ve yasal yükümlülükler",
+      "Türkiye"
+     ],
+     [
+      "Yetkili kamu kurum ve kuruluşları",
+      "Tapu, vergi ve diğer yasal yükümlülükler",
       "Türkiye"
      ]
     ]
    },
    "after": [
-    "Yurt dışına aktarım KVKK m.9 uyarınca [standart sözleşme / açık rıza], AB ziyaretçileri için GDPR’ın standart sözleşme maddeleri ile yapılır."
+    "Yurt dışındaki hizmet sağlayıcılara aktarım, KVKK m.9’da öngörülen uygun güvencelere (standart sözleşme) veya bunların bulunmadığı hâllerde arızi aktarım kapsamında açık rızanıza dayanılarak yapılır. AB/AEA’dan yapılan aktarımlarda AB Komisyonu yeterlilik kararları (örneğin AB–ABD Veri Gizliliği Çerçevesi) veya standart sözleşme maddeleri (GDPR m.45–46) esas alınır."
    ]
   },
   {
@@ -148,36 +161,54 @@
     "rows": [
      [
       "Satışa dönüşmeyen talepler",
-      "Son yazışmadan itibaren [2 yıl]"
+      "Son yazışmadan itibaren 2 yıl"
      ],
      [
-      "Müşteri kayıtları",
-      "Satıştan itibaren [10 yıl] (Türk Ticaret Kanunu ve vergi mevzuatı)"
+      "Müşteri ve satış kayıtları",
+      "Satıştan itibaren 10 yıl (Türk Ticaret Kanunu ve vergi mevzuatı)"
      ],
      [
       "İş ortaklığı başvuruları",
-      "Son yazışmadan itibaren [2 yıl]"
+      "Son yazışmadan itibaren 2 yıl"
+     ],
+     [
+      "Pazarlama onayı",
+      "Onay geri alınana kadar; ardından onayın ispatı için 1 yıl"
      ],
      [
       "Sunucu kayıtları",
-      "Barındırma sağlayıcısının saklama süresi kadar"
+      "Barındırma sağlayıcısının güvenlik amaçlı saklama süresi kadar"
      ]
     ]
    },
    "after": [
-    "Süre dolunca veriler silinir, yok edilir veya anonim hâle getirilir."
+    "Süre dolunca veriler silinir, yok edilir veya anonim hâle getirilir; bir uyuşmazlık veya resmî talep varsa ilgili veriler bu süreç sonuçlanana kadar saklanabilir."
+   ]
+  },
+  {
+   "id": "guvenlik",
+   "h2": "6. Veri güvenliği",
+   "paragraphs": [
+    "Site ve formlar şifreli bağlantı (HTTPS) üzerinden çalışır. Verilerinize yalnızca talebinizle ilgilenmesi gereken yetkili kişiler erişir; hizmet sağlayıcılarımız verileri yalnızca hizmeti sunmak amacıyla ve kendi veri işleme koşulları çerçevesinde işler. Bir veri ihlali öğrenildiğinde KVKK ve GDPR’ın öngördüğü bildirimler yapılır."
    ]
   },
   {
    "id": "cerezler",
-   "h2": "6. Çerezler",
+   "h2": "7. Çerezler",
    "paragraphs": [
     "Sitemiz çerez, reklam pikseli veya ziyaretçi analiz aracı kullanmaz; bu nedenle çerez onay penceresi gösterilmez. Google Haritalar ve WhatsApp bağlantıları yalnızca tıkladığınızda ilgili hizmeti açar; o andan itibaren o hizmetin gizlilik politikası geçerlidir."
    ]
   },
   {
+   "id": "cocuklar",
+   "h2": "8. Çocukların verileri",
+   "paragraphs": [
+    "Sitemiz 18 yaşından küçüklere yönelik değildir ve bu kişilerden bilerek veri toplamayız. Böyle bir veri bize ulaştıysa bize yazmanız hâlinde silinir."
+   ]
+  },
+  {
    "id": "haklar",
-   "h2": "7. Haklarınız ve başvuru",
+   "h2": "9. Haklarınız ve başvuru",
    "paragraphs": [
     "KVKK m.11 ve GDPR m.15–22 uyarınca şu haklara sahipsiniz:"
    ],
@@ -187,12 +218,21 @@
     "Verilerin aktarıldığı üçüncü kişileri öğrenme",
     "Eksik veya yanlış verilerin düzeltilmesini isteme",
     "Verilerin silinmesini veya yok edilmesini isteme",
+    "Düzeltme ve silme işlemlerinin aktarılan üçüncü kişilere bildirilmesini isteme",
     "Otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme",
     "Kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme",
-    "(GDPR) Verilerin taşınması, işlemeye itiraz ve rızayı geri alma"
+    "(GDPR) İşlemenin kısıtlanması, verilerin taşınması, işlemeye itiraz ve rızanın geri alınması"
    ],
    "after": [
-    "Başvurunuzu sales@kayasisvillas.com adresine, kayıtlı e-posta adresinizden veya [KEP adresi] üzerinden iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır. Kişisel Verileri Koruma Kurumu’na, AB’de yaşıyorsanız ülkenizin veri koruma otoritesine şikâyette bulunabilirsiniz."
+    "Başvurunuzu sales@kayasisvillas.com adresine kayıtlı e-posta adresinizden veya yazılı olarak yukarıdaki adrese iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır; kimliğinizi doğrulamak için ek bilgi isteyebiliriz.",
+    "Yanıtımızı yeterli bulmazsanız Kişisel Verileri Koruma Kurulu’na, AB’de yaşıyorsanız ülkenizdeki veri koruma otoritesine şikâyette bulunabilirsiniz."
+   ]
+  },
+  {
+   "id": "degisiklikler",
+   "h2": "10. Bu metindeki değişiklikler",
+   "paragraphs": [
+    "Bu metni hizmetlerimiz veya mevzuat değiştikçe güncelleyebiliriz. Güncel sürüm ve son güncelleme tarihi her zaman bu sayfada yer alır."
    ]
   }
  ]

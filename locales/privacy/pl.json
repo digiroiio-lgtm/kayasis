@@ -1,200 +1,239 @@
 {
  "slug": "prywatnosc",
  "page_title": "Polityka prywatności | Kayasis Villas",
- "meta_description": "How Kayasis Villas handles personal data on its website: what we collect, why, who receives it, how long we keep it and your KVKK/GDPR rights.",
+ "meta_description": "Jak Kayasis Villas przetwarza dane osobowe na swojej stronie internetowej: jakie dane zbieramy, w jakim celu, komu je przekazujemy, jak długo je przechowujemy, jak je chronimy oraz jakie prawa przysługują Państwu na gruncie KVKK/RODO.",
  "breadcrumb_home": "Strona główna",
  "breadcrumb_page": "Prywatność",
  "eyebrow": "Dane osobowe",
  "h1": "Polityka prywatności",
- "intro": "This notice explains how personal data collected through kayasisvillas.com is processed under Türkiye’s Personal Data Protection Law No. 6698 (KVKK) and, where applicable, the EU General Data Protection Regulation (GDPR).",
+ "intro": "Niniejsza informacja wyjaśnia, w jaki sposób dane osobowe zbierane za pośrednictwem kayasisvillas.com są przetwarzane zgodnie z turecką ustawą nr 6698 o ochronie danych osobowych (KVKK) oraz, w stosownych przypadkach, z unijnym ogólnym rozporządzeniem o ochronie danych (RODO).",
  "footer_link": "Prywatność",
  "form_link": "Polityka prywatności",
  "updated_label": "Ostatnia aktualizacja",
  "sections": [
   {
-   "id": "controller",
-   "h2": "1. Controller",
+   "id": "sorumlu",
+   "h2": "1. Administrator danych",
    "paragraphs": [
-    "The controller of your personal data is [Company name], [Address], [Registration / tax no.].",
-    "Contact: sales@kayasisvillas.com · Registered e-mail (KEP): [KEP address]"
+    "Administratorami Państwa danych osobowych są właściciele willi: Yiğit Kadıoğlu oraz członkowie rodzin Kadıoğlu i Akalın (adres korespondencyjny: Altınkale Mah., Döşemealtı / Antalya), zwani w niniejszej informacji „Kayasis Villas” lub „my”.",
+    "Kontakt: sales@kayasisvillas.com"
    ]
   },
   {
-   "id": "data",
-   "h2": "2. Data we collect",
+   "id": "veriler",
+   "h2": "2. Jakie dane osobowe zbieramy i w jaki sposób",
    "paragraphs": [
-    "We only process what you type into our forms or send us. The site uses no cookies, advertising pixels or visitor tracking."
+    "Przetwarzamy wyłącznie dane wpisane przez Państwa w naszych formularzach lub przesłane nam e-mailem albo przez WhatsApp, a także logi serwera niezbędne do działania strony. Dane są zbierane drogą elektroniczną: bezpośrednio od Państwa za pośrednictwem formularzy i wiadomości oraz automatycznie w postaci logów serwera podczas wizyty na stronie."
    ],
    "table": {
     "head": [
-     "Channel",
-     "Data collected"
+     "Kanał",
+     "Zbierane dane"
     ],
     "rows": [
      [
-      "Enquiry form",
-      "Name, email, phone, villa type and number of interest, topic, your message, page language"
+      "Formularz zapytania",
+      "Imię i nazwisko, e-mail, telefon, interesujący Państwa typ i numer willi, temat, treść wiadomości, język strony"
      ],
      [
-      "Partner form",
-      "Name, company, email, phone, country, website, markets, experience, focus, your message"
+      "Formularz partnerski",
+      "Imię i nazwisko, firma, e-mail, telefon, kraj, strona internetowa, obsługiwane rynki, doświadczenie, obszar zainteresowania, treść wiadomości"
      ],
      [
-      "Email and WhatsApp",
-      "Contact details and message content you share"
+      "E-mail i WhatsApp",
+      "Udostępnione nam dane kontaktowe i treść wiadomości"
      ],
      [
-      "Hosting (Vercel)",
-      "Server logs needed to run and secure the site (IP address, browser, time of visit)"
+      "Logi serwera",
+      "Adres IP, informacje o przeglądarce i urządzeniu, odwiedzona strona i czas wizyty"
      ]
     ]
    },
    "after": [
-    "Please do not send ID numbers, health data or other special-category data through the forms."
+    "Nasze formularze nie wymagają podawania szczególnych kategorii danych, takich jak numery identyfikacyjne czy dane o zdrowiu; prosimy ich nie przekazywać. W przypadku zakupu dokumenty niezbędne do aktu własności (tapu) i formalności prawnych są wymagane odrębnie i wykorzystywane wyłącznie w tym celu."
    ]
   },
   {
-   "id": "purposes",
-   "h2": "3. Purposes and legal bases",
+   "id": "amaclar",
+   "h2": "3. Cele i podstawy prawne przetwarzania",
    "table": {
     "head": [
-     "Purpose",
-     "Legal basis"
+     "Cel",
+     "Podstawa prawna"
     ],
     "rows": [
      [
-      "Answering your enquiry: prices, availability, floor plans, viewings",
-      "Steps prior to a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+      "Odpowiedź na Państwa zapytanie: ceny, dostępność, rzuty pięter, terminy oglądania",
+      "Działania przed zawarciem umowy (art. 5 ust. 2 lit. c KVKK; art. 6 ust. 1 lit. b RODO)"
      ],
      [
-      "Running the sale and staying in touch with you",
-      "Entering into and performing a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+      "Prowadzenie procesu sprzedaży i utrzymywanie z Państwem kontaktu",
+      "Zawarcie i wykonanie umowy (art. 5 ust. 2 lit. c KVKK; art. 6 ust. 1 lit. b RODO)"
      ],
      [
-      "Assessing partner applications",
-      "Steps prior to a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+      "Ocena zgłoszeń partnerskich",
+      "Zawarcie umowy (art. 5 ust. 2 lit. c KVKK; art. 6 ust. 1 lit. b RODO)"
      ],
      [
-      "Legal duties (tax, title deed and anti-money-laundering records)",
-      "Legal obligation (GDPR 6(1)(c); KVKK 5/2-a, ç)"
+      "Obowiązki prawne: podatki, akt własności, księgi handlowe oraz dokumentacja w zakresie przeciwdziałania praniu pieniędzy",
+      "Wymóg ustawowy i obowiązek prawny (art. 5 ust. 2 lit. a, ç KVKK; art. 6 ust. 1 lit. c RODO)"
      ],
      [
-      "Keeping the site secure and preventing misuse",
-      "Legitimate interest (GDPR 6(1)(f); KVKK 5/2-f)"
+      "Bezpieczeństwo strony i zapobieganie nadużyciom",
+      "Prawnie uzasadnione interesy (art. 5 ust. 2 lit. f KVKK; art. 6 ust. 1 lit. f RODO)"
+     ],
+     [
+      "Ustalenie, dochodzenie lub obrona roszczeń",
+      "Ustanowienie, wykonanie lub ochrona prawa (art. 5 ust. 2 lit. e KVKK; art. 6 ust. 1 lit. f RODO)"
+     ],
+     [
+      "Informacje o nowych projektach i ofertach",
+      "Wyłącznie za Państwa odrębną wyraźną zgodą i zgodą na otrzymywanie informacji handlowych (art. 5 ust. 1 KVKK; art. 6 ust. 1 lit. a RODO; turecka ustawa nr 6563)"
      ]
     ]
    },
    "after": [
-    "Marketing messages about new projects or offers are sent only with your separate consent."
+    "Zgoda marketingowa nigdy nie jest warunkiem wysłania formularza i mogą ją Państwo w każdej chwili wycofać sposobem wskazanym w każdej wiadomości lub pisząc do nas. Nie podlegają Państwo decyzjom opartym wyłącznie na zautomatyzowanym przetwarzaniu ani profilowaniu."
    ]
   },
   {
-   "id": "transfers",
-   "h2": "4. Recipients and international transfers",
+   "id": "aktarim",
+   "h2": "4. Odbiorcy danych i przekazywanie danych za granicę",
    "paragraphs": [
-    "We never sell your data or share it for advertising. It is shared only with the recipients below, as far as their service requires."
+    "Nigdy nie sprzedajemy Państwa danych ani nie udostępniamy ich w celach reklamowych. Są one przekazywane wyłącznie poniższym odbiorcom i tylko w zakresie niezbędnym do świadczenia usługi."
    ],
    "table": {
     "head": [
-     "Recipient",
-     "Purpose",
-     "Location"
+     "Odbiorca",
+     "Cel",
+     "Lokalizacja"
     ],
     "rows": [
      [
       "Formspree",
-      "Delivering form submissions to us by email",
+      "Przekazywanie nam zgłoszeń z formularzy e-mailem",
       "USA"
      ],
      [
       "Vercel",
-      "Hosting and server logs",
-      "USA / EU"
+      "Hosting strony i logi serwera",
+      "USA / UE"
      ],
      [
-      "[Email provider]",
-      "Correspondence",
-      "[Location]"
+      "Nasz dostawca usług poczty elektronicznej",
+      "Obsługa korespondencji",
+      "Turcja lub za granicą"
      ],
      [
       "WhatsApp (Meta)",
-      "If you message us on WhatsApp",
-      "EU / USA"
+      "Jeśli piszą Państwo do nas przez WhatsApp",
+      "UE / USA"
      ],
      [
-      "[Sales agent / partner agency]",
-      "Following up your enquiry",
-      "Türkiye"
+      "Upoważnieni doradcy ds. sprzedaży i partnerzy z branży nieruchomości",
+      "Obsługa Państwa zapytania i procesu sprzedaży",
+      "Turcja"
      ],
      [
-      "Public authorities",
-      "Title deed, tax and other legal duties",
-      "Türkiye"
+      "Prawnicy, księgowi i notariusze",
+      "Transakcje sprzedaży i obowiązki prawne",
+      "Turcja"
+     ],
+     [
+      "Właściwe organy publiczne",
+      "Akt własności, podatki i inne obowiązki prawne",
+      "Turcja"
      ]
     ]
    },
    "after": [
-    "Transfers outside Türkiye rely on [standard contractual clauses / your explicit consent] under KVKK Article 9, and on the EU standard contractual clauses for visitors from the EU."
+    "Przekazywanie danych dostawcom usług za granicą opiera się na odpowiednich zabezpieczeniach określonych w art. 9 KVKK (umowy standardowe), a w razie ich braku – na Państwa wyraźnej zgodzie na sporadyczne przekazanie. Przekazywanie danych z UE/EOG opiera się na decyzjach Komisji Europejskiej stwierdzających odpowiedni stopień ochrony (takich jak Ramy ochrony danych UE–USA) lub na standardowych klauzulach umownych (art. 45–46 RODO)."
    ]
   },
   {
-   "id": "retention",
-   "h2": "5. Retention",
+   "id": "saklama",
+   "h2": "5. Okresy przechowywania",
    "table": {
     "head": [
-     "Data",
-     "Period"
+     "Dane",
+     "Okres"
     ],
     "rows": [
      [
-      "Enquiries that do not lead to a sale",
-      "[2 years] from the last contact"
+      "Zapytania, które nie doprowadziły do sprzedaży",
+      "2 lata od ostatniej korespondencji"
      ],
      [
-      "Customer records",
-      "[10 years] from the sale (Turkish commercial and tax law)"
+      "Dokumentacja klientów i sprzedaży",
+      "10 lat od sprzedaży (turecki kodeks handlowy i prawo podatkowe)"
      ],
      [
-      "Partner applications",
-      "[2 years] from the last contact"
+      "Zgłoszenia partnerskie",
+      "2 lata od ostatniej korespondencji"
      ],
      [
-      "Server logs",
-      "As long as the host keeps them"
+      "Zgoda marketingowa",
+      "Do czasu jej wycofania, a następnie 1 rok jako dowód udzielenia zgody"
+     ],
+     [
+      "Logi serwera",
+      "Tak długo, jak dostawca hostingu przechowuje je ze względów bezpieczeństwa"
      ]
     ]
    },
    "after": [
-    "Data is then deleted, destroyed or anonymised."
+    "Po upływie okresu przechowywania dane są usuwane, niszczone lub anonimizowane; w przypadku sporu lub żądania urzędowego odpowiednie dane mogą być przechowywane do czasu jego rozstrzygnięcia."
    ]
   },
   {
-   "id": "cookies",
-   "h2": "6. Cookies",
+   "id": "guvenlik",
+   "h2": "6. Bezpieczeństwo danych",
    "paragraphs": [
-    "The site uses no cookies, advertising pixels or analytics, so no cookie banner is shown. Google Maps and WhatsApp links open those services only when you click them; their own privacy policies apply from then on."
+    "Strona i formularze działają przez szyfrowane połączenie (HTTPS). Dostęp do Państwa danych mają wyłącznie upoważnione osoby, które muszą obsłużyć Państwa zapytanie, a nasi dostawcy usług przetwarzają je wyłącznie w celu świadczenia swoich usług i na podstawie własnych warunków przetwarzania danych. Jeśli dowiemy się o naruszeniu ochrony danych, dokonamy zgłoszeń wymaganych przez KVKK i RODO."
    ]
   },
   {
-   "id": "rights",
-   "h2": "7. Your rights",
+   "id": "cerezler",
+   "h2": "7. Pliki cookie",
    "paragraphs": [
-    "Under KVKK Article 11 and GDPR Articles 15–22 you may:"
+    "Nasza strona nie używa plików cookie, pikseli reklamowych ani narzędzi analityki odwiedzin, dlatego nie wyświetla się baner cookie. Linki do Google Maps i WhatsApp otwierają te usługi dopiero po ich kliknięciu; od tego momentu obowiązuje polityka prywatności danej usługi."
+   ]
+  },
+  {
+   "id": "cocuklar",
+   "h2": "8. Dzieci",
+   "paragraphs": [
+    "Nasza strona nie jest skierowana do osób poniżej 18. roku życia i nie zbieramy świadomie ich danych. Jeśli takie dane do nas trafiły, prosimy o kontakt – zostaną one usunięte."
+   ]
+  },
+  {
+   "id": "haklar",
+   "h2": "9. Państwa prawa i sposób ich wykonywania",
+   "paragraphs": [
+    "Na podstawie art. 11 KVKK oraz art. 15–22 RODO przysługuje Państwu prawo do:"
    ],
    "list": [
-    "Ask whether we process your data and request information about it",
-    "Learn the purpose of processing and whether data is used accordingly",
-    "Learn who receives your data",
-    "Have incomplete or inaccurate data corrected",
-    "Have your data erased or destroyed",
-    "Object to an adverse outcome produced solely by automated analysis",
-    "Claim compensation for damage caused by unlawful processing",
-    "(GDPR) Data portability, objection to processing and withdrawal of consent"
+    "Uzyskania informacji, czy Państwa dane są przetwarzane, oraz żądania informacji na ich temat",
+    "Poznania celu przetwarzania i tego, czy dane są wykorzystywane zgodnie z tym celem",
+    "Poznania osób trzecich, którym przekazywane są Państwa dane",
+    "Sprostowania niekompletnych lub nieprawidłowych danych",
+    "Usunięcia lub zniszczenia Państwa danych",
+    "Powiadomienia osób trzecich, które otrzymały dane, o ich sprostowaniu i usunięciu",
+    "Sprzeciwu wobec niekorzystnego dla Państwa wyniku wynikającego wyłącznie z analizy zautomatyzowanej",
+    "Dochodzenia odszkodowania za szkodę wyrządzoną niezgodnym z prawem przetwarzaniem",
+    "(RODO) Ograniczenia przetwarzania, otrzymania swoich danych (przenoszenie danych), wniesienia sprzeciwu wobec przetwarzania oraz wycofania zgody"
    ],
    "after": [
-    "Write to sales@kayasisvillas.com from the email address you used, or to [KEP address]. We reply free of charge within 30 days. You may also complain to the Turkish Personal Data Protection Authority or, in the EU, to your national data protection authority."
+    "Wniosek można przesłać na adres sales@kayasisvillas.com z adresu e-mail, którego używali Państwo w kontakcie z nami lub pisemnie na adres podany powyżej. Na wnioski odpowiadamy bezpłatnie, najpóźniej w ciągu 30 dni; możemy poprosić o informacje w celu weryfikacji tożsamości.",
+    "Jeśli nie są Państwo zadowoleni z naszej odpowiedzi, mogą Państwo złożyć skargę do tureckiej Rady Ochrony Danych Osobowych (KVKK) lub – w przypadku zamieszkania w UE – do organu nadzorczego w Państwa kraju."
+   ]
+  },
+  {
+   "id": "degisiklikler",
+   "h2": "10. Zmiany niniejszej informacji",
+   "paragraphs": [
+    "Możemy aktualizować niniejszą informację w związku ze zmianami naszych usług lub przepisów prawa. Aktualna wersja i data ostatniej aktualizacji są zawsze widoczne na tej stronie."
    ]
   }
- ],
- "_translation_pending": true
+ ]
 }

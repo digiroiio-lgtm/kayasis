@@ -10,7 +10,7 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [x] Sprint 3: oda oda tur (10 alan), 8 detay kırpması, zeytinlik bölümü; şömine, indüksiyon ocak, ankastre bulaşık makinesi ve asansör kullanıcıca teyit edildi, metinlere eklendi.
 - [x] Sprint 4: kuş uçuşu mesafe paneli (#konum, map-01..04 büyütülebilir), havadan çevre şeridi (#cevre), #bolge havadan görsel, yeni OG görseli (pool-06, 1200×630), WebPage/ImageObject şeması, sitemap görselleri, eski alt anahtarları silindi.
 - [x] **Küçük detayları minimal kırpmalarla sun (Sprint 3, `locales/photos.json` → `from` + `crop`):** görsellerden ince detaylar (ör. ahşap latalar, panjur, giyinme odası, vestiyer, mutfak detayı, zemin döşemesi, zeytin ağacı) minimal ve şık kırpılarak detay görselleri olarak kullanılacak. Detaylar tek tek, ince ince çalışılacak.
-- [x] **Maksimum optimizasyon:** her görsel için 640 / 1024 / doğal genişlik WebP (`images/<slug>-640|1024|full.webp`), doğru `width/height`, `srcset/sizes`, `loading="lazy"`, anlamlı ve 6 dilde `alt` metni; dosya boyutu düşük, kalite yüksek. Hero ve ilk ekran görsellerinde lazy yok.
+- [x] **Maksimum optimizasyon:** her görsel için 640 / 1024 / doğal genişlik WebP (`images/<slug>-640|1024|full.webp`), doğru `width/height`, `srcset/sizes`, `loading="lazy"`, anlamlı ve 7 dilde `alt` metni; dosya boyutu düşük, kalite yüksek. Hero ve ilk ekran görsellerinde lazy yok.
 - [x] Yerleşimden sonra masaüstü + telefonda ekran görüntüsüyle kontrol, önizlemeyi yenile.
 
 - [x] **Işık ve gölge bloğu:** galeri boşluğu (gallery-05) günün 5 saatiyle geçişli gösteriliyor (kod ile üretildi: `scripts/time-of-day.py`, 'Görselleştirme' etiketli).
@@ -26,7 +26,7 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] Villa giriş kapısından ölçülen mesafeler (17 nokta) → `location.destinations`, `measured_from: "project"`.
 - [ ] Satış danışmanı adı, telefon, konuşulan diller → `locales/villas.json` → `sales`.
 - [x] Villa 9 ve 10: sakinleri yaşıyor (status lived_in, satış linki yok); "Kayasis’te yaşam başladı" bölümü (#yasam).
-- [ ] Sakin görüşleri: yazılı onayla, isimsiz ("Villa 09 sakini") → villas.json → residents.quotes (6 dil).
+- [ ] Sakin görüşleri: yazılı onayla, isimsiz ("Villa 09 sakini") → villas.json → residents.quotes (7 dil).
 - [x] Villa 1–8 satışta; fiyat talep üzerine, aralıkta sınırlı pazarlık, alıcıdan %2 komisyon (fiyat bloğu, müsaitlik notu, alım rehberi masraflar + SSS; kaynak facts.json → sales_terms).
 - [x] Villa E = Tip A, Villa G = Tip B; villa 1–5 Tip A, 6–10 Tip B (kullanıcı teyidi).
 - [x] Villa E ve Villa G panoları (KAD Architects) eklendi: plan kırpmaları #planlar'da, render kırpmaları galeride (Dış mekân). Kaynak: `photos-src/board-villa-*.png` (source_only).
@@ -44,14 +44,15 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 
 - [ ] "Yabancı olarak Antalya'da mülk almak" rehberini avukata okut (Güvenli Ödeme Sistemi, DAB, ikamet/vatandaşlık eşikleri, KDV istisnası).
 - [ ] Kayasis villalarında yabancıya KDV istisnasının uygulanıp uygulanamayacağını satış ekibine sor.
-- [ ] KVKK / GDPR aydınlatma ve gizlilik metni (form verileri Formspree'de). Taslak: Claude Docs belgesi (avukata). Altyapı hazır ve gizli: `locales/privacy/<dil>.json` + `settings.json`. Yayın: avukat onayı → [köşeli parantez] alanlarını doldur → DE/FR/PL/NL çevirisi (`_translation_pending` kaldır) → `updated` tarihi → `published: true` → build. Açılınca alt bilgi linki, iki formda link ve sitemap otomatik eklenir.
+- [x] Gizlilik sayfası yayında (7 dil, 04.12.2026). Veri sorumlusu: villa sahipleri Yiğit Kadıoğlu, Kadıoğlu ve Akalın aileleri; adres Altınkale Mah., Döşemealtı / Antalya. Alt bilgi, iki form ve sitemap linkli. Değişiklik: `locales/privacy/<dil>.json` → `updated` tarihini güncelle → build.
+- [ ] Gizlilik metnini avukata okut (yayında ama hukuki kontrol yapılmadı).
 - [ ] Formspree: bildirim adresi sales@kayasisvillas.com, domain kısıtlaması kayasisvillas.com, aylık limit.
 - [ ] kayasisvillas.com alan adını Vercel projesine bağla, canlıda iki formu dene.
 - [ ] Cephe malzemesi: render'lardaki gri taş kaplama gerçek binada doğal taş mı? Doğruysa metne 'natural stone' eklenir.
 - [x] Mimar adı yazımı: tüm sitede "KAD Architects" olarak birleştirildi.
 - [x] Rusça (RU, `/ru/`) eklendi: 7. dil; tüm sayfalar, 404 ve alt metinleri. Gizlilik metninin RU içeriği diğer diller gibi çeviri bekliyor.
 - [ ] Rusça metinleri anadili Rusça biri gözden geçirsin (yapay zekâ çevirisi).
-- [x] 404 sayfası: `404.html`, 6 dil (adres yolundan ya da tarayıcı dilinden seçer), metinler `locales/notfound.json`.
+- [x] 404 sayfası: `404.html`, 7 dil (adres yolundan ya da tarayıcı dilinden seçer), metinler `locales/notfound.json`.
 - [ ] Arama hacimlerini doğrula (Semrush birimi veya Keyword Planner) ve başlıkları rakama göre gözden geçir.
 
 ## Düzenli bakım
