@@ -1,200 +1,239 @@
 {
-  "slug": "politika-konfidencialnosti",
-  "page_title": "Политика конфиденциальности | Kayasis Villas",
-  "meta_description": "How Kayasis Villas handles personal data on its website: what we collect, why, who receives it, how long we keep it and your KVKK/GDPR rights.",
-  "breadcrumb_home": "Главная",
-  "breadcrumb_page": "Конфиденциальность",
-  "eyebrow": "Персональные данные",
-  "h1": "Политика конфиденциальности",
-  "intro": "This notice explains how personal data collected through kayasisvillas.com is processed under Türkiye’s Personal Data Protection Law No. 6698 (KVKK) and, where applicable, the EU General Data Protection Regulation (GDPR).",
-  "footer_link": "Конфиденциальность",
-  "form_link": "Политика конфиденциальности",
-  "updated_label": "Последнее обновление",
-  "sections": [
-    {
-      "id": "controller",
-      "h2": "1. Controller",
-      "paragraphs": [
-        "The controller of your personal data is [Company name], [Address], [Registration / tax no.].",
-        "Contact: sales@kayasisvillas.com · Registered e-mail (KEP): [KEP address]"
-      ]
-    },
-    {
-      "id": "data",
-      "h2": "2. Data we collect",
-      "paragraphs": [
-        "We only process what you type into our forms or send us. The site uses no cookies, advertising pixels or visitor tracking."
-      ],
-      "table": {
-        "head": [
-          "Channel",
-          "Data collected"
-        ],
-        "rows": [
-          [
-            "Enquiry form",
-            "Name, email, phone, villa type and number of interest, topic, your message, page language"
-          ],
-          [
-            "Partner form",
-            "Name, company, email, phone, country, website, markets, experience, focus, your message"
-          ],
-          [
-            "Email and WhatsApp",
-            "Contact details and message content you share"
-          ],
-          [
-            "Hosting (Vercel)",
-            "Server logs needed to run and secure the site (IP address, browser, time of visit)"
-          ]
-        ]
-      },
-      "after": [
-        "Please do not send ID numbers, health data or other special-category data through the forms."
-      ]
-    },
-    {
-      "id": "purposes",
-      "h2": "3. Purposes and legal bases",
-      "table": {
-        "head": [
-          "Purpose",
-          "Legal basis"
-        ],
-        "rows": [
-          [
-            "Answering your enquiry: prices, availability, floor plans, viewings",
-            "Steps prior to a contract (GDPR 6(1)(b); KVKK 5/2-c)"
-          ],
-          [
-            "Running the sale and staying in touch with you",
-            "Entering into and performing a contract (GDPR 6(1)(b); KVKK 5/2-c)"
-          ],
-          [
-            "Assessing partner applications",
-            "Steps prior to a contract (GDPR 6(1)(b); KVKK 5/2-c)"
-          ],
-          [
-            "Legal duties (tax, title deed and anti-money-laundering records)",
-            "Legal obligation (GDPR 6(1)(c); KVKK 5/2-a, ç)"
-          ],
-          [
-            "Keeping the site secure and preventing misuse",
-            "Legitimate interest (GDPR 6(1)(f); KVKK 5/2-f)"
-          ]
-        ]
-      },
-      "after": [
-        "Marketing messages about new projects or offers are sent only with your separate consent."
-      ]
-    },
-    {
-      "id": "transfers",
-      "h2": "4. Recipients and international transfers",
-      "paragraphs": [
-        "We never sell your data or share it for advertising. It is shared only with the recipients below, as far as their service requires."
-      ],
-      "table": {
-        "head": [
-          "Recipient",
-          "Purpose",
-          "Location"
-        ],
-        "rows": [
-          [
-            "Formspree",
-            "Delivering form submissions to us by email",
-            "USA"
-          ],
-          [
-            "Vercel",
-            "Hosting and server logs",
-            "USA / EU"
-          ],
-          [
-            "[Email provider]",
-            "Correspondence",
-            "[Location]"
-          ],
-          [
-            "WhatsApp (Meta)",
-            "If you message us on WhatsApp",
-            "EU / USA"
-          ],
-          [
-            "[Sales agent / partner agency]",
-            "Following up your enquiry",
-            "Türkiye"
-          ],
-          [
-            "Public authorities",
-            "Title deed, tax and other legal duties",
-            "Türkiye"
-          ]
-        ]
-      },
-      "after": [
-        "Transfers outside Türkiye rely on [standard contractual clauses / your explicit consent] under KVKK Article 9, and on the EU standard contractual clauses for visitors from the EU."
-      ]
-    },
-    {
-      "id": "retention",
-      "h2": "5. Retention",
-      "table": {
-        "head": [
-          "Data",
-          "Period"
-        ],
-        "rows": [
-          [
-            "Enquiries that do not lead to a sale",
-            "[2 years] from the last contact"
-          ],
-          [
-            "Customer records",
-            "[10 years] from the sale (Turkish commercial and tax law)"
-          ],
-          [
-            "Partner applications",
-            "[2 years] from the last contact"
-          ],
-          [
-            "Server logs",
-            "As long as the host keeps them"
-          ]
-        ]
-      },
-      "after": [
-        "Data is then deleted, destroyed or anonymised."
-      ]
-    },
-    {
-      "id": "cookies",
-      "h2": "6. Cookies",
-      "paragraphs": [
-        "The site uses no cookies, advertising pixels or analytics, so no cookie banner is shown. Google Maps and WhatsApp links open those services only when you click them; their own privacy policies apply from then on."
-      ]
-    },
-    {
-      "id": "rights",
-      "h2": "7. Your rights",
-      "paragraphs": [
-        "Under KVKK Article 11 and GDPR Articles 15–22 you may:"
-      ],
-      "list": [
-        "Ask whether we process your data and request information about it",
-        "Learn the purpose of processing and whether data is used accordingly",
-        "Learn who receives your data",
-        "Have incomplete or inaccurate data corrected",
-        "Have your data erased or destroyed",
-        "Object to an adverse outcome produced solely by automated analysis",
-        "Claim compensation for damage caused by unlawful processing",
-        "(GDPR) Data portability, objection to processing and withdrawal of consent"
-      ],
-      "after": [
-        "Write to sales@kayasisvillas.com from the email address you used, or to [KEP address]. We reply free of charge within 30 days. You may also complain to the Turkish Personal Data Protection Authority or, in the EU, to your national data protection authority."
-      ]
-    }
-  ],
-  "_translation_pending": true
+ "slug": "politika-konfidencialnosti",
+ "page_title": "Политика конфиденциальности | Kayasis Villas",
+ "meta_description": "Как Kayasis Villas обрабатывает персональные данные на своём сайте: какие данные мы собираем, зачем, кому их передаём, как долго храним, как защищаем и какие права у вас есть согласно KVKK/GDPR.",
+ "breadcrumb_home": "Главная",
+ "breadcrumb_page": "Конфиденциальность",
+ "eyebrow": "Персональные данные",
+ "h1": "Политика конфиденциальности",
+ "intro": "В настоящем уведомлении разъясняется, как персональные данные, собираемые через kayasisvillas.com, обрабатываются в соответствии с Законом Турции № 6698 о защите персональных данных (KVKK) и, где применимо, Общим регламентом ЕС по защите данных (GDPR).",
+ "footer_link": "Конфиденциальность",
+ "form_link": "Политика конфиденциальности",
+ "updated_label": "Последнее обновление",
+ "sections": [
+  {
+   "id": "sorumlu",
+   "h2": "1. Контролёр данных",
+   "paragraphs": [
+    "Контролёром ваших персональных данных является [Veri sorumlusu unvanı] (адрес: [Adres]; MERSIS / налоговый номер: [MERSİS / vergi no]), далее в настоящем уведомлении — «Kayasis Villas» или «мы».",
+    "Контакты: sales@kayasisvillas.com · Зарегистрированная электронная почта (KEP): [KEP adresi]"
+   ]
+  },
+  {
+   "id": "veriler",
+   "h2": "2. Какие персональные данные мы собираем и каким образом",
+   "paragraphs": [
+    "Мы обрабатываем только то, что вы вводите в наши формы или отправляете нам по электронной почте или в WhatsApp, а также серверные журналы, необходимые для работы сайта. Данные собираются электронным способом: непосредственно от вас через формы и сообщения и автоматически в виде серверных журналов при посещении сайта."
+   ],
+   "table": {
+    "head": [
+     "Канал",
+     "Собираемые данные"
+    ],
+    "rows": [
+     [
+      "Форма запроса",
+      "Имя, e-mail, телефон, интересующие вас тип и номер виллы, тема, ваше сообщение, язык страницы"
+     ],
+     [
+      "Форма для партнёров",
+      "Имя, компания, e-mail, телефон, страна, веб-сайт, обслуживаемые рынки, опыт, сфера интересов, ваше сообщение"
+     ],
+     [
+      "Электронная почта и WhatsApp",
+      "Контактные данные и содержание сообщений, которыми вы с нами делитесь"
+     ],
+     [
+      "Серверные журналы",
+      "IP-адрес, сведения о браузере и устройстве, посещённая страница и время"
+     ]
+    ]
+   },
+   "after": [
+    "Наши формы не запрашивают специальные категории данных, такие как идентификационные номера или сведения о здоровье; пожалуйста, не сообщайте их. В случае покупки документы, необходимые для оформления права собственности (тапу) и юридических формальностей, запрашиваются отдельно и используются только для этой цели."
+   ]
+  },
+  {
+   "id": "amaclar",
+   "h2": "3. Цели и правовые основания",
+   "table": {
+    "head": [
+     "Цель",
+     "Правовое основание"
+    ],
+    "rows": [
+     [
+      "Ответ на ваш запрос: цены, наличие, планировки, запись на просмотр",
+      "Действия, предшествующие заключению договора (ст. 5/2-c KVKK; ст. 6(1)(b) GDPR)"
+     ],
+     [
+      "Проведение процесса продажи и поддержание связи с вами",
+      "Заключение и исполнение договора (ст. 5/2-c KVKK; ст. 6(1)(b) GDPR)"
+     ],
+     [
+      "Рассмотрение заявок на партнёрство",
+      "Заключение договора (ст. 5/2-c KVKK; ст. 6(1)(b) GDPR)"
+     ],
+     [
+      "Юридические обязанности: налоги, право собственности, коммерческие книги и учёт в целях противодействия отмыванию денег",
+      "Требование закона и юридическая обязанность (ст. 5/2-a, ç KVKK; ст. 6(1)(c) GDPR)"
+     ],
+     [
+      "Безопасность сайта и предотвращение злоупотреблений",
+      "Законные интересы (ст. 5/2-f KVKK; ст. 6(1)(f) GDPR)"
+     ],
+     [
+      "Предъявление, осуществление или защита правовых требований",
+      "Установление, осуществление или защита права (ст. 5/2-e KVKK; ст. 6(1)(f) GDPR)"
+     ],
+     [
+      "Информация о новых проектах и предложениях",
+      "Только с вашего отдельного явного согласия и согласия на получение коммерческих сообщений (ст. 5/1 KVKK; ст. 6(1)(a) GDPR; Закон Турции № 6563)"
+     ]
+    ]
+   },
+   "after": [
+    "Согласие на маркетинг никогда не является условием отправки формы, и вы можете отозвать его в любое время способом, указанным в любом сообщении, или написав нам. В отношении вас не принимаются решения, основанные исключительно на автоматизированной обработке, и не проводится профилирование."
+   ]
+  },
+  {
+   "id": "aktarim",
+   "h2": "4. Получатели и международная передача данных",
+   "paragraphs": [
+    "Мы никогда не продаём ваши данные и не передаём их в рекламных целях. Они передаются только указанным ниже получателям и лишь в объёме, необходимом для оказания услуги."
+   ],
+   "table": {
+    "head": [
+     "Получатель",
+     "Цель",
+     "Местонахождение"
+    ],
+    "rows": [
+     [
+      "Formspree",
+      "Пересылка нам заявок из форм по электронной почте",
+      "США"
+     ],
+     [
+      "Vercel",
+      "Хостинг сайта и серверные журналы",
+      "США / ЕС"
+     ],
+     [
+      "Наш поставщик услуг электронной почты",
+      "Ведение переписки",
+      "Турция или за рубежом"
+     ],
+     [
+      "WhatsApp (Meta)",
+      "Если вы пишете нам в WhatsApp",
+      "ЕС / США"
+     ],
+     [
+      "Уполномоченные консультанты по продажам и партнёры в сфере недвижимости",
+      "Работа с вашим запросом и сопровождение процесса продажи",
+      "Турция"
+     ],
+     [
+      "Юристы, бухгалтеры и нотариусы",
+      "Сделки купли-продажи и юридические обязанности",
+      "Турция"
+     ],
+     [
+      "Компетентные государственные органы",
+      "Право собственности, налоги и другие юридические обязанности",
+      "Турция"
+     ]
+    ]
+   },
+   "after": [
+    "Передача данных поставщикам услуг за рубежом осуществляется на основе надлежащих гарантий, предусмотренных ст. 9 KVKK (стандартные договоры), а при их отсутствии — на основе вашего явного согласия на разовую передачу. Передача данных из ЕС/ЕЭЗ осуществляется на основе решений Европейской комиссии о достаточности защиты (например, Рамочной программы защиты данных ЕС–США) или стандартных договорных положений (ст. 45–46 GDPR)."
+   ]
+  },
+  {
+   "id": "saklama",
+   "h2": "5. Сроки хранения",
+   "table": {
+    "head": [
+     "Данные",
+     "Срок"
+    ],
+    "rows": [
+     [
+      "Запросы, не завершившиеся продажей",
+      "2 года с момента последней переписки"
+     ],
+     [
+      "Записи о клиентах и продажах",
+      "10 лет с момента продажи (Торговый кодекс Турции и налоговое законодательство)"
+     ],
+     [
+      "Заявки на партнёрство",
+      "2 года с момента последней переписки"
+     ],
+     [
+      "Согласие на маркетинг",
+      "До его отзыва, затем 1 год в качестве подтверждения согласия"
+     ],
+     [
+      "Серверные журналы",
+      "В течение срока, в который хостинг-провайдер хранит их в целях безопасности"
+     ]
+    ]
+   },
+   "after": [
+    "По истечении срока данные удаляются, уничтожаются или обезличиваются; при наличии спора или официального запроса соответствующие данные могут храниться до его разрешения."
+   ]
+  },
+  {
+   "id": "guvenlik",
+   "h2": "6. Безопасность данных",
+   "paragraphs": [
+    "Сайт и формы работают через зашифрованное соединение (HTTPS). Доступ к вашим данным имеют только уполномоченные лица, которым необходимо обработать ваш запрос, а наши поставщики услуг обрабатывают их только для оказания своих услуг и на собственных условиях обработки данных. Если нам станет известно об утечке данных, мы направим уведомления, требуемые KVKK и GDPR."
+   ]
+  },
+  {
+   "id": "cerezler",
+   "h2": "7. Файлы cookie",
+   "paragraphs": [
+    "Наш сайт не использует файлы cookie, рекламные пиксели или аналитику посещений, поэтому баннер о cookie не показывается. Ссылки на Google Maps и WhatsApp открывают эти сервисы только после нажатия на них; с этого момента действует политика конфиденциальности соответствующего сервиса."
+   ]
+  },
+  {
+   "id": "cocuklar",
+   "h2": "8. Дети",
+   "paragraphs": [
+    "Наш сайт не предназначен для лиц младше 18 лет, и мы сознательно не собираем их данные. Если такие данные к нам поступили, напишите нам, и они будут удалены."
+   ]
+  },
+  {
+   "id": "haklar",
+   "h2": "9. Ваши права и порядок обращения",
+   "paragraphs": [
+    "В соответствии со ст. 11 KVKK и ст. 15–22 GDPR вы имеете право:"
+   ],
+   "list": [
+    "Узнать, обрабатываются ли ваши данные, и запросить информацию о них",
+    "Узнать цель обработки и используются ли данные в соответствии с ней",
+    "Знать третьих лиц, которым передаются ваши данные",
+    "Требовать исправления неполных или неточных данных",
+    "Требовать удаления или уничтожения ваших данных",
+    "Требовать уведомления третьих лиц, получивших данные, об их исправлении и удалении",
+    "Возражать против неблагоприятного для вас результата, полученного исключительно путём автоматизированного анализа",
+    "Требовать возмещения ущерба, причинённого незаконной обработкой",
+    "(GDPR) Ограничить обработку, получить свои данные (переносимость), возразить против обработки и отозвать согласие"
+   ],
+   "after": [
+    "Вы можете направить запрос на sales@kayasisvillas.com с адреса электронной почты, который вы использовали в переписке с нами, через [KEP adresi] или в письменной форме по указанному выше адресу. Ответ на запросы предоставляется бесплатно не позднее чем в течение 30 дней; мы можем запросить информацию для подтверждения вашей личности.",
+    "Если наш ответ вас не устраивает, вы можете подать жалобу в Совет по защите персональных данных Турции (KVKK) или, если вы проживаете в ЕС, в надзорный орган по защите данных вашей страны."
+   ]
+  },
+  {
+   "id": "degisiklikler",
+   "h2": "10. Изменения настоящего уведомления",
+   "paragraphs": [
+    "Мы можем обновлять настоящее уведомление при изменении наших услуг или законодательства. Актуальная версия и дата последнего обновления всегда указаны на этой странице."
+   ]
+  }
+ ]
 }
