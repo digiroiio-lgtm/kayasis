@@ -5,6 +5,7 @@ The public origin is configured in locales/config.json.
 """
 import html
 import json
+import shutil
 from urllib.parse import quote
 import re
 from pathlib import Path
@@ -1135,7 +1136,7 @@ for code, messages in privacy_messages.items():
         live.unlink()  # unpublished again: take the live page down
 
 # 404 page: one static file; a small script switches to the visitor's language
-# (from the path prefix, then the browser language; Turkish by default).
+# (from the path prefix, then the browser language; the default locale otherwise).
 NOT_FOUND = json.loads((ROOT / "locales/notfound.json").read_text())
 if set(NOT_FOUND) != {i["code"] for i in LOCALES} or any(v.keys() != NOT_FOUND["en"].keys() for v in NOT_FOUND.values()):
     raise ValueError("locales/notfound.json must cover every language with the same keys.")
@@ -1165,12 +1166,23 @@ nf_script = (
     '<script id="nf-data" type="application/json">' + json.dumps(nf_data, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
     f"<script>{nf_script}</script>\n</body>\n</html>\n", encoding="utf-8")
 
-# The legacy Turkish address is served by a permanent redirect in Vercel.
-legacy = ROOT / DEFAULT / "index.html"
-if legacy.exists():
-    legacy.unlink()
-    if not any(legacy.parent.iterdir()):
-        legacy.parent.rmdir()
+# Remove output left over from an earlier default language: the default locale's
+# own /<code>/ folder (served by a redirect to /) and other locales' pages that
+# used to sit at the site root. Only folders holding generated index.html files go.
+def _generated_only(folder):
+    return folder.is_dir() and all(f.name == "index.html" for f in folder.rglob("*") if f.is_file())
+
+expected_root = {p.strip("/").split("/")[0] for c in [DEFAULT] for p in (guide_path(c), buying_path(c), partner_path(c), privacy_path(c))}
+stale = [ROOT / DEFAULT]
+for locale in LOCALES:
+    if locale["code"] == DEFAULT:
+        continue
+    for slug in (SLUGS[locale["code"]], BUYING[locale["code"]]["slug"], PARTNER_SLUGS[locale["code"]], PRIVACY[locale["code"]]["slug"]):
+        if slug not in expected_root:
+            stale.append(ROOT / slug)
+for folder in stale:
+    if _generated_only(folder):
+        shutil.rmtree(folder)
 
 SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML = "http://www.w3.org/1999/xhtml"
