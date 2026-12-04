@@ -420,7 +420,8 @@ def footer(code, fmsg, on_home):
         f'<div class="b2b"><p class="f-head">{escape(fmsg["col_b2b"])}</p><p>{escape(fmsg["b2b_text"])}</p>'
         f'<a href="{partner_path(code)}">{escape(fmsg["b2b_link"])}</a></div>'
         '</div><div class="base"><span>© 2026 Kayasis Villas</span>'
-        f'<a href="#top">{escape(fmsg["back_to_top"])}</a></div></footer>'
+        + (f'<a href="{privacy_path(code)}">{escape(PRIVACY[code]["footer_link"])}</a>' if PRIVACY_ON else "")
+        +         f'<a href="#top">{escape(fmsg["back_to_top"])}</a></div></footer>'
     )
 
 def build_guide(code, msg, guide):
@@ -523,7 +524,7 @@ def build_partner(code, msg, p):
         f'<label class="wide">{escape(p["f_interest"])}<select name="interest">{opt("cobroker","o_int_cobroker")}{opt("referral","o_int_referral")}{opt("buyer","o_int_buyer")}<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>{opt("info","o_int_info")}</select></label>'
         f'<label class="wide">{escape(p["f_message"])}<textarea name="message" rows="4" maxlength="1200"></textarea></label>'
         f'<div class="wide"><button class="cta" type="submit">{escape(msg["partner_submit"])}</button><p class="note">{escape(msg["email_help"])}</p>'
-        f'<p class="form-privacy">{escape(msg["form_privacy"])}</p><p aria-live="polite" class="form-status" role="status"></p></div>'
+        f'<p class="form-privacy">{escape(msg["form_privacy"])}{privacy_link(code)}</p><p aria-live="polite" class="form-status" role="status"></p></div>'
         '</form>'
         f'<p class="partner-fallback">{escape(p["f_noscript"])} <a href="mailto:sales@kayasisvillas.com">sales@kayasisvillas.com</a></p>'
     )
@@ -610,6 +611,76 @@ BUYING_CSS = (
     ".buying ol{counter-reset:step}.buying ol li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:13px;font:15px Georgia,serif;color:#8c7250}"
     ".buying ul.points li:before{content:\"\";position:absolute;left:6px;top:24px;width:14px;height:1px;background:#8c7250}"
 )
+
+# ---------------------------------------------------------------------------
+# Privacy notice: locales/privacy/<code>.json + settings.json. Hidden until
+# settings.published is true: then the page, footer link, form links and
+# sitemap entries appear. Until then it is rendered only into .preview/.
+# ---------------------------------------------------------------------------
+PRIVACY_SETTINGS = json.loads((ROOT / "locales/privacy/settings.json").read_text())
+PRIVACY = {item["code"]: json.loads((ROOT / f"locales/privacy/{item['code']}.json").read_text()) for item in LOCALES}
+PRIVACY_ON = PRIVACY_SETTINGS["published"] is True
+for _code, _p in PRIVACY.items():
+    _ref = PRIVACY["en"]
+    _shape = lambda x: [(s["id"] if x is _ref else None, len(s.get("paragraphs", [])), len(s.get("list", [])), len(s.get("after", [])),
+                         len((s.get("table") or {}).get("rows", []))) for s in x["sections"]]
+    if (_p.keys() - {"_translation_pending"} != _ref.keys() or [(a[1:]) for a in _shape(_p)] != [(a[1:]) for a in _shape(_ref)]
+            or not re.fullmatch(r"[a-z0-9-]+", _p["slug"])):
+        raise ValueError(f"Privacy notice differs from English: {_code}")
+    _texts = lambda x: [y for v in (x.values() if isinstance(x, dict) else x) for y in (_texts(v) if isinstance(v, (dict, list)) else [v])]
+    if PRIVACY_ON and (_p.get("_translation_pending") or any("[" in str(t) for t in _texts(_p)) or not PRIVACY_SETTINGS["updated"]):
+        raise ValueError(f"Privacy notice is not ready to publish ({_code}): translation, [placeholders] or settings.updated.")
+
+def privacy_path(code):
+    return page_path(code) + PRIVACY[code]["slug"] + "/"
+
+def privacy_link(code):
+    """Link after the short form notice; empty while the notice is unpublished."""
+    return f' <a href="{privacy_path(code)}">{escape(PRIVACY[code]["form_link"])}</a>' if PRIVACY_ON else ""
+
+PRIVACY_CSS = (
+    ".privacy section{margin-bottom:56px}.privacy section>p{color:#4b5348;max-width:68ch;margin-bottom:16px}"
+    ".privacy table{width:100%;max-width:900px;border-collapse:collapse;font-size:13px;margin:8px 0 18px}"
+    ".privacy th,.privacy td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-weight:400;color:#4b5348}"
+    ".privacy thead th{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#62695e}"
+    ".privacy ul{margin:0 0 16px;padding-left:20px;max-width:68ch;color:#4b5348}.privacy li{margin-bottom:6px}.privacy .updated{font-size:12px;color:#62695e}"
+    "@media(max-width:700px){.privacy table{display:block;overflow-x:auto}}"
+)
+
+def build_privacy(code, msg, data):
+    home = page_path(code)
+    url = ORIGIN + privacy_path(code)
+    sections = []
+    for sec in data["sections"]:
+        body = "".join(f"<p>{escape(p)}</p>" for p in sec.get("paragraphs", []))
+        if sec.get("list"):
+            body += "<ul>" + "".join(f"<li>{escape(i)}</li>" for i in sec["list"]) + "</ul>"
+        if sec.get("table"):
+            t = sec["table"]
+            body += ("<table><thead><tr>" + "".join(f'<th scope="col">{escape(h)}</th>' for h in t["head"]) + "</tr></thead><tbody>"
+                     + "".join("<tr>" + "".join(f"<td>{escape(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table>")
+        body += "".join(f"<p>{escape(p)}</p>" for p in sec.get("after", []))
+        sections.append(f'<section id="{sec["id"]}" aria-labelledby="h-{sec["id"]}"><h2 id="h-{sec["id"]}">{escape(sec["h2"])}</h2>{body}</section>')
+    updated = PRIVACY_SETTINGS["updated"]
+    head_links = [f'<link rel="canonical" href="{url}">']
+    head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + privacy_path(i["code"])}">' for i in LOCALES]
+    head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + privacy_path("en")}">')
+    robots = "" if PRIVACY_ON else '<meta content="noindex,nofollow" name="robots"/>\n'
+    return (
+        f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
+        '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n' + robots +
+        f'<meta content="{escape(data["meta_description"])}" name="description"/>\n'
+        f'<title>{escape(data["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}{FOOTER_CSS}{PRIVACY_CSS}</style>\n'
+        + "\n".join(head_links) + '\n</head>\n<body id="top">\n'
+        f'<header class="guide-head"><a class="brand" href="{home}">KAYASIS</a>'
+        f'<div class="language-switch">{sub_language_menu(code, msg, privacy_path)}</div></header>\n'
+        f'<main class="guide privacy"><nav aria-label="Breadcrumb" class="crumbs"><a href="{home}">{escape(data["breadcrumb_home"])}</a> / '
+        f'<span aria-current="page">{escape(data["breadcrumb_page"])}</span></nav>'
+        f'<p class="eyebrow">{escape(data["eyebrow"])}</p><h1>{escape(data["h1"])}</h1>'
+        f'<p class="lead">{escape(data["intro"])}</p>' + "".join(sections)
+        + (f'<p class="updated">{escape(data["updated_label"])}: {escape(updated)}</p>' if updated else "")
+        + "</main>\n" + footer(code, partners[code]["footer"], False) + "\n</body>\n</html>\n"
+    )
 
 def build_buying(code, msg, data):
     home = page_path(code)
@@ -916,6 +987,7 @@ def page_images(page, code):
     return page.replace("@@GALLERY_POSITION@@", f"1 / {len(GALLERY)}")
 
 guides = {}
+privacy_messages = {}
 for locale in LOCALES:
     code = locale["code"]
     guides[code] = json.loads((ROOT / f"locales/guide/{code}.json").read_text())
@@ -970,6 +1042,7 @@ for locale in LOCALES:
     page = page.replace("@@GUIDE_LINK@@", f'<a class="guide-link" href="{guide_path(code)}">{escape(guides[code]["home_link_label"])}</a>'
                         f'<a class="guide-link" href="{buying_path(code)}">{escape(BUYING[code]["footer_link"])} →</a>')
     page = page.replace("@@FOOTER@@", footer(code, partners[code]["footer"], True))
+    page = page.replace("@@PRIVACY_LINK@@", privacy_link(code))
     page = page.replace("@@FOOTER_CSS@@", FOOTER_CSS)
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
@@ -1004,6 +1077,19 @@ for locale in LOCALES:
     if "@@" in partner_page:
         raise ValueError(f"Unresolved marker in partner page: {code}")
     (partner_dir / "index.html").write_text(partner_page, encoding="utf-8")
+    privacy_messages[code] = messages
+
+# Privacy pages are rendered last so the other pages' output does not shift while they are hidden.
+for code, messages in privacy_messages.items():
+    privacy_page = build_privacy(code, messages, PRIVACY[code])
+    if "@@" in privacy_page:
+        raise ValueError(f"Unresolved marker in privacy page: {code}")
+    live = ROOT / privacy_path(code).strip("/") / "index.html"
+    target = live if PRIVACY_ON else ROOT / ".preview" / privacy_path(code).strip("/") / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(privacy_page, encoding="utf-8")
+    if not PRIVACY_ON and live.exists():
+        live.unlink()  # unpublished again: take the live page down
 
 # The legacy Turkish address is served by a permanent redirect in Vercel.
 legacy = ROOT / DEFAULT / "index.html"
@@ -1019,7 +1105,10 @@ ET.register_namespace("", SITEMAP)
 ET.register_namespace("xhtml", XHTML)
 ET.register_namespace("image", IMAGE_NS)
 urlset = ET.Element(f"{{{SITEMAP}}}urlset")
-for url_of in (absolute, lambda c: ORIGIN + guide_path(c), lambda c: ORIGIN + buying_path(c), lambda c: ORIGIN + partner_path(c)):
+SITEMAP_PAGES = [absolute, lambda c: ORIGIN + guide_path(c), lambda c: ORIGIN + buying_path(c), lambda c: ORIGIN + partner_path(c)]
+if PRIVACY_ON:
+    SITEMAP_PAGES.append(lambda c: ORIGIN + privacy_path(c))
+for url_of in SITEMAP_PAGES:
     for locale in LOCALES:
         item = ET.SubElement(urlset, f"{{{SITEMAP}}}url")
         ET.SubElement(item, f"{{{SITEMAP}}}loc").text = url_of(locale["code"])

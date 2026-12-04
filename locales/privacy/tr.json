@@ -1,0 +1,199 @@
+{
+ "slug": "gizlilik",
+ "page_title": "Gizlilik ve KVKK Aydınlatma Metni | Kayasis Villas",
+ "meta_description": "Kayasis Villas internet sitesinde kişisel verilerinizin nasıl işlendiği: toplanan veriler, amaçlar, aktarım, saklama süreleri ve KVKK/GDPR haklarınız.",
+ "breadcrumb_home": "Ana sayfa",
+ "breadcrumb_page": "Gizlilik",
+ "eyebrow": "Kişisel veriler",
+ "h1": "Gizlilik ve KVKK aydınlatma metni",
+ "intro": "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve ilgili olduğu ölçüde AB Genel Veri Koruma Tüzüğü (GDPR) uyarınca, kayasisvillas.com üzerinden toplanan kişisel verilerin nasıl işlendiğini açıklar.",
+ "footer_link": "Gizlilik",
+ "form_link": "Gizlilik metni",
+ "updated_label": "Son güncelleme",
+ "sections": [
+  {
+   "id": "sorumlu",
+   "h2": "1. Veri sorumlusu",
+   "paragraphs": [
+    "Kişisel verilerinizin veri sorumlusu [Veri sorumlusu unvanı], [Adres], [MERSİS / vergi no]’dur.",
+    "İletişim: sales@kayasisvillas.com · KEP: [KEP adresi]"
+   ]
+  },
+  {
+   "id": "veriler",
+   "h2": "2. Toplanan kişisel veriler",
+   "paragraphs": [
+    "Yalnızca formlara yazdığınız veya bize gönderdiğiniz bilgileri işleriz. Sitede çerez, reklam veya ziyaretçi takibi yapan bir araç yoktur."
+   ],
+   "table": {
+    "head": [
+     "Kanal",
+     "Toplanan veriler"
+    ],
+    "rows": [
+     [
+      "Talep formu",
+      "Ad soyad, e-posta, telefon, ilgilenilen villa tipi ve numarası, konu, mesajınız, sayfa dili"
+     ],
+     [
+      "İş ortaklığı formu",
+      "Ad soyad, şirket, e-posta, telefon, ülke, web sitesi, çalışılan pazarlar, deneyim, ilgi alanı, mesajınız"
+     ],
+     [
+      "E-posta ve WhatsApp",
+      "Yazışmada paylaştığınız iletişim bilgileri ve mesaj içeriği"
+     ],
+     [
+      "Barındırma (Vercel)",
+      "Sitenin çalışması ve güvenliği için sunucu kayıtları (IP adresi, tarayıcı bilgisi, ziyaret zamanı)"
+     ]
+    ]
+   },
+   "after": [
+    "Formlarda kimlik numarası, sağlık verisi gibi özel nitelikli kişisel veri istenmez; lütfen paylaşmayınız."
+   ]
+  },
+  {
+   "id": "amaclar",
+   "h2": "3. İşleme amaçları ve hukuki sebepler",
+   "table": {
+    "head": [
+     "Amaç",
+     "Hukuki sebep"
+    ],
+    "rows": [
+     [
+      "Talebinize yanıt vermek: fiyat, müsaitlik, kat planı, ziyaret randevusu",
+      "Sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK 5/2-c; GDPR 6/1-b)"
+     ],
+     [
+      "Satış sürecini yürütmek ve sizinle iletişimde kalmak",
+      "Sözleşmenin kurulması ve ifası (KVKK 5/2-c; GDPR 6/1-b)"
+     ],
+     [
+      "İş ortaklığı başvurusunu değerlendirmek",
+      "Sözleşmenin kurulması (KVKK 5/2-c; GDPR 6/1-b)"
+     ],
+     [
+      "Yasal yükümlülükler (vergi, tapu, kara para aklamayla mücadele kayıtları)",
+      "Kanunlarda öngörülme ve hukuki yükümlülük (KVKK 5/2-a, ç; GDPR 6/1-c)"
+     ],
+     [
+      "Sitenin güvenliği ve kötüye kullanımın önlenmesi",
+      "Meşru menfaat (KVKK 5/2-f; GDPR 6/1-f)"
+     ]
+    ]
+   },
+   "after": [
+    "Yeni projeler veya kampanyalar hakkında pazarlama iletisi yalnızca ayrıca açık onay verirseniz gönderilir."
+   ]
+  },
+  {
+   "id": "aktarim",
+   "h2": "4. Aktarım ve yurt dışına aktarım",
+   "paragraphs": [
+    "Verileriniz satılmaz ve reklam amacıyla paylaşılmaz. Yalnızca aşağıdaki alıcılarla, hizmetin gerektirdiği ölçüde paylaşılır."
+   ],
+   "table": {
+    "head": [
+     "Alıcı",
+     "Amaç",
+     "Konum"
+    ],
+    "rows": [
+     [
+      "Formspree",
+      "Form gönderimlerini bize e-posta olarak iletmek",
+      "ABD"
+     ],
+     [
+      "Vercel",
+      "Sitenin barındırılması ve sunucu kayıtları",
+      "ABD / AB"
+     ],
+     [
+      "[E-posta sağlayıcısı]",
+      "Yazışmalar",
+      "[Konum]"
+     ],
+     [
+      "WhatsApp (Meta)",
+      "WhatsApp ile yazışırsanız",
+      "AB / ABD"
+     ],
+     [
+      "[Satış danışmanı / emlak ortağı]",
+      "Talebinizin takibi",
+      "Türkiye"
+     ],
+     [
+      "Yetkili kamu kurumları",
+      "Tapu, vergi ve yasal yükümlülükler",
+      "Türkiye"
+     ]
+    ]
+   },
+   "after": [
+    "Yurt dışına aktarım KVKK m.9 uyarınca [standart sözleşme / açık rıza], AB ziyaretçileri için GDPR’ın standart sözleşme maddeleri ile yapılır."
+   ]
+  },
+  {
+   "id": "saklama",
+   "h2": "5. Saklama süreleri",
+   "table": {
+    "head": [
+     "Veri",
+     "Süre"
+    ],
+    "rows": [
+     [
+      "Satışa dönüşmeyen talepler",
+      "Son yazışmadan itibaren [2 yıl]"
+     ],
+     [
+      "Müşteri kayıtları",
+      "Satıştan itibaren [10 yıl] (Türk Ticaret Kanunu ve vergi mevzuatı)"
+     ],
+     [
+      "İş ortaklığı başvuruları",
+      "Son yazışmadan itibaren [2 yıl]"
+     ],
+     [
+      "Sunucu kayıtları",
+      "Barındırma sağlayıcısının saklama süresi kadar"
+     ]
+    ]
+   },
+   "after": [
+    "Süre dolunca veriler silinir, yok edilir veya anonim hâle getirilir."
+   ]
+  },
+  {
+   "id": "cerezler",
+   "h2": "6. Çerezler",
+   "paragraphs": [
+    "Sitemiz çerez, reklam pikseli veya ziyaretçi analiz aracı kullanmaz; bu nedenle çerez onay penceresi gösterilmez. Google Haritalar ve WhatsApp bağlantıları yalnızca tıkladığınızda ilgili hizmeti açar; o andan itibaren o hizmetin gizlilik politikası geçerlidir."
+   ]
+  },
+  {
+   "id": "haklar",
+   "h2": "7. Haklarınız ve başvuru",
+   "paragraphs": [
+    "KVKK m.11 ve GDPR m.15–22 uyarınca şu haklara sahipsiniz:"
+   ],
+   "list": [
+    "Verilerinizin işlenip işlenmediğini öğrenme ve bilgi isteme",
+    "İşleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme",
+    "Verilerin aktarıldığı üçüncü kişileri öğrenme",
+    "Eksik veya yanlış verilerin düzeltilmesini isteme",
+    "Verilerin silinmesini veya yok edilmesini isteme",
+    "Otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme",
+    "Kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme",
+    "(GDPR) Verilerin taşınması, işlemeye itiraz ve rızayı geri alma"
+   ],
+   "after": [
+    "Başvurunuzu sales@kayasisvillas.com adresine, kayıtlı e-posta adresinizden veya [KEP adresi] üzerinden iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır. Kişisel Verileri Koruma Kurumu’na, AB’de yaşıyorsanız ülkenizin veri koruma otoritesine şikâyette bulunabilirsiniz."
+   ]
+  }
+ ]
+}
