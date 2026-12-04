@@ -4,3 +4,4 @@ locales/
 scripts/
 photos-src/
 public/
+.preview/

@@ -1,0 +1,199 @@
+{
+ "slug": "privacy",
+ "page_title": "Privacy Notice | Kayasis Villas",
+ "meta_description": "How Kayasis Villas handles personal data on its website: what we collect, why, who receives it, how long we keep it and your KVKK/GDPR rights.",
+ "breadcrumb_home": "Home",
+ "breadcrumb_page": "Privacy",
+ "eyebrow": "Personal data",
+ "h1": "Privacy notice",
+ "intro": "This notice explains how personal data collected through kayasisvillas.com is processed under Türkiye’s Personal Data Protection Law No. 6698 (KVKK) and, where applicable, the EU General Data Protection Regulation (GDPR).",
+ "footer_link": "Privacy",
+ "form_link": "Privacy notice",
+ "updated_label": "Last updated",
+ "sections": [
+  {
+   "id": "controller",
+   "h2": "1. Controller",
+   "paragraphs": [
+    "The controller of your personal data is [Company name], [Address], [Registration / tax no.].",
+    "Contact: sales@kayasisvillas.com · Registered e-mail (KEP): [KEP address]"
+   ]
+  },
+  {
+   "id": "data",
+   "h2": "2. Data we collect",
+   "paragraphs": [
+    "We only process what you type into our forms or send us. The site uses no cookies, advertising pixels or visitor tracking."
+   ],
+   "table": {
+    "head": [
+     "Channel",
+     "Data collected"
+    ],
+    "rows": [
+     [
+      "Enquiry form",
+      "Name, email, phone, villa type and number of interest, topic, your message, page language"
+     ],
+     [
+      "Partner form",
+      "Name, company, email, phone, country, website, markets, experience, focus, your message"
+     ],
+     [
+      "Email and WhatsApp",
+      "Contact details and message content you share"
+     ],
+     [
+      "Hosting (Vercel)",
+      "Server logs needed to run and secure the site (IP address, browser, time of visit)"
+     ]
+    ]
+   },
+   "after": [
+    "Please do not send ID numbers, health data or other special-category data through the forms."
+   ]
+  },
+  {
+   "id": "purposes",
+   "h2": "3. Purposes and legal bases",
+   "table": {
+    "head": [
+     "Purpose",
+     "Legal basis"
+    ],
+    "rows": [
+     [
+      "Answering your enquiry: prices, availability, floor plans, viewings",
+      "Steps prior to a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+     ],
+     [
+      "Running the sale and staying in touch with you",
+      "Entering into and performing a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+     ],
+     [
+      "Assessing partner applications",
+      "Steps prior to a contract (GDPR 6(1)(b); KVKK 5/2-c)"
+     ],
+     [
+      "Legal duties (tax, title deed and anti-money-laundering records)",
+      "Legal obligation (GDPR 6(1)(c); KVKK 5/2-a, ç)"
+     ],
+     [
+      "Keeping the site secure and preventing misuse",
+      "Legitimate interest (GDPR 6(1)(f); KVKK 5/2-f)"
+     ]
+    ]
+   },
+   "after": [
+    "Marketing messages about new projects or offers are sent only with your separate consent."
+   ]
+  },
+  {
+   "id": "transfers",
+   "h2": "4. Recipients and international transfers",
+   "paragraphs": [
+    "We never sell your data or share it for advertising. It is shared only with the recipients below, as far as their service requires."
+   ],
+   "table": {
+    "head": [
+     "Recipient",
+     "Purpose",
+     "Location"
+    ],
+    "rows": [
+     [
+      "Formspree",
+      "Delivering form submissions to us by email",
+      "USA"
+     ],
+     [
+      "Vercel",
+      "Hosting and server logs",
+      "USA / EU"
+     ],
+     [
+      "[Email provider]",
+      "Correspondence",
+      "[Location]"
+     ],
+     [
+      "WhatsApp (Meta)",
+      "If you message us on WhatsApp",
+      "EU / USA"
+     ],
+     [
+      "[Sales agent / partner agency]",
+      "Following up your enquiry",
+      "Türkiye"
+     ],
+     [
+      "Public authorities",
+      "Title deed, tax and other legal duties",
+      "Türkiye"
+     ]
+    ]
+   },
+   "after": [
+    "Transfers outside Türkiye rely on [standard contractual clauses / your explicit consent] under KVKK Article 9, and on the EU standard contractual clauses for visitors from the EU."
+   ]
+  },
+  {
+   "id": "retention",
+   "h2": "5. Retention",
+   "table": {
+    "head": [
+     "Data",
+     "Period"
+    ],
+    "rows": [
+     [
+      "Enquiries that do not lead to a sale",
+      "[2 years] from the last contact"
+     ],
+     [
+      "Customer records",
+      "[10 years] from the sale (Turkish commercial and tax law)"
+     ],
+     [
+      "Partner applications",
+      "[2 years] from the last contact"
+     ],
+     [
+      "Server logs",
+      "As long as the host keeps them"
+     ]
+    ]
+   },
+   "after": [
+    "Data is then deleted, destroyed or anonymised."
+   ]
+  },
+  {
+   "id": "cookies",
+   "h2": "6. Cookies",
+   "paragraphs": [
+    "The site uses no cookies, advertising pixels or analytics, so no cookie banner is shown. Google Maps and WhatsApp links open those services only when you click them; their own privacy policies apply from then on."
+   ]
+  },
+  {
+   "id": "rights",
+   "h2": "7. Your rights",
+   "paragraphs": [
+    "Under KVKK Article 11 and GDPR Articles 15–22 you may:"
+   ],
+   "list": [
+    "Ask whether we process your data and request information about it",
+    "Learn the purpose of processing and whether data is used accordingly",
+    "Learn who receives your data",
+    "Have incomplete or inaccurate data corrected",
+    "Have your data erased or destroyed",
+    "Object to an adverse outcome produced solely by automated analysis",
+    "Claim compensation for damage caused by unlawful processing",
+    "(GDPR) Data portability, objection to processing and withdrawal of consent"
+   ],
+   "after": [
+    "Write to sales@kayasisvillas.com from the email address you used, or to [KEP address]. We reply free of charge within 30 days. You may also complain to the Turkish Personal Data Protection Authority or, in the EU, to your national data protection authority."
+   ]
+  }
+ ]
+}

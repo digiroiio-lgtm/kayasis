@@ -44,7 +44,7 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 
 - [ ] "Yabancı olarak Antalya'da mülk almak" rehberini avukata okut (Güvenli Ödeme Sistemi, DAB, ikamet/vatandaşlık eşikleri, KDV istisnası).
 - [ ] Kayasis villalarında yabancıya KDV istisnasının uygulanıp uygulanamayacağını satış ekibine sor.
-- [ ] KVKK / GDPR aydınlatma ve gizlilik metni (form verileri Formspree'de).
+- [ ] KVKK / GDPR aydınlatma ve gizlilik metni (form verileri Formspree'de). Taslak: Claude Docs belgesi (avukata). Altyapı hazır ve gizli: `locales/privacy/<dil>.json` + `settings.json`. Yayın: avukat onayı → [köşeli parantez] alanlarını doldur → DE/FR/PL/NL çevirisi (`_translation_pending` kaldır) → `updated` tarihi → `published: true` → build. Açılınca alt bilgi linki, iki formda link ve sitemap otomatik eklenir.
 - [ ] Formspree: bildirim adresi sales@kayasisvillas.com, domain kısıtlaması kayasisvillas.com, aylık limit.
 - [ ] kayasisvillas.com alan adını Vercel projesine bağla, canlıda iki formu dene.
 - [ ] Cephe malzemesi: render'lardaki gri taş kaplama gerçek binada doğal taş mı? Doğruysa metne 'natural stone' eklenir.
