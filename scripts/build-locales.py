@@ -654,7 +654,9 @@ for _code, _i in INTERIOR.items():
     if (_i.keys() != _ref.keys() or [c["id"] for c in _i["cards"]] != [c["id"] for c in _ref["cards"]]
             or any(len(x["points"]) != len(y["points"]) for x, y in zip(_i["cards"], _ref["cards"]))
             or _i["gallery_categories"].keys() != _ref["gallery_categories"].keys()
-            or len(_i["independent_points"]) != len(_ref["independent_points"])):
+            or len(_i["independent_points"]) != len(_ref["independent_points"])
+            or [r["id"] for r in _i["rooms"]] != [r["id"] for r in _ref["rooms"]]
+            or [r["id"] for r in _i["details"]] != [r["id"] for r in _ref["details"]]):
         raise ValueError(f"Interior content differs from English: {_code}")
 # ---------------------------------------------------------------------------
 # Project photos: locales/photos.json (manifest) + locales/photos/<code>.json
@@ -755,6 +757,50 @@ def gallery_data(code, msg):
     data = {"photos": photos, "categories": INTERIOR[code]["gallery_categories"]}
     return '<script id="gallery-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 
+ROOM_TOUR = {
+    "entrance": ["hall-03", "hall-02", "hall-01"],
+    "living": ["living-02", "living-01", "living-05", "living-06", "living-07", "living-03"],
+    "kitchen": ["kitchen-01", "kitchen-02"],
+    "stairs": ["stairs-02", "stairs-03", "stairs-01", "stairs-04", "gallery-06"],
+    "gallery": ["gallery-01", "gallery-02", "gallery-03", "gallery-04", "gallery-05"],
+    "bedrooms": ["bedroom-09", "bedroom-10", "bedroom-11", "bedroom-03", "bedroom-01", "bedroom-02",
+                 "bedroom-04", "bedroom-05", "bedroom-06", "bedroom-07", "bedroom-08"],
+    "dressing": ["dressing-03", "dressing-01", "dressing-02", "dressing-04", "dressing-05"],
+    "bathrooms": ["bath-04", "bath-03", "bath-05", "bath-01", "bath-02", "bath-06", "bath-07"],
+    "roof": ["roof-01", "roof-02", "roof-03"],
+    "basement": ["basement-02", "basement-01"],
+}
+OLIVE_PHOTOS = ("bedroom-10", "view-01")
+if [r["id"] for r in INTERIOR["en"]["rooms"]] != list(ROOM_TOUR) or any(x not in PHOTOS for v in ROOM_TOUR.values() for x in v):
+    raise ValueError("ROOM_TOUR and locales/interior rooms differ")
+for _d in INTERIOR["en"]["details"]:
+    if f"detail-{_d['id']}" not in PHOTOS:
+        raise ValueError(f"Missing detail photo: detail-{_d['id']}")
+
+def room_tour(code):
+    data = INTERIOR[code]
+    tiles, sets = [], {}
+    for room in data["rooms"]:
+        slugs = ROOM_TOUR[room["id"]]
+        sets[room["id"]] = [{"full": f"/images/{x}-full.webp", "alt": PHOTO_ALT[code][PHOTOS[x]["alt"]]} for x in slugs]
+        img = picture(slugs[0], code, "(max-width:700px) 70vw, 20vw").replace("<img ", f'<img data-set="{room["id"]}" ', 1)
+        count = data["tour_photos"].replace("{n}", str(len(slugs)))
+        tiles.append(f'<article class="tour-tile">{img}<h3>{escape(room["title"])}</h3>'
+                     f'<p>{escape(room["text"])}</p><span class="tour-count">{escape(count)}</span></article>')
+    details = "".join(
+        f'<figure>{picture("detail-" + d["id"], code, "(max-width:700px) 45vw, 22vw")}<figcaption>{escape(d["title"])}</figcaption></figure>'
+        for d in data["details"])
+    olive = (f'<section class="olive-block spread" aria-labelledby="h-olive"><div><p class="eyebrow">{escape(data["olive_eyebrow"])}</p>'
+             f'<h2 id="h-olive">{escape(data["olive_h2"])}</h2><p>{escape(data["olive_text"])}</p>'
+             f'{picture(OLIVE_PHOTOS[1], code, "(max-width:700px) 90vw, 40vw")}</div>'
+             f'<div>{picture(OLIVE_PHOTOS[0], code, "(max-width:700px) 90vw, 45vw")}</div></section>')
+    sets_json = json.dumps(sets, ensure_ascii=False).replace("<", "\\u003c")
+    return (f'<section class="room-tour" id="oda-oda" aria-labelledby="h-tour"><div class="head"><div><p class="eyebrow">{escape(data["tour_eyebrow"])}</p>'
+            f'<h2 id="h-tour">{escape(data["tour_h2"])}</h2></div><div><p>{escape(data["tour_intro"])}</p></div></div>'
+            f'<div class="tour-grid">{"".join(tiles)}</div><script id="room-sets" type="application/json">{sets_json}</script></section>'
+            f'<section class="details" aria-labelledby="h-details"><p class="eyebrow">{escape(data["details_eyebrow"])}</p>'
+            f'<h2 id="h-details">{escape(data["details_h2"])}</h2><div class="details-grid">{details}</div></section>' + olive)
+
 HERO_PHOTO = "pool-06"
 ARCH_PHOTOS = ("exterior-01", "aerial-02")
 LOCATION_PHOTO = "aerial-12"
@@ -799,6 +845,7 @@ for locale in LOCALES:
     links.append(f'<link rel="alternate" hreflang="x-default" href="{absolute(DEFAULT)}">')
     language_menu = sub_language_menu(code, messages, page_path)
     page = page.replace("@@INTERIOR@@", interior_section(code, messages))
+    page = page.replace("@@ROOM_TOUR@@", room_tour(code))
     page = page.replace("@@LIGHT_BLOCK@@", light_block(code))
     page = page_images(page, code)
     page = page.replace("@@OVERVIEW_SENTENCE@@", f'<p>{escape(INTERIOR[code]["overview_sentence"])}</p>')

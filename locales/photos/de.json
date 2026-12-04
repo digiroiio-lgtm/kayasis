@@ -45,6 +45,14 @@
   "entrance_gate": "Villeneinfahrt mit Kayasis-Schild",
   "pool_garden": "Glasfassade mit Zugang zu Garten und Pool",
   "bedroom_olive_view": "Modernes Schlafzimmer mit Holzboden und Blick auf Olivenhaine",
-  "distance_map": "Luftaufnahme mit ungefähren Luftlinienentfernungen von den Kayasis Villen"
+  "distance_map": "Luftaufnahme mit ungefähren Luftlinienentfernungen von den Kayasis Villen",
+  "detail_fireplace": "Kamin und Fischgrätparkett im Detail",
+  "detail_induction": "Kochinsel mit schwarzem Induktionskochfeld im Detail",
+  "detail_ceiling": "Lineares Deckengitter und warmes LED-Band im Detail",
+  "detail_wardrobe": "Schranktüren aus Rauchglas und Spiegel im Detail",
+  "detail_stairs": "LED-beleuchtete Stufen und Glasbrüstung im Detail",
+  "detail_louvres": "Holzlamellen und Steinverkleidung der Fassade im Detail",
+  "detail_window": "Blick auf Olivenhaine durch ein schwarz gerahmtes Fenster",
+  "detail_dressing": "Beleuchtete Glasschränke im Detail"
  }
 }

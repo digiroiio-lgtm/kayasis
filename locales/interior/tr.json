@@ -24,7 +24,10 @@
         "Girişte vestiyer",
         "Yaşam alanına açık mutfak",
         "Güneşin konumu gözetilerek yerleştirilmiş TV duvarı",
-        "Işık ve ferahlık için çift yükseklikte galeri boşluğu"
+        "Işık ve ferahlık için çift yükseklikte galeri boşluğu",
+        "Yaşam alanında şömine",
+        "Siyah indüksiyon ocak ve ankastre bulaşık makinesi",
+        "Katlar arasında asansör"
       ]
     },
     {
@@ -71,7 +74,7 @@
   "spec_note": "Kullanılan markaları da içeren teknik şartname ve malzeme bilgi dosyası talep üzerine sunulur.",
   "topic_specs": "Teknik şartname ve malzemeler",
   "faq_q": "Her villada neler var?",
-  "faq_a": "On villanın her biri dört kat üzerinde planlandı: depolama ya da hobiler için esnek bir bodrum kat; girişte vestiyer, yaşam alanına açık mutfak ve çift yükseklikte galeri boşluğu bulunan, terasa ve infinity havuza açılan bir giriş katı; giyinme odalı ebeveyn yatak odası ve diğer yatak odalarının yer aldığı bir üst kat; ve camla çevrili geniş bir çatı terası. Balkonlardaki ahşap latalar, tuş veya kumandayla çalışan otomatik panjurlar, kumandalı otomatik garaj kapısı ve villaya özel otopark mahremiyeti artırır. Her villanın kendine ait elektrik, su, doğalgaz ve altyapı tesisatı bulunur; komşu villalarla ortak fatura yoktur. Teknik şartname talep üzerine sunulur.",
+  "faq_a": "On villanın her biri dört kat üzerinde planlandı: depolama ya da hobiler için esnek bir bodrum kat; girişte vestiyer, yaşam alanına açık mutfak ve çift yükseklikte galeri boşluğu bulunan, terasa ve infinity havuza açılan bir giriş katı; giyinme odalı ebeveyn yatak odası ve diğer yatak odalarının yer aldığı bir üst kat; ve camla çevrili geniş bir çatı terası. Balkonlardaki ahşap latalar, tuş veya kumandayla çalışan otomatik panjurlar, kumandalı otomatik garaj kapısı ve villaya özel otopark mahremiyeti artırır. Her villanın kendine ait elektrik, su, doğalgaz ve altyapı tesisatı bulunur; komşu villalarla ortak fatura yoktur. Salonda şömine, mutfakta siyah indüksiyon ocak ve ankastre bulaşık makinesi, katlar arasında asansör bulunur. Teknik şartname talep üzerine sunulur.",
   "gallery_categories": {
     "exterior": "Dış cephe",
     "pool": "Havuz ve bahçe",
@@ -94,5 +97,100 @@
   "light_text": "Akşam olduğunda mimari kendini gösteriyor: sıcak ışık, derin gölgeler ve cam, kütlelerin oyununu net biçimde ortaya çıkarıyor.",
   "render_label": "Görselleştirme",
   "placeholder_label": "Görsel yakında",
-  "light_placeholder": "Gece görselleştirmesi yakında"
+  "light_placeholder": "Gece görselleştirmesi yakında",
+  "tour_eyebrow": "Oda oda",
+  "tour_h2": "Villayı içeriden gezin",
+  "tour_intro": "Her alanın fotoğrafları tüm villalardaki ortak tasarımı ve malzemeleri gösterir. Bir odaya dokunun, tüm fotoğrafları büyük açılsın.",
+  "tour_photos": "{n} fotoğraf",
+  "details_eyebrow": "Yakından",
+  "details_h2": "Malzeme ve işçilik detayları",
+  "olive_eyebrow": "Manzara",
+  "olive_h2": "Pencereden zeytinliklere",
+  "olive_text": "Siyah çerçeveli geniş pencereler çevredeki zeytinliklere ve açık yeşil alanlara bakar; gün ışığı gün boyu içeri dolar.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Giriş ve hol",
+      "text": "Buzlu camlı dış kapı, gömme dolaplar ve sakin bir karşılama."
+    },
+    {
+      "id": "living",
+      "title": "Yaşam alanı",
+      "text": "Balıksırtı parke, şömine, TV duvarı ve sıcak LED'li lineer tavan detayları."
+    },
+    {
+      "id": "kitchen",
+      "title": "Mutfak",
+      "text": "Siyah indüksiyon ocaklı merkez ada, ankastre bulaşık makinesi ve yaşam alanına açık plan."
+    },
+    {
+      "id": "stairs",
+      "title": "Merdiven",
+      "text": "Basamak altı LED aydınlatma ve cam korkuluklar."
+    },
+    {
+      "id": "gallery",
+      "title": "Galeri boşluğu",
+      "text": "Çift yükseklikte boşluk ve büyük pencerelerle gün ışığı iki kata yayılır."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Yatak odaları",
+      "text": "Parke zemin, siyah çerçeveli pencereler ve zeytinlik manzarası."
+    },
+    {
+      "id": "dressing",
+      "title": "Giyinme odası",
+      "text": "Aydınlatmalı cam dolaplar, aynalı ve füme camlı kapaklar."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Banyolar",
+      "text": "Siyah çerçeveli duşakabinler, asma klozetler ve çift lavabolu tezgâhlar."
+    },
+    {
+      "id": "roof",
+      "title": "Çatı terası",
+      "text": "Cam korkuluklu geniş teras, açık gökyüzü ve çevre manzarası."
+    },
+    {
+      "id": "basement",
+      "title": "Bodrum kat",
+      "text": "Geniş, aydınlık ve ihtiyaca göre düzenlenebilen alanlar."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Şömine ve balıksırtı parke"
+    },
+    {
+      "id": "induction",
+      "title": "Siyah indüksiyonlu ada"
+    },
+    {
+      "id": "ceiling",
+      "title": "Lineer tavan ızgarası ve LED"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Füme cam ve ayna"
+    },
+    {
+      "id": "stairs",
+      "title": "LED basamaklar"
+    },
+    {
+      "id": "louvres",
+      "title": "Ahşap latalar"
+    },
+    {
+      "id": "window",
+      "title": "Siyah çerçeve, zeytinlik manzarası"
+    },
+    {
+      "id": "dressing",
+      "title": "Aydınlatmalı cam dolaplar"
+    }
+  ]
 }

@@ -24,7 +24,10 @@
         "Vestiaire à l’entrée",
         "Cuisine ouverte sur le séjour",
         "Mur TV positionné en fonction de la course du soleil",
-        "Vide en double hauteur, pour la lumière et l’espace"
+        "Vide en double hauteur, pour la lumière et l’espace",
+        "Cheminée dans le séjour",
+        "Plaque à induction noire et lave-vaisselle intégré",
+        "Ascenseur desservant les étages"
       ]
     },
     {
@@ -71,7 +74,7 @@
   "spec_note": "Un dossier réunissant le descriptif technique et les informations sur les matériaux, marques utilisées comprises, est disponible sur demande.",
   "topic_specs": "Descriptif technique et matériaux",
   "faq_q": "Que comprend chaque villa ?",
-  "faq_a": "Chacune des dix villas s’organise sur quatre niveaux : un sous-sol modulable pour le rangement ou les loisirs ; un rez-de-chaussée avec vestiaire d’entrée, cuisine ouverte sur le séjour et vide en double hauteur, qui s’ouvre sur la terrasse et la piscine à débordement ; un étage avec une chambre principale et son dressing, ainsi que d’autres chambres ; et un grand toit-terrasse vitré. Les lames en bois des balcons, les volets roulants automatiques commandés par interrupteur ou télécommande, la porte de garage télécommandée et le stationnement privatif renforcent l’intimité. Chaque villa dispose de ses propres raccordements à l’électricité, à l’eau, au gaz naturel et aux infrastructures, sans aucune facture partagée avec les voisins. Un descriptif technique est disponible sur demande.",
+  "faq_a": "Chacune des dix villas s’organise sur quatre niveaux : un sous-sol modulable pour le rangement ou les loisirs ; un rez-de-chaussée avec vestiaire d’entrée, cuisine ouverte sur le séjour et vide en double hauteur, qui s’ouvre sur la terrasse et la piscine à débordement ; un étage avec une chambre principale et son dressing, ainsi que d’autres chambres ; et un grand toit-terrasse vitré. Les lames en bois des balcons, les volets roulants automatiques commandés par interrupteur ou télécommande, la porte de garage télécommandée et le stationnement privatif renforcent l’intimité. Chaque villa dispose de ses propres raccordements à l’électricité, à l’eau, au gaz naturel et aux infrastructures, sans aucune facture partagée avec les voisins. Le séjour dispose d’une cheminée, la cuisine d’une plaque à induction noire et d’un lave-vaisselle intégré, et un ascenseur dessert les étages. Un descriptif technique est disponible sur demande.",
   "gallery_categories": {
     "exterior": "Extérieur",
     "pool": "Piscine et jardin",
@@ -94,5 +97,100 @@
   "light_text": "À la tombée de la nuit, l’architecture se révèle : lumière chaude, ombres profondes et verre rendent lisible le jeu des volumes.",
   "render_label": "Visualisation",
   "placeholder_label": "Visuel bientôt disponible",
-  "light_placeholder": "Visualisation de nuit bientôt disponible"
+  "light_placeholder": "Visualisation de nuit bientôt disponible",
+  "tour_eyebrow": "Pièce par pièce",
+  "tour_h2": "Visitez la villa de l’intérieur",
+  "tour_intro": "Les photos de chaque espace montrent la conception et les matériaux communs aux dix villas. Touchez une pièce pour ouvrir toutes ses photos en plein écran.",
+  "tour_photos": "{n} photos",
+  "details_eyebrow": "De près",
+  "details_h2": "Matériaux et finitions",
+  "olive_eyebrow": "La vue",
+  "olive_h2": "De la fenêtre aux oliveraies",
+  "olive_text": "De grandes fenêtres à cadre noir s’ouvrent sur les oliveraies et les champs alentour, et laissent entrer la lumière toute la journée.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Entrée et hall",
+      "text": "Porte d’entrée en verre dépoli, rangements intégrés et un accueil serein."
+    },
+    {
+      "id": "living",
+      "title": "Séjour",
+      "text": "Parquet à bâtons rompus, cheminée, mur TV et détails linéaires au plafond avec LED chaudes."
+    },
+    {
+      "id": "kitchen",
+      "title": "Cuisine",
+      "text": "Îlot central avec plaque à induction noire, lave-vaisselle intégré et ouverture sur le séjour."
+    },
+    {
+      "id": "stairs",
+      "title": "Escalier",
+      "text": "Marches éclairées par LED et garde-corps en verre."
+    },
+    {
+      "id": "gallery",
+      "title": "Mezzanine et vide",
+      "text": "Un vide double hauteur et de hautes fenêtres diffusent la lumière sur deux niveaux."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Chambres",
+      "text": "Parquet, fenêtres à cadre noir et vue sur les oliveraies."
+    },
+    {
+      "id": "dressing",
+      "title": "Dressing",
+      "text": "Armoires vitrées éclairées, portes miroir et verre fumé."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Salles de bains",
+      "text": "Douches à cadre noir, WC suspendus et doubles vasques."
+    },
+    {
+      "id": "roof",
+      "title": "Toit-terrasse",
+      "text": "Vaste terrasse à garde-corps vitré, ciel ouvert et vue dégagée."
+    },
+    {
+      "id": "basement",
+      "title": "Sous-sol",
+      "text": "Des espaces vastes et lumineux, à aménager selon vos besoins."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Cheminée et parquet à bâtons rompus"
+    },
+    {
+      "id": "induction",
+      "title": "Îlot à induction noire"
+    },
+    {
+      "id": "ceiling",
+      "title": "Grille linéaire et LED au plafond"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Verre fumé et miroir"
+    },
+    {
+      "id": "stairs",
+      "title": "Marches éclairées"
+    },
+    {
+      "id": "louvres",
+      "title": "Lames de bois"
+    },
+    {
+      "id": "window",
+      "title": "Cadres noirs, vue sur les oliviers"
+    },
+    {
+      "id": "dressing",
+      "title": "Armoires vitrées éclairées"
+    }
+  ]
 }

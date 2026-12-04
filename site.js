@@ -60,6 +60,8 @@ const viewer = document.getElementById('viewer');
 const viewerImg = document.getElementById('viewer-img');
 const viewerCaption = document.getElementById('viewer-caption');
 let viewerList = [];
+const roomSetsEl = document.getElementById('room-sets');
+const roomSets = roomSetsEl ? JSON.parse(roomSetsEl.textContent) : {};
 let viewerIndex = 0;
 function viewerShow(index) {
   viewerIndex = (index + viewerList.length) % viewerList.length;
@@ -84,8 +86,11 @@ document.addEventListener('click', event => {
     if (frame.dataset.swiped) { delete frame.dataset.swiped; return; }
     viewerList = images;
     viewerShow(active);
+  } else if (img.dataset.set) {
+    viewerList = roomSets[img.dataset.set];
+    viewerShow(0);
   } else {
-    const group = [...(img.closest('section') || document).querySelectorAll('img[data-zoom]')];
+    const group = [...(img.closest('section') || document).querySelectorAll('img[data-zoom]:not([data-set])')];
     viewerList = group.map(el => ({ full: el.dataset.zoom, alt: el.alt }));
     viewerShow(group.indexOf(img));
   }

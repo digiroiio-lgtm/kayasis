@@ -45,6 +45,14 @@
   "entrance_gate": "Brama wjazdowa willi z szyldem Kayasis",
   "pool_garden": "Przeszklona elewacja otwarta na ogród i basen",
   "bedroom_olive_view": "Nowoczesna sypialnia z drewnianą podłogą i widokiem na gaje oliwne",
-  "distance_map": "Widok z lotu ptaka z przybliżonymi odległościami w linii prostej od willi Kayasis"
+  "distance_map": "Widok z lotu ptaka z przybliżonymi odległościami w linii prostej od willi Kayasis",
+  "detail_fireplace": "Zbliżenie kominka i parkietu w jodełkę",
+  "detail_induction": "Zbliżenie wyspy kuchennej z czarną płytą indukcyjną",
+  "detail_ceiling": "Zbliżenie liniowej kratki sufitowej i ciepłej taśmy LED",
+  "detail_wardrobe": "Zbliżenie drzwi szafy z przydymionego szkła i lustra",
+  "detail_stairs": "Zbliżenie podświetlanych stopni i szklanej balustrady",
+  "detail_louvres": "Zbliżenie drewnianych lameli i okładziny kamiennej elewacji",
+  "detail_window": "Widok na gaje oliwne przez okno w czarnej ramie",
+  "detail_dressing": "Zbliżenie podświetlanych szklanych szaf"
  }
 }

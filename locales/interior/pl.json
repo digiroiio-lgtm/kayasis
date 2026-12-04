@@ -24,7 +24,10 @@
         "Garderoba przy wejściu",
         "Kuchnia otwarta na salon",
         "Ściana TV usytuowana z uwzględnieniem położenia słońca",
-        "Przestrzeń o podwójnej wysokości, która wnosi światło i oddech"
+        "Przestrzeń o podwójnej wysokości, która wnosi światło i oddech",
+        "Kominek w salonie",
+        "Czarna płyta indukcyjna i zabudowana zmywarka",
+        "Winda między kondygnacjami"
       ]
     },
     {
@@ -71,7 +74,7 @@
   "spec_note": "Na życzenie udostępniamy specyfikację techniczną wraz z informacjami o materiałach, w tym o zastosowanych markach.",
   "topic_specs": "Specyfikacja techniczna i materiały",
   "faq_q": "Co obejmuje każda willa?",
-  "faq_a": "Każda z dziesięciu willi rozplanowana jest na czterech poziomach: elastyczny poziom podziemny na rzeczy lub hobby; parter z garderobą przy wejściu, kuchnią otwartą na salon i przestrzenią o podwójnej wysokości, otwierający się na taras i basen infinity; piętro z główną sypialnią z garderobą oraz kolejnymi sypialniami; a także duży, przeszklony taras na dachu. Drewniane lamele na balkonach, automatyczne rolety zewnętrzne sterowane przełącznikiem lub pilotem, brama garażowa sterowana pilotem i prywatny parking zapewniają więcej prywatności. Każda willa ma własne przyłącza prądu, wody, gazu ziemnego i infrastruktury, bez wspólnych rachunków z sąsiadami. Specyfikacja techniczna jest dostępna na życzenie.",
+  "faq_a": "Każda z dziesięciu willi rozplanowana jest na czterech poziomach: elastyczny poziom podziemny na rzeczy lub hobby; parter z garderobą przy wejściu, kuchnią otwartą na salon i przestrzenią o podwójnej wysokości, otwierający się na taras i basen infinity; piętro z główną sypialnią z garderobą oraz kolejnymi sypialniami; a także duży, przeszklony taras na dachu. Drewniane lamele na balkonach, automatyczne rolety zewnętrzne sterowane przełącznikiem lub pilotem, brama garażowa sterowana pilotem i prywatny parking zapewniają więcej prywatności. Każda willa ma własne przyłącza prądu, wody, gazu ziemnego i infrastruktury, bez wspólnych rachunków z sąsiadami. W salonie znajduje się kominek, w kuchni czarna płyta indukcyjna i zabudowana zmywarka, a między kondygnacjami kursuje winda. Specyfikacja techniczna jest dostępna na życzenie.",
   "gallery_categories": {
     "exterior": "Na zewnątrz",
     "pool": "Basen i ogród",
@@ -94,5 +97,100 @@
   "light_text": "Po zmroku architektura w pełni się ujawnia: ciepłe światło, głęboki cień i szkło wyraźnie podkreślają grę brył.",
   "render_label": "Wizualizacja",
   "placeholder_label": "Zdjęcie wkrótce",
-  "light_placeholder": "Nocna wizualizacja wkrótce"
+  "light_placeholder": "Nocna wizualizacja wkrótce",
+  "tour_eyebrow": "Pokój po pokoju",
+  "tour_h2": "Zwiedź willę od środka",
+  "tour_intro": "Zdjęcia każdej przestrzeni pokazują projekt i materiały wspólne dla wszystkich dziesięciu willi. Dotknij pomieszczenia, aby otworzyć wszystkie zdjęcia na pełnym ekranie.",
+  "tour_photos": "{n} zdjęć",
+  "details_eyebrow": "Z bliska",
+  "details_h2": "Materiały i wykończenie",
+  "olive_eyebrow": "Widok",
+  "olive_h2": "Z okna na gaje oliwne",
+  "olive_text": "Duże okna w czarnych ramach wychodzą na okoliczne gaje oliwne i zielone pola, wpuszczając światło dzienne przez cały dzień.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Wejście i hol",
+      "text": "Drzwi z matowego szkła, zabudowa i spokojne wejście."
+    },
+    {
+      "id": "living",
+      "title": "Salon",
+      "text": "Parkiet w jodełkę, kominek, ściana TV i liniowe detale sufitu z ciepłym LED."
+    },
+    {
+      "id": "kitchen",
+      "title": "Kuchnia",
+      "text": "Wyspa z czarną płytą indukcyjną, zabudowana zmywarka i otwarcie na salon."
+    },
+    {
+      "id": "stairs",
+      "title": "Schody",
+      "text": "Podświetlane stopnie i szklane balustrady."
+    },
+    {
+      "id": "gallery",
+      "title": "Antresola",
+      "text": "Przestrzeń o podwójnej wysokości i wysokie okna niosą światło na dwa poziomy."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Sypialnie",
+      "text": "Drewniane podłogi, okna w czarnych ramach i widok na gaje oliwne."
+    },
+    {
+      "id": "dressing",
+      "title": "Garderoba",
+      "text": "Podświetlane szklane szafy z drzwiami lustrzanymi i przydymionymi."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Łazienki",
+      "text": "Prysznice w czarnych ramach, podwieszane toalety i podwójne umywalki."
+    },
+    {
+      "id": "roof",
+      "title": "Taras na dachu",
+      "text": "Szeroki taras ze szklaną balustradą, otwarte niebo i widok dookoła."
+    },
+    {
+      "id": "basement",
+      "title": "Piwnica",
+      "text": "Przestronne, jasne pomieszczenia do dowolnej aranżacji."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Kominek i parkiet w jodełkę"
+    },
+    {
+      "id": "induction",
+      "title": "Wyspa z czarną płytą indukcyjną"
+    },
+    {
+      "id": "ceiling",
+      "title": "Liniowa kratka i LED w suficie"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Przydymione szkło i lustro"
+    },
+    {
+      "id": "stairs",
+      "title": "Podświetlane stopnie"
+    },
+    {
+      "id": "louvres",
+      "title": "Drewniane lamele"
+    },
+    {
+      "id": "window",
+      "title": "Czarne ramy, widok na oliwki"
+    },
+    {
+      "id": "dressing",
+      "title": "Podświetlane szklane szafy"
+    }
+  ]
 }

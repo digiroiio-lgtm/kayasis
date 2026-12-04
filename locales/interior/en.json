@@ -24,7 +24,10 @@
         "Cloakroom at the entrance",
         "Kitchen open to the living area",
         "TV wall placed with the sun’s position in mind",
-        "Double-height gallery void for light and space"
+        "Double-height gallery void for light and space",
+        "Fireplace in the living area",
+        "Black induction hob and integrated dishwasher",
+        "Lift between floors"
       ]
     },
     {
@@ -71,7 +74,7 @@
   "spec_note": "A technical specification and materials information pack, including the brands used, is available on request.",
   "topic_specs": "Technical specification and materials",
   "faq_q": "What does each villa include?",
-  "faq_a": "Each of the ten villas is planned over four levels: a flexible basement for storage or hobbies; a ground floor with an entrance cloakroom, a kitchen open to the living area and a double-height gallery void, opening onto the terrace and infinity pool; an upper floor with a master bedroom with walk-in dressing room and further bedrooms; and a large glass-enclosed roof terrace. Timber screens on the balconies, automatic shutters operated by switch or remote control, a remote-controlled garage door and private parking add privacy. Every villa has its own electricity, water, natural gas and infrastructure connections, with no shared bills with neighbours. A technical specification is available on request.",
+  "faq_a": "Each of the ten villas is planned over four levels: a flexible basement for storage or hobbies; a ground floor with an entrance cloakroom, a kitchen open to the living area and a double-height gallery void, opening onto the terrace and infinity pool; an upper floor with a master bedroom with walk-in dressing room and further bedrooms; and a large glass-enclosed roof terrace. Timber screens on the balconies, automatic shutters operated by switch or remote control, a remote-controlled garage door and private parking add privacy. Every villa has its own electricity, water, natural gas and infrastructure connections, with no shared bills with neighbours. There is a fireplace in the living area, a black induction hob and integrated dishwasher in the kitchen, and a lift between floors. A technical specification is available on request.",
   "gallery_categories": {
     "exterior": "Exterior",
     "pool": "Pool and garden",
@@ -94,5 +97,100 @@
   "light_text": "After dark, the architecture comes into its own: warm light, deep shadow and glass make the play of volumes clearly legible.",
   "render_label": "Visualisation",
   "placeholder_label": "Visual coming soon",
-  "light_placeholder": "Night visualisation coming soon"
+  "light_placeholder": "Night visualisation coming soon",
+  "tour_eyebrow": "Room by room",
+  "tour_h2": "Walk through the villa",
+  "tour_intro": "The photos of each space show the design and materials shared by all ten villas. Tap a room to open all its photos full screen.",
+  "tour_photos": "{n} photos",
+  "details_eyebrow": "Up close",
+  "details_h2": "Materials and craftsmanship",
+  "olive_eyebrow": "The view",
+  "olive_h2": "From the window to the olive groves",
+  "olive_text": "Large black-framed windows look out over the surrounding olive groves and open green fields, letting daylight in all day.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Entrance and hall",
+      "text": "Frosted-glass front door, built-in storage and a calm welcome."
+    },
+    {
+      "id": "living",
+      "title": "Living area",
+      "text": "Herringbone parquet, fireplace, TV wall and linear ceiling details with warm LED light."
+    },
+    {
+      "id": "kitchen",
+      "title": "Kitchen",
+      "text": "Central island with black induction hob, integrated dishwasher and an open plan to the living area."
+    },
+    {
+      "id": "stairs",
+      "title": "Staircase",
+      "text": "LED-lit steps and glass balustrades."
+    },
+    {
+      "id": "gallery",
+      "title": "Gallery void",
+      "text": "A double-height void and tall windows carry daylight across two floors."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Bedrooms",
+      "text": "Wooden floors, black-framed windows and views over the olive groves."
+    },
+    {
+      "id": "dressing",
+      "title": "Dressing room",
+      "text": "Lit glass wardrobes with mirrored and smoked-glass doors."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Bathrooms",
+      "text": "Black-framed walk-in showers, wall-hung WCs and double-basin vanities."
+    },
+    {
+      "id": "roof",
+      "title": "Roof terrace",
+      "text": "A wide terrace with glass balustrades, open sky and views around."
+    },
+    {
+      "id": "basement",
+      "title": "Basement",
+      "text": "Spacious, bright rooms to arrange as you need."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Fireplace and herringbone parquet"
+    },
+    {
+      "id": "induction",
+      "title": "Island with black induction hob"
+    },
+    {
+      "id": "ceiling",
+      "title": "Linear ceiling grille and LED"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Smoked glass and mirror"
+    },
+    {
+      "id": "stairs",
+      "title": "LED-lit steps"
+    },
+    {
+      "id": "louvres",
+      "title": "Timber screens"
+    },
+    {
+      "id": "window",
+      "title": "Black frames, olive-grove view"
+    },
+    {
+      "id": "dressing",
+      "title": "Lit glass wardrobes"
+    }
+  ]
 }
