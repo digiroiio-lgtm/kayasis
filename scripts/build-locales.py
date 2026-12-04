@@ -1005,7 +1005,7 @@ def plans_section(msg, code):
             f'<p>{escape(lab["intro"])}</p><div class="plan-grid">{figures}</div>{schedule}<p class="note">{escape(lab["note"])}</p></div>')
 
 HERO_PHOTO = "pool-06"
-SCHEMA_PHOTOS = ("pool-06", "aerial-12", "exterior-01", "living-02", "bedroom-09", "roof-01")
+SCHEMA_PHOTOS = ("pool-06", "aerial-12", "exterior-02", "living-02", "bedroom-09", "roof-01")
 
 def image_schema(msg, code, url):
     """WebPage JSON-LD listing the main project photos as ImageObjects."""
@@ -1015,7 +1015,7 @@ def image_schema(msg, code, url):
             "inLanguage": code, "primaryImageOfPage": images[0], "image": images}
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}</script>'
 
-ARCH_PHOTOS = ("exterior-01", "aerial-02")
+ARCH_PHOTOS = ("exterior-02", "aerial-02")
 LOCATION_PHOTO = "aerial-12"
 AREA_PHOTO = "aerial-09"
 
