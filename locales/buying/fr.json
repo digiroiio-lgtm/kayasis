@@ -59,6 +59,7 @@
       "h2": "Les frais d’achat d’un bien immobilier en Türkiye",
       "list": [
         "Droits de mutation du titre de propriété : 4 % du prix de vente déclaré, fixés par la loi à 2 % pour l’acheteur et 2 % pour le vendeur, les parties pouvant toutefois convenir d’une autre répartition. Le prix déclaré ne peut pas être inférieur à la valeur fiscale du bien.",
+        "Commission de vente Kayasis : 2 % du prix de vente, à la charge de l’acheteur.",
         "Assurance tremblement de terre DASK : une prime annuelle modeste, calculée selon la taille et le type de bâtiment.",
         "Rapport d’évaluation : les honoraires de l’expert, lorsqu’un rapport est requis.",
         "Frais d’interprète, de traduction et de notaire.",
@@ -94,7 +95,7 @@
   "faq_heading": "Réponses rapides",
   "faq": [
     {"q": "Un étranger peut-il acheter un bien immobilier à Antalya ?", "a": "Oui. Les ressortissants de la plupart des pays peuvent acheter un bien résidentiel en Türkiye en leur nom propre. Des restrictions peuvent s’appliquer selon la nationalité, à proximité des zones militaires ou de sécurité et selon la superficie totale détenue, et le cadastre vérifie chaque vente."},
-    {"q": "Combien coûte l’achat d’un bien immobilier en Türkiye ?", "a": "Le principal poste est le droit de mutation du titre de propriété, de 4 % du prix déclaré, fixé par la loi à 2 % pour l’acheteur et 2 % pour le vendeur. S’y ajoutent l’assurance DASK, les frais de traduction et de notaire, les honoraires d’avocat et, si nécessaire, un rapport d’évaluation. La TVA peut s’appliquer aux logements neufs, avec une exonération possible pour les acheteurs étrangers qui paient en devises étrangères."},
+    {"q": "Combien coûte l’achat d’un bien immobilier en Türkiye ?", "a": "Le principal poste est le droit de mutation du titre de propriété, de 4 % du prix déclaré, fixé par la loi à 2 % pour l’acheteur et 2 % pour le vendeur. S’y ajoutent l’assurance DASK, les frais de traduction et de notaire, les honoraires d’avocat et, si nécessaire, un rapport d’évaluation. La TVA peut s’appliquer aux logements neufs, avec une exonération possible pour les acheteurs étrangers qui paient en devises étrangères. Chez Kayasis, une commission de 2 % du prix de vente est en outre à la charge de l’acheteur."},
     {"q": "Qu’est-ce que le système de paiement sécurisé ?", "a": "À partir du 1er décembre 2026, les paiements immobiliers effectués en espèces, par virement ou par EFT passent par un système du ministère du Commerce qui conserve les fonds jusqu’à la finalisation du transfert du titre de propriété, puis les verse au vendeur."},
     {"q": "Puis-je obtenir un permis de séjour en achetant un logement à Antalya ?", "a": "Être propriétaire d’un logement évalué à au moins 200 000 USD peut appuyer une demande de permis de séjour de courte durée, renouvelable tant que vous restez propriétaire du bien. Une assurance santé est également exigée."},
     {"q": "L’achat d’une villa peut-il permettre d’obtenir la citoyenneté turque ?", "a": "Un achat d’au moins 400 000 USD, intégralement payé et conservé pendant trois ans, peut appuyer une demande de citoyenneté turque. L’éligibilité dépend de l’évaluation, du paiement et de la demande : prenez conseil auprès d’un avocat indépendant."},

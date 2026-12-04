@@ -94,7 +94,7 @@
   "status_sold": "Satıldı",
   "status_on_request": "Müsaitliği sorun",
   "enquire": "Bilgi alın →",
-  "villas_note": "Fiyatlar arsa büyüklüğü, konum ve yöne göre değişir. Güncel müsaitliği satış ekibi talep anında teyit eder.",
+  "villas_note": "Fiyatlar arsa büyüklüğü, konum ve yöne göre değişir. Güncel müsaitliği satış ekibi talep anında teyit eder. Belirtilen aralıkta sınırlı bir pazarlık payı olabilir. Satışta alıcıdan %2 komisyon alınır.",
   "delivery_eyebrow": "İnşaat ve teslim",
   "delivery_heading": "İnşaat durumu ve teslim",
   "construction_stage": "İnşaat aşaması",
@@ -260,5 +260,6 @@
   "sl_note": "Kuş uçuşu, yaklaşık değerlerdir; yol mesafesi daha uzundur. Görsele tıklayarak dört haritayı büyütebilirsiniz.",
   "sl_ataturk": "Döşemealtı Atatürk Caddesi",
   "sl_municipality": "Döşemealtı Belediyesi",
-  "sl_orfe": "Orfe Tatil Köyü"
+  "sl_orfe": "Orfe Tatil Köyü",
+  "price_terms": "Belirtilen aralıkta sınırlı bir pazarlık payı olabilir. Satışta alıcıdan %2 komisyon alınır."
 }

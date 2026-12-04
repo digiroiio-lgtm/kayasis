@@ -23,70 +23,70 @@
       "no": 1,
       "type": "a",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 2,
       "type": "a",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 3,
       "type": "a",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 4,
       "type": "a",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 5,
       "type": "a",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 6,
       "type": "b",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 7,
       "type": "b",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 8,
       "type": "b",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 9,
       "type": "b",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     },
     {
       "no": 10,
       "type": "b",
       "plot_m2": null,
-      "status": "on_request",
+      "status": "available",
       "price_eur": null
     }
   ],
@@ -264,7 +264,9 @@
     "contact_name": null,
     "phone": null,
     "whatsapp": "+90 532 577 88 74",
-    "languages": []
+    "languages": [],
+    "price_terms": "Fiyat talep üzerine; sitedeki aralıkta sınırlı pazarlık; alıcıdan %2 komisyon (kullanıcı teyidi 2026-12-04)",
+    "price_on_request": true
   },
   "neighborhood_gallery": {
     "_how": "Çevre şeridi. photo = locales/photos.json slug'ı. Kayasis'in kendi drone görselleri; lisanslı çevre fotoğrafı eklenirse place (konum rehberi anahtarı) ve credit (düz metin) verilebilir.",

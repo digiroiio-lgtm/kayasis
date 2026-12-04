@@ -94,7 +94,7 @@
   "status_sold": "Vendue",
   "status_on_request": "Disponibilité sur demande",
   "enquire": "Se renseigner →",
-  "villas_note": "Les prix varient selon la taille du terrain, l'emplacement et l'orientation. La disponibilité est confirmée par l'équipe commerciale lors de votre demande.",
+  "villas_note": "Les prix varient selon la taille du terrain, l'emplacement et l'orientation. La disponibilité est confirmée par l'équipe commerciale lors de votre demande. Une légère marge de négociation est possible dans la fourchette indiquée. Une commission de 2 % est à la charge de l’acheteur lors de la vente.",
   "delivery_eyebrow": "Construction et livraison",
   "delivery_heading": "Avancement des travaux et livraison",
   "construction_stage": "Avancement des travaux",
@@ -260,5 +260,6 @@
   "sl_note": "À vol d’oiseau, valeurs approximatives ; par la route, les distances sont plus longues. Touchez l’image pour agrandir les quatre cartes.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Mairie de Döşemealtı",
-  "sl_orfe": "Village de vacances Orfe"
+  "sl_orfe": "Village de vacances Orfe",
+  "price_terms": "Une légère marge de négociation est possible dans la fourchette indiquée. Une commission de 2 % est à la charge de l’acheteur lors de la vente."
 }

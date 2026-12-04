@@ -94,7 +94,7 @@
   "status_sold": "Sold",
   "status_on_request": "Ask for availability",
   "enquire": "Enquire →",
-  "villas_note": "Prices vary with plot size, position and orientation. Availability is confirmed by the sales team at the time of your enquiry.",
+  "villas_note": "Prices vary with plot size, position and orientation. Availability is confirmed by the sales team at the time of your enquiry. Limited room for negotiation within the stated range. A 2% commission is payable by the buyer on sale.",
   "delivery_eyebrow": "Construction and handover",
   "delivery_heading": "Construction status and handover",
   "construction_stage": "Construction stage",
@@ -260,5 +260,6 @@
   "sl_note": "Straight-line, approximate figures; distances by road are longer. Tap the image to enlarge all four maps.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Döşemealtı Town Hall",
-  "sl_orfe": "Orfe Holiday Village"
+  "sl_orfe": "Orfe Holiday Village",
+  "price_terms": "Limited room for negotiation within the stated range. A 2% commission is payable by the buyer on sale."
 }
