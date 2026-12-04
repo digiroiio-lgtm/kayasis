@@ -38,6 +38,11 @@ if (used.length > 1) {
     images = category ? galleryData.photos.filter(photo => photo.category === category) : galleryData.photos;
     showImage(0);
     tabs.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === (category || ''))));
+    // Desktop: keep tabs, photo and controls on one screen.
+    const controls = document.querySelector('.gallery .controls');
+    if (innerWidth > 700 && (controls.getBoundingClientRect().bottom > innerHeight || tabs.getBoundingClientRect().top < 0)) {
+      tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
   const all = document.createElement('button');
   all.type = 'button'; all.dataset.category = ''; all.textContent = copy.gallery; all.setAttribute('aria-pressed', 'true');
