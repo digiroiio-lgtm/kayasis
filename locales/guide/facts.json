@@ -145,5 +145,31 @@
     "Tahtakale Spot / Migros Yeşilbayır, Flora Park: doğrulanamadı",
     "Antalya Otogarı'ndan tramvay bağlantısı: genel bilgi, kaynakla teyit edilmeli",
     "Askerî/güvenlik bölgesi kontrolünün güncel işleyişi ve yabancılar için toplam alan sınırının (2,5 ha / 30 ha) güncel değeri: kaynaklar çelişkili, sayfada yalnızca 'kısıtlamalar uygulanabilir' denildi"
+  ],
+  "image_credits": [
+    {
+      "slug": "loc-coast",
+      "source": "https://unsplash.com/photos/MdshtB1VOj8",
+      "photographer": "Gidza",
+      "license": "Unsplash License (ücretsiz, ticari kullanım serbest; atıf zorunlu değil)",
+      "checked": "2026-12-04",
+      "note": "Sitede link/atıf gösterilmez"
+    },
+    {
+      "slug": "loc-education",
+      "source": "https://unsplash.com/photos/HNjWq8WPyoY",
+      "photographer": "Yen Vu",
+      "license": "Unsplash License (ücretsiz, ticari kullanım serbest; atıf zorunlu değil)",
+      "checked": "2026-12-04",
+      "note": "Sitede link/atıf gösterilmez"
+    },
+    {
+      "slug": "loc-health",
+      "source": "https://unsplash.com/photos/Pk-KuizxQv8",
+      "photographer": "Tasha Kostyuk",
+      "license": "Unsplash License (ücretsiz, ticari kullanım serbest; atıf zorunlu değil)",
+      "checked": "2026-12-04",
+      "note": "Sitede link/atıf gösterilmez"
+    }
   ]
 }
