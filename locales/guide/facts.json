@@ -129,6 +129,14 @@
       "status": "operational",
       "source": "https://www.muhasebenews.com/?p=143849",
       "verified": "2026-11-28"
+    },
+    {
+      "id": "straight_line_distances",
+      "value": "Kuş uçuşu: D650 2,9 · Antalya Bilim Üniversitesi 5,0 · Döşemealtı Atatürk Caddesi 5,5 · Döşemealtı Belediyesi 5,6 · Orfe Tatil Köyü 7,0 · Konyaaltı Sahili 16,4 · Antalya Havalimanı 17,4 km",
+      "status": "operational",
+      "source": "Proje sahibinin mesafe görselleri (villa_mesafe_1..4); villalardan ölçüldüğü kullanıcıca teyit edildi",
+      "source_note": "Yalnızca kuş uçuşu; yol mesafesi değil. Sitede kaynak linki yok.",
+      "verified": "2026-12-04"
     }
   ],
   "not_published_unverified": [

@@ -7,6 +7,8 @@ Kaynak: locales/photos.json + photos-src/ (orijinaller, yayına gitmez).
 Bir kayıtta "from" + "crop" varsa, o kaynak görselden [sol, üst, sağ, alt] kırpılarak
 detay görseli üretilir. Yalnızca kaynağı veya ayarı değişen görseller yeniden işlenir.
 
+Ayrıca paylaşım görseli images/og-kayasis.jpg (1200×630) OG_PHOTO'dan üretilir.
+
 Kullanım: python3 scripts/optimize-images.py [--force]
 """
 import hashlib
@@ -23,6 +25,8 @@ MANIFEST = os.path.join(ROOT, "locales", "photos.json")
 CACHE = os.path.join(SRC, ".optimize-cache.json")
 WIDTHS = (640, 1024)
 QUALITY = 84
+OG_PHOTO = "pool-06"  # build-locales.py HERO_PHOTO ile aynı
+OG_SIZE = (1200, 630)
 
 
 def load_manifest():
@@ -74,6 +78,14 @@ def main():
         save(im, outs[-1])
         cache[p["slug"]] = key
         report.append((p["slug"], *[os.path.getsize(o) // 1024 for o in outs]))
+    og = os.path.join(OUT, "og-kayasis.jpg")
+    im, src_path = source_image(by_slug[OG_PHOTO], by_slug)
+    with open(src_path, "rb") as f:
+        key = hashlib.sha1(f.read() + json.dumps(["og", OG_SIZE]).encode()).hexdigest()
+    if force or cache.get("_og") != key or not os.path.exists(og):
+        ImageOps.fit(im, OG_SIZE, Image.LANCZOS, centering=(0.5, 0.55)).save(og, "JPEG", quality=86, optimize=True, progressive=True)
+        cache["_og"] = key
+        report.append(("og-kayasis", os.path.getsize(og) // 1024))
     with open(CACHE, "w", encoding="utf-8") as f:
         json.dump(cache, f, indent=0, sort_keys=True)
     if changed:

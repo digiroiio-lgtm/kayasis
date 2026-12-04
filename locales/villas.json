@@ -222,7 +222,42 @@
         "minutes": null,
         "measured_from": null
       }
-    ]
+    ],
+    "straight_line": {
+      "_how": "Kuş uçuşu mesafeler; villalardan ölçüldü (kullanıcı teyidi 2026-12). Görsel: map-01..04. Yol mesafesi tablosu (destinations) ayrıdır.",
+      "measured_from": "project",
+      "method": "straight_line",
+      "items": [
+        {
+          "label": "place_d650",
+          "km": 2.9
+        },
+        {
+          "label": "place_bilim_university",
+          "km": 5.0
+        },
+        {
+          "label": "sl_ataturk",
+          "km": 5.5
+        },
+        {
+          "label": "sl_municipality",
+          "km": 5.6
+        },
+        {
+          "label": "sl_orfe",
+          "km": 7.0
+        },
+        {
+          "label": "place_konyaalti",
+          "km": 16.4
+        },
+        {
+          "label": "place_airport",
+          "km": 17.4
+        }
+      ]
+    }
   },
   "sales": {
     "agency": null,
@@ -232,8 +267,24 @@
     "languages": []
   },
   "neighborhood_gallery": {
-    "_how": "Çevre galerisi en az 3 fotoğraf eklenince sitede görünür. Her kayıt: photo = images/ klasöründeki dosya adı kökü (images/<photo>-640.webp ve -1600.webp), place = konum rehberindeki yer anahtarı (konyaalti, kaleici, termessos...), credit = isteğe bağlı fotoğraf sahibi (düz metin, link değil). Yalnızca kullanma hakkınız olan fotoğrafları ekleyin.",
-    "photos": []
+    "_how": "Çevre şeridi. photo = locales/photos.json slug'ı. Kayasis'in kendi drone görselleri; lisanslı çevre fotoğrafı eklenirse place (konum rehberi anahtarı) ve credit (düz metin) verilebilir.",
+    "photos": [
+      {
+        "photo": "aerial-01"
+      },
+      {
+        "photo": "aerial-08"
+      },
+      {
+        "photo": "aerial-15"
+      },
+      {
+        "photo": "aerial-04"
+      },
+      {
+        "photo": "aerial-13"
+      }
+    ]
   },
   "gallery": {
     "_how": "Galerideki fotoğraflar. photo = locales/photos.json içindeki slug (alt metin oradan gelir); category = exterior | pool | living | bedroom | bath | stairs | roof | aerial. İlk fotoğraf galeride ilk görünen. Kategori adları locales/interior/<dil>.json → gallery_categories.",
