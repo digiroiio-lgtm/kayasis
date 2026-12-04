@@ -218,16 +218,16 @@ def sales_contact(msg, code):
 WHY_CARDS = [
     # (key, own photo slug from locales/photos.json or None, icon for cards without a Kayasis photo)
     ("peace", "aerial-03", None),
-    ("edu", None, "education"),
-    ("health", None, "health"),
-    ("coast", None, "coast"),
+    ("edu", "loc-education", None),
+    ("health", "loc-health", None),
+    ("coast", "loc-coast", None),
     ("growth", "aerial-12", None),
 ]
 ICON_PATHS["coast"] = '<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/>'
 
 def why_cards(msg, code):
-    """Location advantages. Only Kayasis's own photography is used; other
-    cards show an icon until licensed photos are supplied."""
+    """Location advantages: Kayasis drone photos plus three Unsplash-licensed
+    stock photos (credits in locales/guide/facts.json → image_credits)."""
     cards = []
     for key, photo, icon_name in WHY_CARDS:
         if photo:

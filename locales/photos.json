@@ -850,6 +850,33 @@
    "alt": "detail_dressing",
    "width": 720,
    "height": 900
+  },
+  {
+   "slug": "loc-coast",
+   "src": "loc-coast.jpg",
+   "original": "unsplash.com/photos/MdshtB1VOj8 (Gidza, Unsplash License)",
+   "room": "stock",
+   "alt": "why_coast",
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "slug": "loc-education",
+   "src": "loc-education.jpg",
+   "original": "unsplash.com/photos/HNjWq8WPyoY (Yen Vu, Unsplash License)",
+   "room": "stock",
+   "alt": "why_education",
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "slug": "loc-health",
+   "src": "loc-health.jpg",
+   "original": "unsplash.com/photos/Pk-KuizxQv8 (Tasha Kostyuk, Unsplash License)",
+   "room": "stock",
+   "alt": "why_health",
+   "width": 1280,
+   "height": 1600
   }
  ]
 }
