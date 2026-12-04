@@ -21,70 +21,70 @@
   "villas": [
     {
       "no": 1,
-      "type": null,
+      "type": "a",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 2,
-      "type": null,
+      "type": "a",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 3,
-      "type": null,
+      "type": "a",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 4,
-      "type": null,
+      "type": "a",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 5,
-      "type": null,
+      "type": "a",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 6,
-      "type": null,
+      "type": "b",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 7,
-      "type": null,
+      "type": "b",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 8,
-      "type": null,
+      "type": "b",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 9,
-      "type": null,
+      "type": "b",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
     },
     {
       "no": 10,
-      "type": null,
+      "type": "b",
       "plot_m2": null,
       "status": "on_request",
       "price_eur": null
