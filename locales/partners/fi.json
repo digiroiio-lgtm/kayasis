@@ -1,0 +1,74 @@
+{
+  "page_title": "Kumppanuudet välittäjille ja kiinteistönvälitysyrityksille | Kayasis Villas, Antalya",
+  "meta_description": "Kansainväliset kiinteistönvälitysyritykset ja välittäjät, joiden asiakkaat ostavat kiinteistöjä Turkista, voivat ryhtyä Kayasis Villasin kumppaneiksi: kymmenen erillistä huvilaa Döşemealtıssa, Antalyassa.",
+  "breadcrumb_home": "Kayasis Villas",
+  "breadcrumb_page": "Kumppanuudet",
+  "eyebrow": "B2B · Välittäjäkumppanuudet",
+  "h1": "Ryhdy Kayasis Villasin kumppaniksi: yhteisvälitystä kansainvälisille välittäjille",
+  "subtitle": "Paikallinen kumppani Antalyasta ostaville asiakkaillesi.",
+  "intro": "Teemme yhteistyötä vakiintuneiden kansainvälisten kiinteistönvälitysyritysten, kiinteistökonsulttien ja itsenäisten välittäjien kanssa, joiden asiakkaat etsivät kotia Turkista. Esittele asiakkaillesi Kayasis Villas, niin me hoidamme paikallisen puolen: hanketiedot, esittelyt ja koordinoinnin paikan päällä.",
+  "cta_partner": "Ryhdy kumppaniksi",
+  "cta_buyer": "Lähetä ostajan toiveet",
+  "blocks_heading": "Mitä tarjoamme kumppaneille",
+  "blocks": [
+    {
+      "title": "Kayasis-kohteet",
+      "text": "Kymmenen erillistä huvilaa kahdella pohjaratkaisulla Döşemealtıssa, Antalyassa, suunnittelijana KAD Architects. Myyntitiimimme vahvistaa ajantasaisen saatavuuden ja hinnat pyynnöstä."
+    },
+    {
+      "title": "Ostajasuositukset ja yhteisvälitys",
+      "text": "Suosittele asiakasta tai myy yhdessä kanssamme. Palkkiosta ja vastuista sovitaan kirjallisesti jokaisen kumppanuuden osalta ennen asiakkaan esittelyä."
+    },
+    {
+      "title": "Myyntimateriaalit",
+      "text": "Hankkeen valokuvat, arkkitehtuuritiedot ja pohjapiirustukset pyynnöstä sekä kymmenellä kielellä toimiva hankkeen verkkosivusto, jonka voit jakaa asiakkaillesi."
+    },
+    {
+      "title": "Paikallinen tuki",
+      "text": "Yksityisesittelyt Antalyassa, videoesittelyt verkossa ulkomailla asuville asiakkaille ja suora yhteys myyntitiimiimme WhatsAppissa."
+    }
+  ],
+  "form_heading": "Kumppanihakemus",
+  "form_intro": "Kerro meille toimistostasi. Myyntitiimimme vastaa jokaiseen hakemukseen sähköpostitse.",
+  "f_company": "Yrityksen nimi",
+  "f_country": "Pääkonttorin maa",
+  "f_website": "Verkkosivusto",
+  "f_contact": "Yhteyshenkilö",
+  "f_email": "Työsähköposti",
+  "f_markets": "Tärkeimmät asiakasmarkkinat",
+  "f_markets_hint": "esim. Saksa, Puola, Iso-Britannia",
+  "f_focus": "Kiinteistöpainopiste",
+  "o_focus_villas": "Huvilat",
+  "o_focus_residences": "Asuinrakennukset ja huoneistot",
+  "o_focus_investment": "Sijoituskiinteistöt",
+  "f_experience": "Kokemus myynnistä Turkissa",
+  "o_exp_none": "Ei vielä",
+  "o_exp_short": "1–3 vuotta",
+  "o_exp_long": "Yli 3 vuotta",
+  "f_interest": "Kiinnostava kumppanuusmuoto",
+  "o_int_cobroker": "Yhteisvälitys",
+  "o_int_referral": "Ostajasuositus",
+  "o_int_buyer": "Ostajan toiveet",
+  "o_int_info": "Yleisiä tietoja",
+  "f_message": "Viesti tai ostajan toiveet (valinnainen)",
+  "f_submit": "Valmistele hakemus",
+  "f_help": "Lähetä valmisteltu hakemus Kayasis Villasin myyntitiimille sähköpostisovelluksellasi.",
+  "f_noscript": "Voit myös kirjoittaa meille suoraan osoitteeseen",
+  "mail_subject": "Kumppanuushakemus",
+  "footer": {
+    "col_project": "Kayasis Villas",
+    "architecture": "Arkkitehtuuri",
+    "villa_types": "Huvilatyypit",
+    "villas": "Huvilat",
+    "gallery": "Galleria",
+    "col_info": "Tietoa",
+    "location_guide": "Sijaintiopas",
+    "faq": "UKK",
+    "contact": "Yhteystiedot",
+    "architect": "Arkkitehdin hanke ↗",
+    "col_b2b": "B2B · Välittäjäkumppanuudet",
+    "b2b_text": "Teemme yhteistyötä kansainvälisten kiinteistönvälitysyritysten ja välittäjien kanssa, joiden asiakkaat ostavat kiinteistöjä Turkista.",
+    "b2b_link": "Ryhdy kumppaniksi →",
+    "back_to_top": "Takaisin ylös"
+  }
+}

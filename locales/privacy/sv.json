@@ -1,0 +1,239 @@
+{
+ "slug": "integritetspolicy",
+ "page_title": "Integritetspolicy | Kayasis Villas",
+ "meta_description": "Hur Kayasis Villas hanterar personuppgifter på sin webbplats: vad vi samlar in, varför, vem som tar emot uppgifterna, hur länge vi sparar dem, hur vi skyddar dem och dina rättigheter enligt KVKK/GDPR.",
+ "breadcrumb_home": "Startsida",
+ "breadcrumb_page": "Integritet",
+ "eyebrow": "Personuppgifter",
+ "h1": "Integritetspolicy",
+ "intro": "Denna information förklarar hur personuppgifter som samlas in via kayasisvillas.com behandlas enligt Turkiets lag nr 6698 om skydd av personuppgifter (KVKK) och, i tillämpliga fall, EU:s dataskyddsförordning (GDPR).",
+ "footer_link": "Integritet",
+ "form_link": "Integritetspolicy",
+ "updated_label": "Senast uppdaterad",
+ "sections": [
+  {
+   "id": "sorumlu",
+   "h2": "1. Personuppgiftsansvarig",
+   "paragraphs": [
+    "Personuppgiftsansvariga för dina personuppgifter är villornas ägare, Yiğit Kadıoğlu och medlemmar av familjerna Kadıoğlu och Akalın (postadress: Altınkale Mah., Döşemealtı / Antalya), i denna information kallade ”Kayasis Villas” eller ”vi”.",
+    "Kontakt: sales@kayasisvillas.com"
+   ]
+  },
+  {
+   "id": "veriler",
+   "h2": "2. Personuppgifter vi samlar in och hur",
+   "paragraphs": [
+    "Vi behandlar endast det du anger i våra formulär eller skickar till oss via e-post eller WhatsApp, samt de serverloggar som behövs för att driva webbplatsen. Uppgifterna samlas in elektroniskt: direkt från dig via formulär och meddelanden, och automatiskt som serverloggar när du besöker webbplatsen."
+   ],
+   "table": {
+    "head": [
+     "Kanal",
+     "Uppgifter som samlas in"
+    ],
+    "rows": [
+     [
+      "Förfrågningsformulär",
+      "Namn, e-post, telefon, villatyp och villanummer du är intresserad av, ämne, ditt meddelande, sidans språk"
+     ],
+     [
+      "Partnerformulär",
+      "Namn, företag, e-post, telefon, land, webbplats, marknader, erfarenhet, intresseområde, ditt meddelande"
+     ],
+     [
+      "E-post och WhatsApp",
+      "Kontaktuppgifter och meddelandeinnehåll som du delar med oss"
+     ],
+     [
+      "Serverloggar",
+      "IP-adress, information om webbläsare och enhet, besökt sida och tidpunkt"
+     ]
+    ]
+   },
+   "after": [
+    "Våra formulär efterfrågar inga särskilda kategorier av uppgifter, såsom identitetsnummer eller hälsouppgifter; dela dem därför inte. Om du köper begärs de dokument som behövs för lagfarten och de rättsliga formaliteterna in separat och används endast för det ändamålet."
+   ]
+  },
+  {
+   "id": "amaclar",
+   "h2": "3. Ändamål och rättslig grund",
+   "table": {
+    "head": [
+     "Ändamål",
+     "Rättslig grund"
+    ],
+    "rows": [
+     [
+      "Besvara din förfrågan: priser, tillgänglighet, planritningar, visningstider",
+      "Åtgärder innan ett avtal ingås (artikel 5.2 c KVKK; artikel 6.1 b GDPR)"
+     ],
+     [
+      "Genomföra försäljningsprocessen och hålla kontakten med dig",
+      "Ingående och fullgörande av avtal (artikel 5.2 c KVKK; artikel 6.1 b GDPR)"
+     ],
+     [
+      "Bedöma partneransökningar",
+      "Ingående av avtal (artikel 5.2 c KVKK; artikel 6.1 b GDPR)"
+     ],
+     [
+      "Rättsliga förpliktelser: skatt, lagfart, räkenskapsböcker och register för att motverka penningtvätt",
+      "Föreskrivs i lag och rättslig förpliktelse (artikel 5.2 a och ç KVKK; artikel 6.1 c GDPR)"
+     ],
+     [
+      "Webbplatsens säkerhet och förebyggande av missbruk",
+      "Berättigat intresse (artikel 5.2 f KVKK; artikel 6.1 f GDPR)"
+     ],
+     [
+      "Fastställa, göra gällande eller försvara rättsliga anspråk",
+      "Fastställande, utövande eller skydd av en rättighet (artikel 5.2 e KVKK; artikel 6.1 f GDPR)"
+     ],
+     [
+      "Information om nya projekt och erbjudanden",
+      "Endast med ditt separata uttryckliga samtycke och aktiva godkännande av kommersiella meddelanden (artikel 5.1 KVKK; artikel 6.1 a GDPR; turkisk lag nr 6563)"
+     ]
+    ]
+   },
+   "after": [
+    "Samtycke till marknadsföring är aldrig ett villkor för att skicka ett formulär, och du kan när som helst återkalla det på det sätt som anges i varje meddelande eller genom att skriva till oss. Du blir inte föremål för beslut som enbart grundas på automatiserad behandling eller för profilering."
+   ]
+  },
+  {
+   "id": "aktarim",
+   "h2": "4. Mottagare och överföringar till andra länder",
+   "paragraphs": [
+    "Vi säljer aldrig dina uppgifter och delar dem aldrig för reklamändamål. De delas endast med nedanstående mottagare och endast i den mån det behövs för att tillhandahålla tjänsten."
+   ],
+   "table": {
+    "head": [
+     "Mottagare",
+     "Ändamål",
+     "Plats"
+    ],
+    "rows": [
+     [
+      "Formspree",
+      "Vidarebefordra formulärinskick till oss via e-post",
+      "USA"
+     ],
+     [
+      "Vercel",
+      "Webbhotell och serverloggar",
+      "USA / EU"
+     ],
+     [
+      "Vår e-postleverantör",
+      "Hantering av korrespondens",
+      "Turkiet eller utomlands"
+     ],
+     [
+      "WhatsApp (Meta)",
+      "Om du skriver till oss på WhatsApp",
+      "EU / USA"
+     ],
+     [
+      "Auktoriserade försäljningsrådgivare och fastighetspartner",
+      "Uppföljning av din förfrågan och försäljningsprocessen",
+      "Turkiet"
+     ],
+     [
+      "Advokater, revisorer och notarier",
+      "Försäljningstransaktioner och rättsliga förpliktelser",
+      "Turkiet"
+     ],
+     [
+      "Behöriga myndigheter",
+      "Lagfart, skatt och andra rättsliga förpliktelser",
+      "Turkiet"
+     ]
+    ]
+   },
+   "after": [
+    "Överföringar till tjänsteleverantörer utomlands grundas på de lämpliga skyddsåtgärder som anges i artikel 9 KVKK (standardavtal) eller, om sådana inte finns, på ditt uttryckliga samtycke till en enstaka överföring. Överföringar från EU/EES grundas på Europeiska kommissionens beslut om adekvat skyddsnivå (såsom ramverket för dataskydd mellan EU och USA) eller på standardavtalsklausuler (artiklarna 45–46 GDPR)."
+   ]
+  },
+  {
+   "id": "saklama",
+   "h2": "5. Lagringstider",
+   "table": {
+    "head": [
+     "Uppgifter",
+     "Tid"
+    ],
+    "rows": [
+     [
+      "Förfrågningar som inte leder till köp",
+      "2 år från den senaste korrespondensen"
+     ],
+     [
+      "Kund- och försäljningsuppgifter",
+      "10 år från försäljningen (turkisk handelslag och skattelagstiftning)"
+     ],
+     [
+      "Partneransökningar",
+      "2 år från den senaste korrespondensen"
+     ],
+     [
+      "Samtycke till marknadsföring",
+      "Tills det återkallas, därefter 1 år som bevis på samtycket"
+     ],
+     [
+      "Serverloggar",
+      "Så länge webbhotellet sparar dem av säkerhetsskäl"
+     ]
+    ]
+   },
+   "after": [
+    "När tiden har löpt ut raderas, förstörs eller anonymiseras uppgifterna; vid en tvist eller en begäran från en myndighet kan de berörda uppgifterna sparas tills ärendet är löst."
+   ]
+  },
+  {
+   "id": "guvenlik",
+   "h2": "6. Datasäkerhet",
+   "paragraphs": [
+    "Webbplatsen och formulären körs över en krypterad anslutning (HTTPS). Endast behöriga personer som behöver hantera din förfrågan har tillgång till dina uppgifter, och våra tjänsteleverantörer behandlar dem endast för att tillhandahålla sin tjänst och enligt sina egna villkor för personuppgiftsbehandling. Om vi får kännedom om en personuppgiftsincident gör vi de anmälningar som krävs enligt KVKK och GDPR."
+   ]
+  },
+  {
+   "id": "cerezler",
+   "h2": "7. Kakor",
+   "paragraphs": [
+    "Vår webbplats använder inga kakor, reklampixlar eller besöksanalys, och därför visas ingen kakbanner. Länkar till Google Maps och WhatsApp öppnar dessa tjänster först när du klickar på dem; därefter gäller respektive tjänsts integritetspolicy."
+   ]
+  },
+  {
+   "id": "cocuklar",
+   "h2": "8. Barn",
+   "paragraphs": [
+    "Vår webbplats riktar sig inte till personer under 18 år och vi samlar inte medvetet in deras uppgifter. Om sådana uppgifter har nått oss, skriv till oss så raderas de."
+   ]
+  },
+  {
+   "id": "haklar",
+   "h2": "9. Dina rättigheter och hur du utövar dem",
+   "paragraphs": [
+    "Enligt artikel 11 KVKK och artiklarna 15–22 GDPR har du rätt att:"
+   ],
+   "list": [
+    "Få veta om dina uppgifter behandlas och begära information om dem",
+    "Få veta ändamålet med behandlingen och om uppgifterna används i enlighet med det",
+    "Få veta vilka tredje parter dina uppgifter överförs till",
+    "Få ofullständiga eller felaktiga uppgifter rättade",
+    "Få dina uppgifter raderade eller förstörda",
+    "Få rättelser och raderingar meddelade till tredje parter som har tagit emot uppgifterna",
+    "Invända mot ett för dig negativt resultat som enbart följer av automatiserad analys",
+    "Kräva ersättning för skada som orsakats av olaglig behandling",
+    "(GDPR) Begränsa behandlingen, få ut dina uppgifter (dataportabilitet), invända mot behandlingen och återkalla samtycke"
+   ],
+   "after": [
+    "Du kan skicka din begäran till sales@kayasisvillas.com från den e-postadress du har använt i kontakten med oss eller skriftligen till adressen ovan. Begäranden besvaras kostnadsfritt inom högst 30 dagar; vi kan be om uppgifter för att kontrollera din identitet.",
+    "Om du inte är nöjd med vårt svar kan du lämna in ett klagomål till den turkiska dataskyddsmyndigheten (KVKK) eller, om du bor i EU, till tillsynsmyndigheten för dataskydd i ditt land."
+   ]
+  },
+  {
+   "id": "degisiklikler",
+   "h2": "10. Ändringar av denna information",
+   "paragraphs": [
+    "Vi kan uppdatera denna information när våra tjänster eller lagstiftningen ändras. Den aktuella versionen och datumet för den senaste uppdateringen visas alltid på denna sida."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+  "eyebrow": "Fire plan, én flyt",
+  "h2": "Inne i villaene: kjeller, første etasje, andre etasje og takterrasse",
+  "intro": "Hver Kayasis-villa er tegnet av KAD Architects over fire plan, med rom for mange måter å bo på. Flyten mellom rommene, måten du beveger deg gjennom huset på og privatlivet i hvert rom er gjennomtenkt i detalj for å skape et komfortabelt hjem med en varm karakter.",
+  "overview_sentence": "Hver villa er planlagt over fire plan – kjeller, første etasje, andre etasje og en glassinnkledd takterrasse – med opparbeidet hage, infinitybasseng, egen parkering og egne, uavhengige tekniske tilknytninger.",
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "Privatliv, ankomst og parkering",
+      "text": "Detaljer som skjermer hver villa fra naboene, fra balkongene til øyeblikket du kjører inn.",
+      "points": [
+        "Vertikale treskjermer på balkongene",
+        "Automatiske skodder, betjent med bryter eller fjernkontroll",
+        "Fjernstyrt automatisk garasjeport",
+        "Egen parkering for villaen",
+        "Materialer av høy kvalitet overalt"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Første etasje",
+      "text": "Et åpent, lyst oppholdsplan innrettet etter hverdagslivet.",
+      "points": [
+        "Garderobe ved inngangen",
+        "Kjøkken åpent mot stuen",
+        "TV-vegg plassert med tanke på solens posisjon",
+        "Galleri med dobbel takhøyde for lys og romfølelse",
+        "Peis i stuen",
+        "Svart induksjonstopp og integrert oppvaskmaskin",
+        "Heis mellom etasjene"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Hage og infinitybasseng",
+      "text": "Et privat uterom utformet like omsorgsfullt som interiøret.",
+      "points": [
+        "Infinitybasseng",
+        "Opparbeidet hage med et oliventre",
+        "Utendørs belegg av høy kvalitet",
+        "Stuen åpner seg direkte mot terrassen og bassenget"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Andre etasje",
+      "text": "Soverom utformet for hvile, familieliv og arbeid.",
+      "points": [
+        "Hovedsoverom med walk-in-garderobe",
+        "Flere soverom som passer for barn eller som arbeidsrom"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Takterrasse",
+      "text": "En stor, glassinnkledd terrasse øverst i villaen, klar til å brukes som et eget oppholdsrom.",
+      "points": [
+        "Glassinnkledd terrasse",
+        "Et stort, fleksibelt areal"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Kjeller",
+      "text": "Et romslig, fleksibelt plan som tilpasser seg måten du bor på.",
+      "points": [
+        "Bod",
+        "Hobbyrom",
+        "Plass du kan bruke etter behov"
+      ]
+    }
+  ],
+  "spec_cta": "Be om den tekniske spesifikasjonen",
+  "spec_note": "En teknisk spesifikasjon og materialinformasjon, inkludert merkene som er brukt, er tilgjengelig på forespørsel.",
+  "topic_specs": "Teknisk spesifikasjon og materialer",
+  "faq_q": "Hva inneholder hver villa?",
+  "faq_a": "Hver av de ti villaene er planlagt over fire plan: en fleksibel kjeller til lagring eller hobbyer; en første etasje med garderobe ved inngangen, kjøkken åpent mot stuen og et galleri med dobbel takhøyde, som åpner seg mot terrassen og infinitybassenget; en andre etasje med hovedsoverom med walk-in-garderobe og flere soverom; og en stor, glassinnkledd takterrasse. Treskjermer på balkongene, automatiske skodder betjent med bryter eller fjernkontroll, fjernstyrt garasjeport og egen parkering gir privatliv. Hver villa har egne tilknytninger for strøm, vann, naturgass og infrastruktur, uten felles regninger med naboene. Det er peis i stuen, svart induksjonstopp og integrert oppvaskmaskin på kjøkkenet og heis mellom etasjene. En teknisk spesifikasjon er tilgjengelig på forespørsel.",
+  "gallery_categories": {
+    "exterior": "Eksteriør",
+    "pool": "Basseng og hage",
+    "living": "Stue og kjøkken",
+    "bedroom": "Soverom og garderobe",
+    "bath": "Bad",
+    "stairs": "Trapp og galleri",
+    "roof": "Tak og kjeller",
+    "aerial": "Fra luften"
+  },
+  "independent_title": "Et helt uavhengig hjem",
+  "independent_text": "Hver villa har egne tekniske tilknytninger. Det er ingen felles regninger og ingen felles energiforsyning med nabovillaene.",
+  "independent_points": [
+    "Eget elektrisk anlegg",
+    "Egen vannforsyning",
+    "Egen naturgasstilknytning",
+    "Egne infrastrukturtilknytninger"
+  ],
+  "light_eyebrow": "Lys og skygge",
+  "light_text": "Etter mørkets frembrudd kommer arkitekturen virkelig til sin rett: varmt lys, dype skygger og glass gjør samspillet mellom volumene tydelig.",
+  "render_label": "Visualisering",
+  "placeholder_label": "Bilde kommer snart",
+  "light_placeholder": "Nattvisualisering kommer snart",
+  "tour_eyebrow": "Rom for rom",
+  "tour_h2": "Gå gjennom villaen",
+  "tour_intro": "Bildene av hvert rom viser designet og materialene som er felles for alle de ti villaene. Trykk på et rom for å åpne alle bildene i fullskjerm.",
+  "tour_photos": "{n} bilder",
+  "details_eyebrow": "På nært hold",
+  "details_h2": "Materialer og håndverk",
+  "olive_eyebrow": "Utsikten",
+  "olive_h2": "Fra vinduet til olivenlundene",
+  "olive_text": "Store, svarte vindusrammer vender ut mot de omkringliggende olivenlundene og åpne, grønne jorder og slipper inn dagslys hele dagen.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Inngang og hall",
+      "text": "Inngangsdør med frostet glass, innebygd oppbevaring og en rolig velkomst."
+    },
+    {
+      "id": "living",
+      "title": "Stue",
+      "text": "Fiskebeinsparkett, peis, TV-vegg og lineære takdetaljer med varmt LED-lys."
+    },
+    {
+      "id": "kitchen",
+      "title": "Kjøkken",
+      "text": "Kjøkkenøy med svart induksjonstopp, integrert oppvaskmaskin og åpen løsning mot stuen."
+    },
+    {
+      "id": "stairs",
+      "title": "Trapp",
+      "text": "LED-belyste trinn og glassrekkverk."
+    },
+    {
+      "id": "gallery",
+      "title": "Galleri",
+      "text": "Et åpent rom med dobbel takhøyde og høye vinduer fører dagslyset over to etasjer."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Soverom",
+      "text": "Tregulv, svarte vindusrammer og utsikt over olivenlundene."
+    },
+    {
+      "id": "dressing",
+      "title": "Garderoberom",
+      "text": "Belyste glassgarderober med speil- og røykglassdører."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Bad",
+      "text": "Walk-in-dusjer med svarte rammer, vegghengte toaletter og servantmøbler med to vasker."
+    },
+    {
+      "id": "roof",
+      "title": "Takterrasse",
+      "text": "En bred terrasse med glassrekkverk, åpen himmel og utsikt i alle retninger."
+    },
+    {
+      "id": "basement",
+      "title": "Kjeller",
+      "text": "Romslige, lyse rom du kan innrede etter behov."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Peis og fiskebeinsparkett"
+    },
+    {
+      "id": "induction",
+      "title": "Kjøkkenøy med svart induksjonstopp"
+    },
+    {
+      "id": "ceiling",
+      "title": "Lineær takrist og LED"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Røykglass og speil"
+    },
+    {
+      "id": "stairs",
+      "title": "LED-belyste trinn"
+    },
+    {
+      "id": "louvres",
+      "title": "Treskjermer"
+    },
+    {
+      "id": "window",
+      "title": "Svarte rammer, utsikt mot olivenlund"
+    },
+    {
+      "id": "dressing",
+      "title": "Belyste glassgarderober"
+    }
+  ],
+  "tod_text": "En dag i galleriet med dobbel takhøyde: fra mykt morgenlys til gyllen ettermiddag og varm belysning om natten.",
+  "tod_times": [
+    "Morgen",
+    "Middag",
+    "Ettermiddag",
+    "Kveld",
+    "Natt"
+  ],
+  "tod_slider": "Tid på døgnet",
+  "tod_play": "Spill av",
+  "tod_pause": "Pause"
+}

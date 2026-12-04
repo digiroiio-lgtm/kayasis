@@ -1,0 +1,239 @@
+{
+ "slug": "tietosuoja",
+ "page_title": "Tietosuojaseloste | Kayasis Villas",
+ "meta_description": "Miten Kayasis Villas käsittelee henkilötietoja verkkosivustollaan: mitä keräämme, miksi, kuka tiedot saa, kuinka kauan säilytämme niitä, miten suojaamme ne ja mitkä ovat KVKK:n ja tietosuoja-asetuksen mukaiset oikeutesi.",
+ "breadcrumb_home": "Etusivu",
+ "breadcrumb_page": "Tietosuoja",
+ "eyebrow": "Henkilötiedot",
+ "h1": "Tietosuojaseloste",
+ "intro": "Tässä selosteessa kerrotaan, miten kayasisvillas.com-sivuston kautta kerättyjä henkilötietoja käsitellään Turkin henkilötietojen suojasta annetun lain nro 6698 (KVKK) ja soveltuvin osin EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti.",
+ "footer_link": "Tietosuoja",
+ "form_link": "Tietosuojaseloste",
+ "updated_label": "Päivitetty viimeksi",
+ "sections": [
+  {
+   "id": "sorumlu",
+   "h2": "1. Rekisterinpitäjä",
+   "paragraphs": [
+    "Henkilötietojesi rekisterinpitäjiä ovat huviloiden omistajat Yiğit Kadıoğlu sekä Kadıoğlu- ja Akalın-perheiden jäsenet (postiosoite: Altınkale Mah., Döşemealtı / Antalya), joihin tässä selosteessa viitataan nimellä ”Kayasis Villas” tai ”me”.",
+    "Yhteystiedot: sales@kayasisvillas.com"
+   ]
+  },
+  {
+   "id": "veriler",
+   "h2": "2. Keräämämme henkilötiedot ja keräystapa",
+   "paragraphs": [
+    "Käsittelemme vain tietoja, jotka syötät lomakkeisiimme tai lähetät meille sähköpostitse tai WhatsAppissa, sekä sivuston ylläpitoon tarvittavia palvelinlokeja. Tiedot kerätään sähköisesti: suoraan sinulta lomakkeiden ja viestien kautta sekä automaattisesti palvelinlokeina, kun vierailet sivustolla."
+   ],
+   "table": {
+    "head": [
+     "Kanava",
+     "Kerättävät tiedot"
+    ],
+    "rows": [
+     [
+      "Yhteydenottolomake",
+      "Nimi, sähköposti, puhelinnumero, kiinnostava huvilatyyppi ja -numero, aihe, viestisi, sivun kieli"
+     ],
+     [
+      "Kumppanilomake",
+      "Nimi, yritys, sähköposti, puhelinnumero, maa, verkkosivusto, palvellut markkinat, kokemus, kiinnostuksen kohde, viestisi"
+     ],
+     [
+      "Sähköposti ja WhatsApp",
+      "Kanssamme jakamasi yhteystiedot ja viestien sisältö"
+     ],
+     [
+      "Palvelinlokit",
+      "IP-osoite, selain- ja laitetiedot, vierailtu sivu ja ajankohta"
+     ]
+    ]
+   },
+   "after": [
+    "Lomakkeissamme ei kysytä erityisiä henkilötietoryhmiä, kuten henkilötunnuksia tai terveystietoja; älä jaa niitä. Jos ostat huvilan, lainhuutoon ja oikeudellisiin muodollisuuksiin tarvittavat asiakirjat pyydetään erikseen ja niitä käytetään vain tähän tarkoitukseen."
+   ]
+  },
+  {
+   "id": "amaclar",
+   "h2": "3. Käsittelyn tarkoitukset ja oikeusperusteet",
+   "table": {
+    "head": [
+     "Tarkoitus",
+     "Oikeusperuste"
+    ],
+    "rows": [
+     [
+      "Tiedusteluusi vastaaminen: hinnat, saatavuus, pohjapiirustukset, esittelyajat",
+      "Sopimusta edeltävät toimenpiteet (KVKK:n 5 artiklan 2 kohdan c alakohta; GDPR:n 6 artiklan 1 kohdan b alakohta)"
+     ],
+     [
+      "Myyntiprosessin hoitaminen ja yhteydenpito kanssasi",
+      "Sopimuksen tekeminen ja täytäntöönpano (KVKK:n 5 artiklan 2 kohdan c alakohta; GDPR:n 6 artiklan 1 kohdan b alakohta)"
+     ],
+     [
+      "Kumppanihakemusten arviointi",
+      "Sopimuksen tekeminen (KVKK:n 5 artiklan 2 kohdan c alakohta; GDPR:n 6 artiklan 1 kohdan b alakohta)"
+     ],
+     [
+      "Lakisääteiset velvoitteet: verotus, lainhuuto, kirjanpito ja rahanpesun estämiseen liittyvät tiedot",
+      "Lain edellyttämä käsittely ja lakisääteinen velvoite (KVKK:n 5 artiklan 2 kohdan a ja ç alakohta; GDPR:n 6 artiklan 1 kohdan c alakohta)"
+     ],
+     [
+      "Verkkosivuston turvallisuus ja väärinkäytösten estäminen",
+      "Oikeutettu etu (KVKK:n 5 artiklan 2 kohdan f alakohta; GDPR:n 6 artiklan 1 kohdan f alakohta)"
+     ],
+     [
+      "Oikeusvaateiden laatiminen, esittäminen tai puolustaminen",
+      "Oikeuden perustaminen, käyttäminen tai suojaaminen (KVKK:n 5 artiklan 2 kohdan e alakohta; GDPR:n 6 artiklan 1 kohdan f alakohta)"
+     ],
+     [
+      "Tiedottaminen uusista hankkeista ja tarjouksista",
+      "Vain erillisellä nimenomaisella suostumuksellasi ja kaupallisten viestien tilauksella (KVKK:n 5 artiklan 1 kohta; GDPR:n 6 artiklan 1 kohdan a alakohta; Turkin laki nro 6563)"
+     ]
+    ]
+   },
+   "after": [
+    "Markkinointisuostumus ei ole koskaan lomakkeen lähettämisen ehto, ja voit peruuttaa sen milloin tahansa minkä tahansa viestin ohjeiden mukaisesti tai kirjoittamalla meille. Sinuun ei kohdisteta pelkästään automaattiseen käsittelyyn perustuvia päätöksiä eikä profilointia."
+   ]
+  },
+  {
+   "id": "aktarim",
+   "h2": "4. Vastaanottajat ja kansainväliset siirrot",
+   "paragraphs": [
+    "Emme koskaan myy tietojasi emmekä jaa niitä mainontaa varten. Tietoja luovutetaan vain alla mainituille vastaanottajille ja vain siinä laajuudessa kuin palvelun tarjoaminen edellyttää."
+   ],
+   "table": {
+    "head": [
+     "Vastaanottaja",
+     "Tarkoitus",
+     "Sijainti"
+    ],
+    "rows": [
+     [
+      "Formspree",
+      "Lomakkeiden välittäminen meille sähköpostitse",
+      "Yhdysvallat"
+     ],
+     [
+      "Vercel",
+      "Verkkosivuston ylläpito ja palvelinlokit",
+      "Yhdysvallat / EU"
+     ],
+     [
+      "Sähköpostipalvelumme tarjoaja",
+      "Kirjeenvaihdon hoitaminen",
+      "Turkki tai ulkomaat"
+     ],
+     [
+      "WhatsApp (Meta)",
+      "Jos lähetät meille viestin WhatsAppissa",
+      "EU / Yhdysvallat"
+     ],
+     [
+      "Valtuutetut myyntineuvojat ja kiinteistöalan kumppanit",
+      "Tiedustelusi ja myyntiprosessin jatkokäsittely",
+      "Turkki"
+     ],
+     [
+      "Asianajajat, kirjanpitäjät ja notaarit",
+      "Kauppatoimet ja lakisääteiset velvoitteet",
+      "Turkki"
+     ],
+     [
+      "Toimivaltaiset viranomaiset",
+      "Lainhuuto, verotus ja muut lakisääteiset velvoitteet",
+      "Turkki"
+     ]
+    ]
+   },
+   "after": [
+    "Siirrot ulkomaisille palveluntarjoajille perustuvat KVKK:n 9 artiklassa säädettyihin asianmukaisiin suojatoimiin (vakiosopimukset) tai, jos sellaisia ei ole käytettävissä, nimenomaiseen suostumukseesi satunnaista siirtoa varten. Siirrot EU:sta/ETA:sta perustuvat Euroopan komission tietosuojan riittävyyttä koskeviin päätöksiin (kuten EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen) tai vakiosopimuslausekkeisiin (GDPR:n 45–46 artikla)."
+   ]
+  },
+  {
+   "id": "saklama",
+   "h2": "5. Säilytysajat",
+   "table": {
+    "head": [
+     "Tiedot",
+     "Säilytysaika"
+    ],
+    "rows": [
+     [
+      "Tiedustelut, jotka eivät johda kauppaan",
+      "2 vuotta viimeisestä yhteydenpidosta"
+     ],
+     [
+      "Asiakas- ja myyntitiedot",
+      "10 vuotta kaupasta (Turkin kauppalaki ja verolainsäädäntö)"
+     ],
+     [
+      "Kumppanihakemukset",
+      "2 vuotta viimeisestä yhteydenpidosta"
+     ],
+     [
+      "Markkinointisuostumus",
+      "Peruuttamiseen asti, sen jälkeen 1 vuosi suostumuksen todisteena"
+     ],
+     [
+      "Palvelinlokit",
+      "Niin kauan kuin ylläpitopalvelun tarjoaja säilyttää niitä turvallisuussyistä"
+     ]
+    ]
+   },
+   "after": [
+    "Säilytysajan päätyttyä tiedot poistetaan, hävitetään tai anonymisoidaan; jos asiasta on riita tai viranomaispyyntö, asiaan liittyviä tietoja voidaan säilyttää, kunnes se on ratkaistu."
+   ]
+  },
+  {
+   "id": "guvenlik",
+   "h2": "6. Tietoturva",
+   "paragraphs": [
+    "Sivusto ja lomakkeet toimivat salatun yhteyden (HTTPS) kautta. Tietoihisi pääsevät käsiksi vain valtuutetut henkilöt, joiden on käsiteltävä tiedusteluasi, ja palveluntarjoajamme käsittelevät tietoja vain palvelunsa tuottamiseksi ja omien tietojenkäsittelyehtojensa mukaisesti. Jos saamme tietoomme tietoturvaloukkauksen, teemme KVKK:n ja tietosuoja-asetuksen edellyttämät ilmoitukset."
+   ]
+  },
+  {
+   "id": "cerezler",
+   "h2": "7. Evästeet",
+   "paragraphs": [
+    "Sivustomme ei käytä evästeitä, mainospikseleitä eikä kävijäanalytiikkaa, joten evästeilmoitusta ei näytetä. Google Maps- ja WhatsApp-linkit avaavat kyseiset palvelut vasta, kun napsautat niitä; siitä eteenpäin sovelletaan kyseisen palvelun tietosuojakäytäntöä."
+   ]
+  },
+  {
+   "id": "cocuklar",
+   "h2": "8. Lapset",
+   "paragraphs": [
+    "Sivustoamme ei ole suunnattu alle 18-vuotiaille, emmekä tietoisesti kerää heidän tietojaan. Jos tällaisia tietoja on päätynyt meille, kirjoita meille, niin ne poistetaan."
+   ]
+  },
+  {
+   "id": "haklar",
+   "h2": "9. Oikeutesi ja niiden käyttäminen",
+   "paragraphs": [
+    "KVKK:n 11 artiklan ja GDPR:n 15–22 artiklan nojalla sinulla on oikeus:"
+   ],
+   "list": [
+    "saada tietää, käsitelläänkö tietojasi, ja pyytää niitä koskevia tietoja",
+    "saada tietää käsittelyn tarkoitus ja se, käytetäänkö tietoja sen mukaisesti",
+    "tietää, kenelle kolmansille osapuolille tietojasi siirretään",
+    "saada puutteelliset tai virheelliset tiedot oikaistuiksi",
+    "saada tietosi poistetuiksi tai hävitetyiksi",
+    "edellyttää, että oikaisuista ja poistoista ilmoitetaan kolmansille osapuolille, jotka ovat saaneet tiedot",
+    "vastustaa itsellesi epäedullista lopputulosta, joka perustuu yksinomaan automaattiseen analyysiin",
+    "vaatia korvausta lainvastaisen käsittelyn aiheuttamasta vahingosta",
+    "(GDPR) rajoittaa käsittelyä, saada tietosi siirretyiksi (siirto-oikeus), vastustaa käsittelyä ja peruuttaa suostumuksesi"
+   ],
+   "after": [
+    "Voit lähettää pyyntösi osoitteeseen sales@kayasisvillas.com siitä sähköpostiosoitteesta, jota olet käyttänyt yhteydenpidossa kanssamme, tai kirjallisesti yllä mainittuun osoitteeseen. Pyyntöihin vastataan maksutta viimeistään 30 päivän kuluessa; voimme pyytää tietoja henkilöllisyytesi varmistamiseksi.",
+    "Jos et ole tyytyväinen vastaukseemme, voit tehdä valituksen Turkin henkilötietojen suojaviranomaiselle (KVKK) tai, jos asut EU:ssa, oman maasi valvontaviranomaiselle."
+   ]
+  },
+  {
+   "id": "degisiklikler",
+   "h2": "10. Muutokset tähän selosteeseen",
+   "paragraphs": [
+    "Voimme päivittää tätä selostetta palvelujemme tai lainsäädännön muuttuessa. Voimassa oleva versio ja viimeisimmän päivityksen päivämäärä näkyvät aina tällä sivulla."
+   ]
+  }
+ ]
+}

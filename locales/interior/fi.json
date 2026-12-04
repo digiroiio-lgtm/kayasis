@@ -1,0 +1,207 @@
+{
+  "eyebrow": "Neljä kerrosta, yksi kokonaisuus",
+  "h2": "Huviloiden sisätilat: kellari, pohjakerros, yläkerros ja kattoterassi",
+  "intro": "KAD Architects on suunnitellut jokaisen Kayasis-huvilan neljään kerrokseen, ja tilaa on moneen elämäntapaan. Tilojen välinen yhteys, talossa liikkuminen ja jokaisen huoneen yksityisyys on mietitty tarkasti, jotta tuloksena olisi mukava ja tunnelmaltaan lämmin koti.",
+  "overview_sentence": "Jokainen huvila on suunniteltu neljään kerrokseen – kellari, pohjakerros, yläkerros ja lasitettu kattoterassi – ja siihen kuuluvat maisemoitu puutarha, infinity-allas, oma pysäköintipaikka sekä omat, itsenäiset liittymät.",
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "Yksityisyys, saapuminen ja pysäköinti",
+      "text": "Yksityiskohdat, jotka suojaavat jokaisen huvilan yksityisyyttä naapureilta parvekkeista aina saapumishetkeen asti.",
+      "points": [
+        "Pystysuorat puusäleiköt parvekkeilla",
+        "Automaattiset ikkunaluukut, joita ohjataan kytkimellä tai kaukosäätimellä",
+        "Kaukosäätimellä toimiva automaattinen autotallin ovi",
+        "Huvilan oma pysäköintipaikka",
+        "Laadukkaat materiaalit kauttaaltaan"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Pohjakerros",
+      "text": "Avara ja valoisa asuinkerros, joka on suunniteltu arjen ympärille.",
+      "points": [
+        "Eteisvaatehuone sisäänkäynnin yhteydessä",
+        "Olohuoneeseen avautuva keittiö",
+        "TV-seinä, jonka sijoittelussa on huomioitu auringon asento",
+        "Kahden kerroksen korkuinen galleriatila valoa ja tilantuntua varten",
+        "Takka olohuoneessa",
+        "Musta induktiotaso ja integroitu astianpesukone",
+        "Hissi kerrosten välillä"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Puutarha ja infinity-allas",
+      "text": "Yksityinen ulkotila, joka on suunniteltu yhtä huolellisesti kuin sisätilat.",
+      "points": [
+        "Infinity-allas",
+        "Maisemoitu puutarha ja oliivipuu",
+        "Laadukas ulkokiveys",
+        "Olohuone avautuu suoraan terassille ja altaalle"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Yläkerros",
+      "text": "Makuuhuoneet lepoon, perhe-elämään ja työhön.",
+      "points": [
+        "Päämakuuhuone ja sen yhteydessä vaatehuone",
+        "Muita makuuhuoneita, jotka sopivat lapsille tai työhuoneeksi"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Kattoterassi",
+      "text": "Huvilan ylimpänä suuri lasitettu terassi, joka on valmis käytettäväksi omana oleskelutilanaan.",
+      "points": [
+        "Lasitettu terassi",
+        "Suuri, monikäyttöinen tila"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Kellari",
+      "text": "Tilava ja muunneltava kerros, joka mukautuu elämäntapaasi.",
+      "points": [
+        "Varastotila",
+        "Harrastehuone",
+        "Tilaa käyttöön tarpeidesi mukaan"
+      ]
+    }
+  ],
+  "spec_cta": "Pyydä tekninen erittely",
+  "spec_note": "Tekninen erittely ja materiaalitietopaketti, jossa mainitaan myös käytetyt merkit, on saatavilla pyynnöstä.",
+  "topic_specs": "Tekninen erittely ja materiaalit",
+  "faq_q": "Mitä jokaiseen huvilaan kuuluu?",
+  "faq_a": "Jokainen kymmenestä huvilasta on suunniteltu neljään kerrokseen: muunneltava kellari varastoksi tai harrastuksille; pohjakerros, jossa on eteisvaatehuone, olohuoneeseen avautuva keittiö ja kahden kerroksen korkuinen galleriatila ja joka avautuu terassille ja infinity-altaalle; yläkerros, jossa on päämakuuhuone vaatehuoneineen sekä muita makuuhuoneita; ja suuri lasitettu kattoterassi. Parvekkeiden puusäleiköt, kytkimellä tai kaukosäätimellä ohjattavat automaattiset ikkunaluukut, kaukosäätimellä toimiva autotallin ovi ja oma pysäköintipaikka lisäävät yksityisyyttä. Jokaisella huvilalla on omat sähkö-, vesi-, maakaasu- ja infrastruktuuriliittymät, eikä laskuja jaeta naapureiden kanssa. Olohuoneessa on takka, keittiössä musta induktiotaso ja integroitu astianpesukone, ja kerrosten välillä kulkee hissi. Tekninen erittely on saatavilla pyynnöstä.",
+  "gallery_categories": {
+    "exterior": "Ulkopuoli",
+    "pool": "Allas ja puutarha",
+    "living": "Olohuone ja keittiö",
+    "bedroom": "Makuuhuoneet ja vaatehuone",
+    "bath": "Kylpyhuoneet",
+    "stairs": "Portaat ja galleria",
+    "roof": "Katto ja kellari",
+    "aerial": "Ilmakuvat"
+  },
+  "independent_title": "Täysin itsenäinen koti",
+  "independent_text": "Jokaisella huvilalla on omat liittymät. Laskuja tai energiansaantia ei jaeta naapurihuviloiden kanssa.",
+  "independent_points": [
+    "Oma sähköasennus",
+    "Oma vedensaanti",
+    "Oma maakaasuliittymä",
+    "Omat infrastruktuuriliittymät"
+  ],
+  "light_eyebrow": "Valoa ja varjoa",
+  "light_text": "Pimeän tultua arkkitehtuuri pääsee oikeuksiinsa: lämmin valo, syvät varjot ja lasi tuovat massojen vuoropuhelun selvästi esiin.",
+  "render_label": "Havainnekuva",
+  "placeholder_label": "Kuva tulossa pian",
+  "light_placeholder": "Yöhavainnekuva tulossa pian",
+  "tour_eyebrow": "Huone huoneelta",
+  "tour_h2": "Kierrä huvila",
+  "tour_intro": "Kunkin tilan kuvat esittelevät suunnittelun ja materiaalit, jotka ovat yhteisiä kaikille kymmenelle huvilalle. Napauta huonetta avataksesi kaikki sen kuvat koko näytön tilassa.",
+  "tour_photos": "{n} kuvaa",
+  "details_eyebrow": "Läheltä",
+  "details_h2": "Materiaalit ja työn laatu",
+  "olive_eyebrow": "Näkymä",
+  "olive_h2": "Ikkunasta oliivilehtoihin",
+  "olive_text": "Suuret mustakarmiset ikkunat avautuvat ympäröiviin oliivilehtoihin ja vihreille pelloille ja päästävät päivänvaloa sisään koko päivän.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Sisäänkäynti ja eteinen",
+      "text": "Huurrelasinen ulko-ovi, kiintokaapit ja rauhallinen vastaanotto."
+    },
+    {
+      "id": "living",
+      "title": "Olohuone",
+      "text": "Kalanruotoparketti, takka, TV-seinä ja lineaariset kattoyksityiskohdat lämpimällä LED-valolla."
+    },
+    {
+      "id": "kitchen",
+      "title": "Keittiö",
+      "text": "Keskisaareke, jossa musta induktiotaso ja integroitu astianpesukone, sekä avoin yhteys olohuoneeseen."
+    },
+    {
+      "id": "stairs",
+      "title": "Portaikko",
+      "text": "LED-valaistut askelmat ja lasikaiteet."
+    },
+    {
+      "id": "gallery",
+      "title": "Galleriatila",
+      "text": "Kahden kerroksen korkuinen tila ja korkeat ikkunat tuovat päivänvaloa kahteen kerrokseen."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Makuuhuoneet",
+      "text": "Puulattiat, mustakarmiset ikkunat ja näkymät oliivilehtoihin."
+    },
+    {
+      "id": "dressing",
+      "title": "Vaatehuone",
+      "text": "Valaistut lasiset vaatekaapit, joissa peili- ja savulasiovet."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Kylpyhuoneet",
+      "text": "Mustakehyksiset walk-in-suihkut, seinä-WC:t ja kahden altaan allaskalusteet."
+    },
+    {
+      "id": "roof",
+      "title": "Kattoterassi",
+      "text": "Laaja terassi, lasikaiteet, avoin taivas ja näkymät joka suuntaan."
+    },
+    {
+      "id": "basement",
+      "title": "Kellari",
+      "text": "Tilavat, valoisat huoneet, jotka voit järjestää tarpeidesi mukaan."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Takka ja kalanruotoparketti"
+    },
+    {
+      "id": "induction",
+      "title": "Saareke ja musta induktiotaso"
+    },
+    {
+      "id": "ceiling",
+      "title": "Lineaarinen kattosäleikkö ja LED"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Savulasi ja peili"
+    },
+    {
+      "id": "stairs",
+      "title": "LED-valaistut askelmat"
+    },
+    {
+      "id": "louvres",
+      "title": "Puusäleiköt"
+    },
+    {
+      "id": "window",
+      "title": "Mustat karmit, näkymä oliivilehtoon"
+    },
+    {
+      "id": "dressing",
+      "title": "Valaistut lasiovelliset vaatekaapit"
+    }
+  ],
+  "tod_text": "Päivä kahden kerroksen korkuisessa galleriatilassa: pehmeästä aamuvalosta kultaiseen iltapäivään ja lämpimään valaistukseen yöllä.",
+  "tod_times": [
+    "Aamu",
+    "Keskipäivä",
+    "Iltapäivä",
+    "Ilta",
+    "Yö"
+  ],
+  "tod_slider": "Vuorokaudenaika",
+  "tod_play": "Toista",
+  "tod_pause": "Keskeytä"
+}

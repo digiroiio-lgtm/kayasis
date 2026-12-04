@@ -1,0 +1,181 @@
+{
+  "page_title": "Att bo i Döşemealtı, Antalya: områdesguide för villaköpare | Kayasis Villas",
+  "meta_description": "Svar på de frågor köpare ställer om Döşemealtı: vardagsliv, skolor, sjukhus, kommunikationer, stränder, områdets utveckling och att köpa villa på Kayasis.",
+  "h1": "Att bo i Döşemealtı, Antalya: en områdesguide för köpare",
+  "intro": "En lägesguide för dig som överväger Kayasis Villas. Den besvarar de frågor man ställer innan man köper ett hem i Döşemealtı, från skolor och sjukhus till stränder, kommunikationer och hur området utvecklas.",
+  "updated": "Senast granskad: november 2026",
+  "breadcrumb_home": "Kayasis Villas",
+  "breadcrumb_guide": "Lägesguide",
+  "on_this_page": "På den här sidan",
+  "distance_note": "Avstånd och körtider mäts från själva villorna och delas i samband med din visningsförfrågan. Vi publicerar inga uppskattningar.",
+  "cta_heading": "Se området med egna ögon",
+  "cta_text": "Boka en privat visning av Kayasis Villas, eller be om en videovisning online om du befinner dig utomlands.",
+  "cta_button": "Boka en privat visning",
+  "back_home": "← Tillbaka till Kayasis Villas",
+  "home_link_label": "Läs hela lägesguiden →",
+  "categories": [
+    {
+      "id": "living",
+      "title": "Är Döşemealtı ett bra ställe att bo på?",
+      "intro": "Vardagsliv, familjer och boende året runt.",
+      "items": [
+        {
+          "q": "Är Döşemealtı ett bra ställe att bo på i Antalya?",
+          "a": "För den som söker utrymme är Döşemealtı ett starkt alternativ. Det är ett bostadsdistrikt norr om Antalyas kustnära centrum, där fristående hus och egna trädgårdar är vanliga. Distriktet hade 90 572 invånare år 2024, och stadsdelen Altınkale växte från 5 712 till 8 854 invånare mellan 2021 och 2024. Det passar köpare som värdesätter en lugnare miljö och inte har något emot att köra bil till kusten och stadskärnan.",
+          "link": "konum"
+        },
+        {
+          "q": "Hur är vardagslivet i Döşemealtı?",
+          "a": "Vardagen är mer bostadsbetonad och mindre trång än i Antalyas centrala distrikt. Livsmedelsbutiker, apotek, skolor och ett offentligt sjukhus täcker vardagsbehoven inom distriktet, medan de större köpcentrumen, stränderna och gamla stan nås med bil. För många boende innebär det ett lugnare hemliv, med stadens utbud fortfarande inom rimligt bilavstånd."
+        },
+        {
+          "q": "Är Döşemealtı lugnare än centrala Antalya?",
+          "a": "I regel, ja. Döşemealtı är glesare bebyggt än distrikt som Muratpaşa eller Konyaaltı, och fristående hus med trädgård utgör en större del av bostadsbeståndet. Baksidan är att stranden, nattlivet och många restauranger ligger en bilfärd bort snarare än en promenad. Förhållandena varierar från gata till gata, så vi rekommenderar att du besöker området vid olika tider på dygnet.",
+          "link": "konum"
+        },
+        {
+          "q": "Behöver man bil för att bo i Döşemealtı?",
+          "a": "I praktiken rekommenderas bil starkt. Det går busslinjer i distriktet, bland annat linjerna DA6 och DA6A som infördes i mars 2026 och förbinder industriområdet, det statliga sjukhuset och universitetet. Stränder, större köpcentrum och flygplatsen nås dock smidigast med bil, och de flesta som bor i villaområdena kör bil för vardagsärenden."
+        },
+        {
+          "q": "Passar Döşemealtı för barnfamiljer?",
+          "a": "Det kan passa bra för familjer som vill ha mer utrymme och en trädgård. I distriktet finns en privatskola som erbjuder IB Diploma Programme, ett universitetscampus, ett offentligt sjukhus och ett privatsjukhus. Innan ni bestämmer er bör ni se över den dagliga skolskjutsen, fritidsaktiviteterna och hur mycket bilkörning ni är bekväma med.",
+          "link": "villa-tipleri"
+        },
+        {
+          "q": "Passar Döşemealtı för boende året runt?",
+          "a": "Ja. Till skillnad från vissa badorter vid kusten som töms på vintern är Döşemealtı ett levande distrikt med skolor, sjukvård, livsmedelsbutiker och offentlig service som är öppna hela året. Befolkningsökningen de senaste åren speglar att människor väljer området som permanent hem och inte bara som sommarbostad."
+        },
+        {
+          "q": "Hur är klimatet?",
+          "a": "Döşemealtı har Antalyas medelhavsklimat: långa, varma och torra somrar och milda, regnigare vintrar. Eftersom distriktet ligger inåt landet och inte vid havet saknas den havsbris som kustområdena har. Skuggiga uteplatser, god isolering och en pool gör stor skillnad för komforten på sommaren."
+        },
+        {
+          "q": "Finns det naturområden och friluftsaktiviteter i närheten?",
+          "a": "Ja. Güver-klippan, med en utsiktsterrass över en kanjon, ligger i Döşemealtı, och den antika staden Termessos på berget Güllük erbjuder historia och vandring i en nationalparksmiljö. Stränderna i Konyaaltı och Lara ligger en bilfärd bort för bad och promenader längs havet.",
+          "link": "konum"
+        }
+      ]
+    },
+    {
+      "id": "education-health",
+      "title": "Skolor och sjukhus i Döşemealtı",
+      "intro": "Skolor, universitet, sjukhus och vardaglig vård.",
+      "items": [
+        {
+          "q": "Finns det internationella skolor nära Kayasis Villas?",
+          "a": "Ja. Antalya Toplum Koleji, i samma område som Kayasis, är en privatskola från förskola till gymnasium som sedan 2021 erbjuder International Baccalaureate (IB) Diploma Programme och har internationella elever. Alla privatskolor i distriktet undervisar inte enligt en internationell läroplan, så familjer bör stämma av program, undervisningsspråk och antagning direkt med respektive skola."
+        },
+        {
+          "q": "Finns det universitet nära Döşemealtı?",
+          "a": "Ja. Antalya Bilim-universitetet, ett privat universitet, har sitt huvudcampus i Çıplaklı, Döşemealtı. Sedan mars 2026 förbinder busslinjerna DA6 och DA6A dessutom campuset med det statliga sjukhuset och industriområdet."
+        },
+        {
+          "q": "Vilka är de närmaste sjukhusen till Kayasis Villas?",
+          "a": "Inom distriktet ligger Döşemealtıs statliga sjukhus i Çıplaklı och Termessos privatsjukhus i Yeniköy. För specialistvård och avancerad behandling finns Antalyas stadssjukhus med 1 500 vårdplatser och Kepez statliga sjukhus i riktning mot staden. Vilket som passar bäst beror på vilken vård du behöver; körtider från villorna delar vi på begäran."
+        },
+        {
+          "q": "Är apotek och vardaglig sjukvård lättillgängliga?",
+          "a": "Ja. Det finns apotek i Döşemealtıs stadsdelar, bland annat i Altınkale och Yeşilbayır. Jourapotek utanför ordinarie öppettider roterar och publiceras dagligen av Antalyas apotekarförening. Rutinbesök kan göras vid distriktets offentliga och privata sjukhus."
+        }
+      ]
+    },
+    {
+      "id": "connectivity",
+      "title": "Att ta sig runt: flygplats, stränder och stadskärna",
+      "intro": "Flygplats, stränder, shopping och kommunikationer.",
+      "items": [
+        {
+          "q": "Hur långt är det från Kayasis Villas till Antalyas flygplats?",
+          "a": "Antalyas flygplats nås med bil, vanligtvis via stadens norra ringled. Därifrån går inrikes- och utrikesflyg, bland annat direktlinjer till många europeiska städer. Vi mäter det exakta köravståndet och körtiden från villorna och delar dem i samband med din visningsförfrågan, i stället för att publicera en uppskattning.",
+          "link": "iletisim"
+        },
+        {
+          "q": "Hur lång tid tar det till Antalyas stadskärna och Kaleiçi?",
+          "a": "Stadskärnan och gamla stan Kaleiçi nås med bil längs väg D650 Antalya–Burdur. Restiden beror på trafiken och tiden på dygnet. Kaleiçis smala gränder, historiska hamn och restauranger gör gamla stan till ett populärt kvällsmål; uppmätta körtider från villorna delar vi på begäran."
+        },
+        {
+          "q": "Hur långt är det till stränderna i Konyaaltı och Lara?",
+          "a": "Båda nås med bil. Konyaaltı är en lång stenstrand nedanför klipporna på stadens västra sida, med utsikt mot bergen och en strandpromenad. Lara, i öster, har sandstränder, hotell och restauranger. Uppmätta körtider från villorna delas i samband med din visningsförfrågan."
+        },
+        {
+          "q": "Finns det köpcentrum och livsmedelsbutiker i närheten?",
+          "a": "Ja. För veckohandeln finns MM Migros vid ringleden i Döşemealtı, liksom lokala butiker i distriktet. Större köpcentrum, bland annat Erasta Mall och Özdilek Antalya, ligger i riktning mot Kepez och nås med bil. Ytterligare ett köpcentrum har föreslagits i Altınkale men är ännu inte godkänt.",
+          "link": "bolge"
+        },
+        {
+          "q": "Finns det kollektivtrafik i Döşemealtı?",
+          "a": "Ja, buss. Kommunala busslinjer trafikerar distriktet, och ringlinjerna DA6 och DA6A som tillkom i mars 2026 förbinder industriområdet, det statliga sjukhuset och Antalya Bilim-universitetet. För flygplatstransfer, stränder och resten av staden är bil eller taxi oftast det mest praktiska."
+        },
+        {
+          "q": "Hur långt är det till Antalyas busstation för långfärdsbussar?",
+          "a": "Antalyas busstation för långfärdsbussar ligger vid väg D650 mellan Döşemealtı och stadskärnan, alltså längs huvudvägen in till staden. Därifrån går bussar till större delen av Turkiet, och stadens spårvagn förbinder terminalen med centrala Antalya."
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "title": "Utvecklingen i Döşemealtı",
+      "intro": "Befolkning, infrastruktur och planerade projekt.",
+      "items": [
+        {
+          "q": "Växer befolkningen i Döşemealtı?",
+          "a": "Ja. Distriktet hade 90 572 invånare år 2024 enligt Turkiets adressbaserade befolkningsregister. Tillväxten har varit särskilt stark i Altınkale, vars befolkning ökade från 5 712 år 2021 till 8 854 år 2024, en ökning med omkring 55 % på tre år. Sådan tillväxt för oftast med sig mer lokal service, men också mer byggande och trafik.",
+          "link": "bolge"
+        },
+        {
+          "q": "Hur utvecklas infrastrukturen i Döşemealtı?",
+          "a": "Antalyas vatten- och avloppsmyndighet (ASAT) redovisar investeringar på omkring 2,48 miljarder lira i Döşemealtı mellan 2019 och 2026. Det omfattade cirka 509 km dricksvattenledningar, cirka 143 km nya avloppsledningar samt ny vägbeläggning. Kollektivtrafiken har också byggts ut med busslinjerna DA6 och DA6A. Som köpare bör du ändå kontrollera anslutningarna för varje enskild tomt."
+        },
+        {
+          "q": "Vilka nya projekt planeras i området?",
+          "a": "Det mest uppmärksammade förslaget är ett köpcentrum i Altınkale med omkring 70 000 m² byggyta och cirka 90 butiker. En miljökonsekvensbeskrivning lämnades in i november 2026. Det är ett föreslaget projekt: det har inte godkänts, och det finns varken byggstart eller öppningsdatum. Vi uppdaterar guiden om läget förändras.",
+          "link": "bolge"
+        },
+        {
+          "q": "Vad gör Döşemealtı attraktivt för långsiktiga köpare?",
+          "a": "Attraktionskraften ligger i utrymmet och vardagens infrastruktur snarare än i havsutsikt: fristående hus med trädgård, skolor däribland en IB-skola, offentliga och privata sjukhus, ett universitet och fortsatta offentliga investeringar i vatten, avlopp och kommunikationer. Framtida fastighetsvärden beror på den enskilda fastigheten, marknadsläget och takten i den lokala utvecklingen, så ingen avkastning kan garanteras."
+        }
+      ]
+    },
+    {
+      "id": "buying",
+      "title": "Att köpa villa på Kayasis",
+      "intro": "Från att välja villa till att boka ett besök.",
+      "items": [
+        {
+          "q": "Varför välja en villa i Döşemealtı i stället för en lägenhet i centrala Antalya?",
+          "a": "De största skillnaderna är utrymme och avskildhet. I Döşemealtı är det lättare att hitta ett fristående hus med egen trädgård, medan centrala Antalya främst erbjuder lägenheter med stranden, butikerna och nattlivet närmare. Om utomhusytor och en lugnare miljö betyder mer för dig än att kunna gå till havet är en villa här värd att överväga.",
+          "link": "villa-tipleri"
+        },
+        {
+          "q": "Vad gör läget för Kayasis Villas särskilt?",
+          "a": "Kayasis är ett projekt med tio fristående villor ritade av KAD Architects, där husen är placerade över tomten och balkongerna har träskärmar som ger varje villa mer avskildhet. Det ligger i Altınkale-området, nära en IB-skola och med tillgång till distriktets skolor, sjukvård och butiker, medan kusten och staden ligger inom bilavstånd.",
+          "link": "galeri"
+        },
+        {
+          "q": "Kan Kayasis Villas användas som permanent bostad?",
+          "a": "Ja. Villorna är fristående bostäder i ett distrikt med skolor, sjukvård och offentlig service året runt. Om du inte är turkisk medborgare krävs dessutom ett lämpligt uppehållstillstånd för att bo permanent i Turkiet, vilket är en separat process från fastighetsköpet.",
+          "link": "villa-tipleri"
+        },
+        {
+          "q": "Kan utländska köpare köpa fastighet i Döşemealtı?",
+          "a": "I regel, ja. Turkiet slopade kravet på ömsesidighet för de flesta nationaliteter 2012, och utländska medborgare kan köpa bostadsfastigheter i eget namn. Begränsningar kan ändå gälla, till exempel beroende på nationalitet, nära militära områden eller säkerhetszoner och för den totala areal man innehar, och varje försäljning granskas av lantmäterimyndigheten. Vi rekommenderar oberoende juridisk rådgivning före ett köp."
+        },
+        {
+          "q": "Kan jag boka en privat visning?",
+          "a": "Ja. Skicka en visningsförfrågan så bokar vårt säljteam en tid, delar den exakta platsen och uppmätta körtider och svarar på frågor om varje villa. Om du befinner dig utomlands kan vi även ordna en videovisning online.",
+          "link": "iletisim"
+        }
+      ]
+    }
+  ],
+  "link_labels": {
+    "konum": "Se lägesguiden",
+    "villa-tipleri": "Jämför villatyperna",
+    "villalar": "Se villornas tillgänglighet",
+    "galeri": "Utforska galleriet",
+    "bolge": "Område och tillväxt",
+    "iletisim": "Boka en privat visning"
+  }
+}

@@ -61,5 +61,32 @@
   "home": "Главная",
   "villas": "Виллы и цены",
   "contact": "Контакты"
+ },
+ "sv": {
+  "title": "Sidan hittades inte | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "Sidan kunde inte hittas",
+  "text": "Adressen kan ha ändrats eller skrivits fel. Fortsätt från startsidan eller kontakta oss direkt.",
+  "home": "Startsida",
+  "villas": "Villor och priser",
+  "contact": "Kontakt"
+ },
+ "no": {
+  "title": "Siden ble ikke funnet | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "Vi fant ikke denne siden",
+  "text": "Adressen kan ha blitt endret eller skrevet feil. Fortsett fra forsiden eller kontakt oss direkte.",
+  "home": "Forside",
+  "villas": "Villaer og priser",
+  "contact": "Kontakt"
+ },
+ "fi": {
+  "title": "Sivua ei löytynyt | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "Sivua ei löytynyt",
+  "text": "Osoite on voinut muuttua tai siinä on kirjoitusvirhe. Jatka etusivulta tai ota meihin suoraan yhteyttä.",
+  "home": "Etusivu",
+  "villas": "Huvilat ja hinnat",
+  "contact": "Yhteystiedot"
  }
 }
