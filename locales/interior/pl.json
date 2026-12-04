@@ -192,5 +192,16 @@
       "id": "dressing",
       "title": "Podświetlane szklane szafy"
     }
-  ]
+  ],
+  "tod_text": "Dzień w dwukondygnacyjnej antresoli: od miękkiego porannego światła, przez złote popołudnie, po ciepłe oświetlenie nocą.",
+  "tod_times": [
+    "Rano",
+    "Południe",
+    "Popołudnie",
+    "Wieczór",
+    "Noc"
+  ],
+  "tod_slider": "Pora dnia",
+  "tod_play": "Odtwórz",
+  "tod_pause": "Pauza"
 }

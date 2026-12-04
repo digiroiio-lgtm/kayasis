@@ -740,22 +740,33 @@ MOON_ICON = ('<svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34"
              'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>')
 
 def light_block(code):
-    """Full-width night visual with one sentence. Until the approved render is
-    set in villas.json, a night-toned placeholder marks where it will go."""
+    """Full-width light block. mode "time_of_day": the gallery void through five
+    times of day (a visualisation, labelled). mode "photo": a single approved render.
+    Without either, a night-toned placeholder marks the spot."""
     block = DATA.get("light_block") or {}
-    photo = block.get("photo")
     data = INTERIOR[code]
+    label = f'<span class="render-label">{escape(data["render_label"])}</span>' if block.get("is_render") else ""
+    caption = lambda key: f'<figcaption><span class="eyebrow">{escape(data["light_eyebrow"])}</span>{escape(data[key])}</figcaption>'
+    if block.get("mode") == "time_of_day":
+        slides = block["slides"]
+        imgs = "".join(
+            picture(s["photo"], code, "100vw", zoom=False, alt=None if i == 0 else "").replace(
+                "<img ", f'<img data-hour="{s["hour"]}" ' + ('aria-hidden="true" ' if i else ""), 1)
+            for i, s in enumerate(slides))
+        ticks = "".join(f'<span>{escape(t)} <b>{s["hour"]:02d}</b></span>' for t, s in zip(data["tod_times"], slides))
+        names = json.dumps(data["tod_times"], ensure_ascii=False).replace('"', "&quot;")
+        ui = (f'<div class="tod-ui"><p class="tod-time" aria-hidden="true">{slides[0]["hour"]:02d}:00<small>{escape(data["tod_times"][0])}</small></p>'
+              f'<div class="tod-bar"><button class="tod-play" type="button" data-play="{escape(data["tod_play"])}" data-pause="{escape(data["tod_pause"])}" '
+              f'aria-label="{escape(data["tod_play"])}"></button>'
+              f'<input class="tod-range" type="range" min="0" max="{len(slides) - 1}" step="0.01" value="0" aria-label="{escape(data["tod_slider"])}"></div>'
+              f'<div class="tod-ticks">{ticks}</div></div>')
+        return (f'<figure class="light-block tod" data-names="{names}">{label}<div class="tod-stage">{imgs}</div>'
+                + caption("tod_text") + ui + '</figure>')
+    photo = block.get("photo")
     if photo:
-        label = f'<span class="render-label">{escape(data["render_label"])}</span>' if block.get("is_render") else ""
-        visual = (f'{label}<img alt="{escape(data["light_text"])}" decoding="async" loading="lazy" height="1200" width="1600" '
-                  f'sizes="100vw" src="/images/{photo}-1600.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>')
-        cls = "light-block"
-    else:
-        visual = (f'<div class="light-placeholder" role="img" aria-label="{escape(data["light_placeholder"])}">'
-                  f'{MOON_ICON}<span>{escape(data["light_placeholder"])}</span></div>')
-        cls = "light-block is-placeholder"
-    return (f'<figure class="{cls}">{visual}'
-            f'<figcaption><span class="eyebrow">{escape(data["light_eyebrow"])}</span>{escape(data["light_text"])}</figcaption></figure>')
+        return f'<figure class="light-block">{label}{picture(photo, code, "100vw", zoom=False, alt=data["light_text"])}' + caption("light_text") + '</figure>'
+    return (f'<figure class="light-block is-placeholder"><div class="light-placeholder" role="img" aria-label="{escape(data["light_placeholder"])}">'
+            f'{MOON_ICON}<span>{escape(data["light_placeholder"])}</span></div>' + caption("light_text") + '</figure>')
 
 def gallery_data(code, msg):
     photos = [{"src": f"/images/{g['photo']}-1024.webp", "srcset": photo_srcset(g["photo"]),

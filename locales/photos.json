@@ -877,6 +877,42 @@
    "alt": "why_health",
    "width": 1280,
    "height": 1600
+  },
+  {
+   "slug": "tod-07",
+   "src": "tod-07.png",
+   "original": "scripts/time-of-day.py (gallery-05, görselleştirme)",
+   "room": "timeofday",
+   "alt": "gallery_void_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "tod-16",
+   "src": "tod-16.png",
+   "original": "scripts/time-of-day.py (gallery-05, görselleştirme)",
+   "room": "timeofday",
+   "alt": "gallery_void_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "tod-20",
+   "src": "tod-20.png",
+   "original": "scripts/time-of-day.py (gallery-05, görselleştirme)",
+   "room": "timeofday",
+   "alt": "gallery_void_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "tod-22",
+   "src": "tod-22.png",
+   "original": "scripts/time-of-day.py (gallery-05, görselleştirme)",
+   "room": "timeofday",
+   "alt": "gallery_void_view",
+   "width": 1536,
+   "height": 1024
   }
  ]
 }

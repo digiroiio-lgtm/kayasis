@@ -192,5 +192,16 @@
       "id": "dressing",
       "title": "Armoires vitrées éclairées"
     }
-  ]
+  ],
+  "tod_text": "Une journée dans la double hauteur : de la douce lumière du matin à l’or de l’après-midi et à l’éclairage chaleureux du soir.",
+  "tod_times": [
+    "Matin",
+    "Midi",
+    "Après-midi",
+    "Soir",
+    "Nuit"
+  ],
+  "tod_slider": "Heure de la journée",
+  "tod_play": "Lecture",
+  "tod_pause": "Pause"
 }

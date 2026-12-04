@@ -192,5 +192,16 @@
       "id": "dressing",
       "title": "Aydınlatmalı cam dolaplar"
     }
-  ]
+  ],
+  "tod_text": "Galeri boşluğunda bir gün: sabahın yumuşak ışığından ikindinin altın tonlarına, gecenin sıcak aydınlatmasına.",
+  "tod_times": [
+    "Sabah",
+    "Öğle",
+    "İkindi",
+    "Akşam",
+    "Gece"
+  ],
+  "tod_slider": "Günün saati",
+  "tod_play": "Oynat",
+  "tod_pause": "Durdur"
 }
