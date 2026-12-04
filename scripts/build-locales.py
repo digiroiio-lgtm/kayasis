@@ -820,6 +820,61 @@ def room_tour(code):
             f'<section class="details" aria-labelledby="h-details"><p class="eyebrow">{escape(data["details_eyebrow"])}</p>'
             f'<h2 id="h-details">{escape(data["details_h2"])}</h2><div class="details-grid">{details}</div></section>' + olive)
 
+# ---------------------------------------------------------------------------
+# Floor plans: images in locales/photos.json (room "plan"), area schedule in
+# villas.json → plans, labels in locales/plans/<code>.json. Hidden until a
+# plan image is listed; only figures read from the plans are entered.
+# ---------------------------------------------------------------------------
+PLANS = DATA.get("plans", {"items": [], "rooms": {}, "gross_m2": {}})
+PLAN_LABELS = {item["code"]: json.loads((ROOT / f"locales/plans/{item['code']}.json").read_text()) for item in LOCALES}
+for _code, _l in PLAN_LABELS.items():
+    if _l.keys() != PLAN_LABELS["en"].keys() or _l["rooms"].keys() != PLAN_LABELS["en"]["rooms"].keys() \
+            or _l["floors"].keys() != PLAN_LABELS["en"]["floors"].keys():
+        raise ValueError(f"Plan labels differ from English: {_code}")
+for _item in PLANS["items"]:
+    if _item["slug"] not in PHOTOS or _item["kind"] not in {"floor_plan", "site_plan"} or _item.get("type") not in {"a", "b", None}:
+        raise ValueError(f"Invalid plan entry: {_item}")
+for _t, _floors in PLANS["rooms"].items():
+    for _floor, _rooms in _floors.items():
+        if _floor not in PLAN_LABELS["en"]["floors"] or any(r[0] not in PLAN_LABELS["en"]["rooms"] for r in _rooms):
+            raise ValueError(f"Unknown floor or room key in plans.rooms.{_t}.{_floor}")
+
+def area(value, code):
+    value = round(value, 2)
+    return escape(number(int(value) if value == int(value) else value, code)) + "&nbsp;m²"
+
+def plans_section(msg, code):
+    items = PLANS["items"]
+    if not items:
+        return ""
+    lab = PLAN_LABELS[code]
+    figures = "".join(
+        f'<figure>{picture(it["slug"], code, "(max-width:700px) 92vw, 46vw")}'
+        f'<figcaption>{escape(lab["kind_" + it["kind"]])}'
+        + (f' · {escape(msg["type_" + it["type"]])}' if it.get("type") else "") + '</figcaption></figure>'
+        for it in items)
+    tables = []
+    for t in "ab":
+        floors = PLANS["rooms"].get(t) or {}
+        if not floors:
+            continue
+        body, net = [], 0.0
+        for floor, rooms in floors.items():
+            subtotal = sum(r[1] for r in rooms)
+            net += subtotal
+            body.append(f'<tr class="floor"><th scope="rowgroup" colspan="2">{escape(lab["floors"][floor])}</th></tr>')
+            body += [f'<tr><th scope="row">{escape(lab["rooms"][r[0]])}</th><td>{area(r[1], code)}</td></tr>' for r in rooms]
+            body.append(f'<tr class="sub"><th scope="row">{escape(lab["floor_total"])}</th><td>{area(subtotal, code)}</td></tr>')
+        body.append(f'<tr class="total"><th scope="row">{escape(lab["net_total"])}</th><td>{area(net, code)}</td></tr>')
+        gross = PLANS["gross_m2"].get(t)
+        if gross:
+            body.append(f'<tr class="total"><th scope="row">{escape(lab["gross_total"])}</th><td>{area(gross, code)}</td></tr>')
+        tables.append(f'<div><h4>{escape(msg["type_" + t])}</h4><table class="schedule"><thead><tr><th scope="col">{escape(lab["room"])}</th>'
+                      f'<th scope="col">{escape(lab["area"])}</th></tr></thead><tbody>{"".join(body)}</tbody></table></div>')
+    schedule = (f'<h3 class="schedule-h">{escape(lab["schedule"])}</h3><div class="schedule-grid">{"".join(tables)}</div>') if tables else ""
+    return (f'<div class="plans" id="planlar"><p class="eyebrow">{escape(lab["eyebrow"])}</p><h3 class="plans-h">{escape(lab["heading"])}</h3>'
+            f'<p>{escape(lab["intro"])}</p><div class="plan-grid">{figures}</div>{schedule}<p class="note">{escape(lab["note"])}</p></div>')
+
 HERO_PHOTO = "pool-06"
 SCHEMA_PHOTOS = ("pool-06", "aerial-12", "exterior-01", "living-02", "bedroom-09", "roof-01")
 
@@ -884,6 +939,7 @@ for locale in LOCALES:
     page = page.replace("@@EXTRA_FAQ@@", f'<details><summary>{escape(INTERIOR[code]["faq_q"])}</summary><p>{escape(INTERIOR[code]["faq_a"])}</p></details>')
     page = page.replace("@@H1_KEYWORD@@", f'<span class="h1-key">{escape(messages["h1_keyword"])}</span>' if messages.get("h1_keyword") else "")
     page = page.replace("@@TYPE_COMPARISON@@", type_comparison(messages, code))
+    page = page.replace("@@PLANS@@", plans_section(messages, code))
     page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
     page = page.replace("@@DELIVERY@@", delivery(messages, code))
     page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))

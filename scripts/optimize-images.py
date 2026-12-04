@@ -4,6 +4,7 @@
 Kaynak: locales/photos.json + photos-src/ (orijinaller, yayına gitmez).
 Çıktı:  images/<slug>-640.webp, -1024.webp, -full.webp (doğal genişlik, büyütme yok).
 
+Bir kayıtta "lossless": true varsa tam boy görsel kayıpsız WebP olur (kat planları).
 Bir kayıtta "from" + "crop" varsa, o kaynak görselden [sol, üst, sağ, alt] kırpılarak
 detay görseli üretilir. Yalnızca kaynağı veya ayarı değişen görseller yeniden işlenir.
 
@@ -43,8 +44,11 @@ def source_image(entry, by_slug):
     return im, os.path.join(SRC, base["src"])
 
 
-def save(im, path):
-    im.save(path, "WEBP", quality=QUALITY, method=6)
+def save(im, path, lossless=False):
+    if lossless:  # line drawings (plans): sharp lines, usually smaller than lossy
+        im.save(path, "WEBP", lossless=True, quality=100, method=6)
+    else:
+        im.save(path, "WEBP", quality=QUALITY, method=6)
 
 
 def main():
@@ -62,7 +66,7 @@ def main():
     for p in photos:
         im, src_path = source_image(p, by_slug)
         with open(src_path, "rb") as f:
-            key = hashlib.sha1(f.read() + json.dumps([p.get("crop"), QUALITY, WIDTHS]).encode()).hexdigest()
+            key = hashlib.sha1(f.read() + json.dumps([p.get("crop"), QUALITY, WIDTHS, p.get("lossless", False)]).encode()).hexdigest()
         outs = [os.path.join(OUT, f"{p['slug']}-{w}.webp") for w in WIDTHS] + [os.path.join(OUT, f"{p['slug']}-full.webp")]
         w, h = im.size
         if p.get("width") != w or p.get("height") != h:
@@ -72,10 +76,10 @@ def main():
             continue
         for width, out in zip(WIDTHS, outs):
             if width < w:
-                save(im.resize((width, round(h * width / w)), Image.LANCZOS), out)
+                save(im.resize((width, round(h * width / w)), Image.LANCZOS), out, p.get("lossless", False))
             else:
-                save(im, out)
-        save(im, outs[-1])
+                save(im, out, p.get("lossless", False))
+        save(im, outs[-1], p.get("lossless", False))
         cache[p["slug"]] = key
         report.append((p["slug"], *[os.path.getsize(o) // 1024 for o in outs]))
     og = os.path.join(OUT, "og-kayasis.jpg")
