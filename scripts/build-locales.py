@@ -660,7 +660,42 @@ for _code, _i in INTERIOR.items():
             or _i["gallery_categories"].keys() != _ref["gallery_categories"].keys()
             or len(_i["independent_points"]) != len(_ref["independent_points"])):
         raise ValueError(f"Interior content differs from English: {_code}")
-ROOM_PHOTOS = {}  # interior photos per card, e.g. {"garden": "<photo>"}, once available
+# ---------------------------------------------------------------------------
+# Project photos: locales/photos.json (manifest) + locales/photos/<code>.json
+# (alt text). WebP files come from scripts/optimize-images.py.
+# ---------------------------------------------------------------------------
+PHOTOS = {p["slug"]: p for p in json.loads((ROOT / "locales/photos.json").read_text())["photos"]}
+PHOTO_ALT = {item["code"]: json.loads((ROOT / f"locales/photos/{item['code']}.json").read_text())["alt"] for item in LOCALES}
+for _code, _alts in PHOTO_ALT.items():
+    if _alts.keys() != PHOTO_ALT["en"].keys() or any(not v.strip() for v in _alts.values()):
+        raise ValueError(f"Photo alt text differs from English: {_code}")
+for _p in PHOTOS.values():
+    if _p["alt"] not in PHOTO_ALT["en"]:
+        raise ValueError(f"Missing alt text key for photo {_p['slug']}: {_p['alt']}")
+    for _suffix in ("640", "1024", "full"):
+        if not (ROOT / f"images/{_p['slug']}-{_suffix}.webp").exists():
+            raise ValueError(f"Run scripts/optimize-images.py: images/{_p['slug']}-{_suffix}.webp is missing")
+
+def photo_srcset(slug):
+    p = PHOTOS[slug]
+    widths = [w for w in (640, 1024) if w < p["width"]]
+    parts = [f"/images/{slug}-{w}.webp {w}w" for w in widths] + [f"/images/{slug}-full.webp {p['width']}w"]
+    return ", ".join(parts)
+
+def picture(slug, code, sizes, lazy=True, cls="", zoom=True, alt=None):
+    """Responsive <img> for a manifest photo. zoom=True makes it open in the viewer."""
+    p = PHOTOS[slug]
+    text = PHOTO_ALT[code][p["alt"]] if alt is None else alt
+    attrs = [f'alt="{escape(text)}"', 'decoding="async"', f'height="{p["height"]}"', f'width="{p["width"]}"',
+             f'sizes="{sizes}"', f'src="/images/{slug}-1024.webp"', f'srcset="{photo_srcset(slug)}"']
+    attrs.append('loading="lazy"' if lazy else 'fetchpriority="high"')
+    if cls:
+        attrs.append(f'class="{cls}"')
+    if zoom:
+        attrs.append(f'data-zoom="/images/{slug}-full.webp"')
+    return f'<img {" ".join(attrs)}/>'
+
+ROOM_PHOTOS = {}  # interior photos per card, e.g. {"garden": "<slug>"} from locales/photos.json
 GALLERY = DATA["gallery"]["photos"]
 for _shot in GALLERY:
     if _shot["category"] not in INTERIOR["en"]["gallery_categories"] or _shot["alt"] not in REFERENCE:
