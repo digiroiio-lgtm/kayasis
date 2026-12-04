@@ -94,7 +94,7 @@
   "status_sold": "Verkauft",
   "status_on_request": "Verfügbarkeit anfragen",
   "enquire": "Anfragen →",
-  "villas_note": "Die Preise richten sich nach Grundstücksgröße, Lage und Ausrichtung. Die Verfügbarkeit bestätigt das Vertriebsteam bei Ihrer Anfrage.",
+  "villas_note": "Die Preise richten sich nach Grundstücksgröße, Lage und Ausrichtung. Die Verfügbarkeit bestätigt das Vertriebsteam bei Ihrer Anfrage. Innerhalb der genannten Spanne ist ein geringer Verhandlungsspielraum möglich. Beim Kauf zahlt der Käufer eine Provision von 2 %.",
   "delivery_eyebrow": "Bau und Übergabe",
   "delivery_heading": "Baufortschritt und Übergabe",
   "construction_stage": "Baufortschritt",
@@ -260,5 +260,6 @@
   "sl_note": "Luftlinie, ungefähre Werte; auf der Straße sind die Wege länger. Tippen Sie auf das Bild, um alle vier Karten zu vergrößern.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Rathaus Döşemealtı",
-  "sl_orfe": "Feriendorf Orfe"
+  "sl_orfe": "Feriendorf Orfe",
+  "price_terms": "Innerhalb der genannten Spanne ist ein geringer Verhandlungsspielraum möglich. Beim Kauf zahlt der Käufer eine Provision von 2 %."
 }

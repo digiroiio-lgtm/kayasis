@@ -94,7 +94,7 @@
   "status_sold": "Sprzedana",
   "status_on_request": "Zapytaj o dostępność",
   "enquire": "Zapytaj →",
-  "villas_note": "Ceny zależą od wielkości działki, położenia i orientacji. Dostępność potwierdza dział sprzedaży w chwili zapytania.",
+  "villas_note": "Ceny zależą od wielkości działki, położenia i orientacji. Dostępność potwierdza dział sprzedaży w chwili zapytania. W podanym przedziale możliwe są niewielkie negocjacje. Przy sprzedaży kupujący płaci prowizję w wysokości 2%.",
   "delivery_eyebrow": "Budowa i przekazanie",
   "delivery_heading": "Postęp budowy i przekazanie",
   "construction_stage": "Etap budowy",
@@ -260,5 +260,6 @@
   "sl_note": "W linii prostej, wartości przybliżone; drogą odległości są większe. Dotknij obrazu, aby powiększyć wszystkie cztery mapy.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Urząd Gminy Döşemealtı",
-  "sl_orfe": "Wioska wakacyjna Orfe"
+  "sl_orfe": "Wioska wakacyjna Orfe",
+  "price_terms": "W podanym przedziale możliwe są niewielkie negocjacje. Przy sprzedaży kupujący płaci prowizję w wysokości 2%."
 }

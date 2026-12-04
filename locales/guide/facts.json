@@ -137,6 +137,14 @@
       "source": "Proje sahibinin mesafe görselleri (villa_mesafe_1..4); villalardan ölçüldüğü kullanıcıca teyit edildi",
       "source_note": "Yalnızca kuş uçuşu; yol mesafesi değil. Sitede kaynak linki yok.",
       "verified": "2026-12-04"
+    },
+    {
+      "id": "sales_terms",
+      "value": "Tüm villalar satışta; fiyat talep üzerine, €820.000–€850.000 aralığında sınırlı pazarlık; alıcıdan %2 komisyon",
+      "status": "operational",
+      "source": "Proje sahibi (kullanıcı) teyidi",
+      "source_note": "Sitede kaynak linki yok.",
+      "verified": "2026-12-04"
     }
   ],
   "not_published_unverified": [

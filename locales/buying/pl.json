@@ -59,6 +59,7 @@
       "h2": "Koszty zakupu nieruchomości w Turcji",
       "list": [
         "Opłata za przeniesienie własności: 4% zadeklarowanej ceny sprzedaży, ustawowo podzielona po 2% dla kupującego i 2% dla sprzedającego, choć strony mogą uzgodnić inny podział. Zadeklarowana cena nie może być niższa od wartości podatkowej nieruchomości.",
+        "Prowizja od sprzedaży Kayasis: 2% ceny sprzedaży, płaci kupujący.",
         "Ubezpieczenie od trzęsień ziemi DASK: niewysoka roczna składka zależna od powierzchni i rodzaju budynku.",
         "Operat szacunkowy: wynagrodzenie rzeczoznawcy, jeśli operat jest wymagany.",
         "Opłaty za tłumacza, tłumaczenia i notariusza.",
@@ -94,7 +95,7 @@
   "faq_heading": "Najczęściej zadawane pytania",
   "faq": [
     {"q": "Czy cudzoziemiec może kupić nieruchomość w Antalyi?", "a": "Tak. Obywatele większości państw mogą kupować nieruchomości mieszkalne w Turcji na własne nazwisko. Ograniczenia mogą wynikać z obywatelstwa, położenia w pobliżu stref wojskowych lub stref bezpieczeństwa oraz łącznej posiadanej powierzchni, a urząd rejestru gruntów weryfikuje każdą transakcję."},
-    {"q": "Ile kosztuje zakup nieruchomości w Turcji?", "a": "Głównym kosztem jest opłata za przeniesienie własności w wysokości 4% zadeklarowanej ceny, ustawowo podzielona po 2% dla kupującego i 2% dla sprzedającego. Do tego dochodzą ubezpieczenie DASK, opłaty za tłumaczenia i notariusza, wynagrodzenie prawnika oraz, w razie potrzeby, operat szacunkowy. Przy nowych nieruchomościach może obowiązywać VAT, przy czym kupujący z zagranicy płacący w walucie obcej mogą skorzystać ze zwolnienia."},
+    {"q": "Ile kosztuje zakup nieruchomości w Turcji?", "a": "Głównym kosztem jest opłata za przeniesienie własności w wysokości 4% zadeklarowanej ceny, ustawowo podzielona po 2% dla kupującego i 2% dla sprzedającego. Do tego dochodzą ubezpieczenie DASK, opłaty za tłumaczenia i notariusza, wynagrodzenie prawnika oraz, w razie potrzeby, operat szacunkowy. Przy nowych nieruchomościach może obowiązywać VAT, przy czym kupujący z zagranicy płacący w walucie obcej mogą skorzystać ze zwolnienia. W Kayasis kupujący płaci dodatkowo prowizję w wysokości 2% ceny sprzedaży."},
     {"q": "Czym jest system bezpiecznych płatności?", "a": "Od 1 grudnia 2026 roku płatności za nieruchomości dokonywane gotówką, przelewem lub w systemie EFT przechodzą przez system Ministerstwa Handlu, który przechowuje środki do czasu zakończenia przeniesienia własności, a następnie przekazuje je sprzedającemu."},
     {"q": "Czy zakup domu w Antalyi pozwala uzyskać zezwolenie na pobyt?", "a": "Posiadanie domu o wartości co najmniej 200 000 USD może stanowić podstawę wniosku o krótkoterminowe zezwolenie na pobyt, które można przedłużać, dopóki są Państwo właścicielem nieruchomości. Wymagane jest również ubezpieczenie zdrowotne."},
     {"q": "Czy zakup willi może prowadzić do uzyskania obywatelstwa tureckiego?", "a": "Zakup za co najmniej 400 000 USD, w pełni opłacony i utrzymany przez trzy lata, może stanowić podstawę wniosku o obywatelstwo tureckie. Spełnienie warunków zależy od wyceny, płatności i wniosku, dlatego warto zasięgnąć niezależnej porady prawnej."},

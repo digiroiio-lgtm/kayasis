@@ -59,6 +59,7 @@
       "h2": "Türkiye’de ev almanın masrafları",
       "list": [
         "Tapu harcı: beyan edilen satış bedelinin %4’ü; kanunen %2’si alıcıya, %2’si satıcıya aittir, ancak taraflar aksini kararlaştırabilir. Beyan edilen bedel, mülkün vergi değerinden düşük olamaz.",
+        "Kayasis satış komisyonu: satış bedelinin %2’si, alıcı tarafından ödenir.",
         "DASK deprem sigortası: binanın büyüklüğüne ve türüne göre belirlenen makul bir yıllık prim.",
         "Değerleme raporu: rapor gerektiğinde değerleme uzmanının ücreti.",
         "Tercüman, çeviri ve noter ücretleri.",
@@ -94,7 +95,7 @@
   "faq_heading": "Kısa cevaplar",
   "faq": [
     {"q": "Yabancılar Antalya’da mülk satın alabilir mi?", "a": "Evet. Çoğu ülkenin vatandaşı Türkiye’de kendi adına konut satın alabilir. Uyruğa göre, askerî veya güvenlik bölgelerinin yakınında ve sahip olunan toplam yüzölçümü bakımından kısıtlamalar uygulanabilir; tapu müdürlüğü her satışı kontrol eder."},
-    {"q": "Türkiye’de ev almanın maliyeti nedir?", "a": "Ana masraf, beyan edilen bedelin %4’ü olan tapu harcıdır; kanunen %2’si alıcıya, %2’si satıcıya aittir. Buna DASK sigortası, çeviri ve noter ücretleri, avukatlık ücretleri ve gerektiğinde değerleme raporu eklenir. Yeni konutlarda KDV uygulanabilir; döviz ile ödeme yapan yabancı alıcılar için istisna mümkündür."},
+    {"q": "Türkiye’de ev almanın maliyeti nedir?", "a": "Ana masraf, beyan edilen bedelin %4’ü olan tapu harcıdır; kanunen %2’si alıcıya, %2’si satıcıya aittir. Buna DASK sigortası, çeviri ve noter ücretleri, avukatlık ücretleri ve gerektiğinde değerleme raporu eklenir. Yeni konutlarda KDV uygulanabilir; döviz ile ödeme yapan yabancı alıcılar için istisna mümkündür. Kayasis’te ayrıca alıcıdan satış bedelinin %2’si komisyon alınır."},
     {"q": "Güvenli Ödeme Sistemi nedir?", "a": "1 Aralık 2026’dan itibaren nakit, havale veya EFT yoluyla yapılan gayrimenkul ödemeleri, parayı tapu devri tamamlanana kadar tutan ve ardından satıcıya aktaran Ticaret Bakanlığı sistemi üzerinden yapılır."},
     {"q": "Antalya’da ev alarak ikamet izni alabilir miyim?", "a": "Değeri en az 200.000 USD olan bir konuta sahip olmak, kısa dönem ikamet izni başvurusunu destekleyebilir; bu izin mülkün sahibi olduğunuz sürece uzatılabilir. Ayrıca sağlık sigortası da gereklidir."},
     {"q": "Villa satın almak Türk vatandaşlığı sağlayabilir mi?", "a": "Bedeli tamamen ödenmiş ve üç yıl elde tutulan en az 400.000 USD tutarında bir alım, Türk vatandaşlığı başvurusunu destekleyebilir. Uygunluk değerlemeye, ödemeye ve başvuruya bağlıdır; bu nedenle bağımsız hukuki danışmanlık alın."},

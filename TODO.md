@@ -21,10 +21,11 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 ## Veri bekleyenler
 
 - [ ] Proje yapısal verileri (kullanıcı gönderecek) → yapısal veri (schema) + ilgili alanlar.
-- [ ] Tip A/B rakamları (oda, banyo, net m², kat, arsa), 10 villanın durumu ve fiyatı → `locales/villas.json`.
+- [ ] Tip A/B rakamları (oda, banyo, net m², kat, arsa), villa fiyatları (şu an talep üzerine) ve arsa m² → `locales/villas.json`.
 - [ ] İnşaat aşaması, teslim tarihi, ankastre mutfak durumu → `locales/villas.json` → `delivery`.
 - [ ] Villa giriş kapısından ölçülen mesafeler (17 nokta) → `location.destinations`, `measured_from: "project"`.
 - [ ] Satış danışmanı adı, telefon, konuşulan diller → `locales/villas.json` → `sales`.
+- [x] Tüm villalar satışta; fiyat talep üzerine, aralıkta sınırlı pazarlık, alıcıdan %2 komisyon (fiyat bloğu, müsaitlik notu, alım rehberi masraflar + SSS; kaynak facts.json → sales_terms).
 - [x] Villa E = Tip A, Villa G = Tip B; villa 1–5 Tip A, 6–10 Tip B (kullanıcı teyidi).
 - [x] Villa E ve Villa G panoları (KAD Architects) eklendi: plan kırpmaları #planlar'da, render kırpmaları galeride (Dış mekân). Kaynak: `photos-src/board-villa-*.png` (source_only).
 - [ ] Panolarda ölçü/m² yok → oda alanları, net/brüt m², oda-banyo sayıları satış ekibinden gelince `types` + `plans.rooms` doldurulacak. Diğer villaların planları gelirse aynı yöntemle eklenir.

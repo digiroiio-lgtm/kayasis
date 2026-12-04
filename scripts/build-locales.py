@@ -99,7 +99,7 @@ def villa_list(msg, code):
     columns = [
         (label, key, kind)
         for label, key, kind in [("type_col", "type", "type"), ("plot_col", "plot_m2", "m2"), ("price_col", "price_eur", "eur")]
-        if any(v[key] is not None for v in villas)
+        if any(v[key] is not None for v in villas) or (key == "price_eur" and DATA["sales"].get("price_on_request"))
     ]
     items = []
     for villa in villas:

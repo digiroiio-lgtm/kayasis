@@ -59,6 +59,7 @@
       "h2": "Kaufnebenkosten beim Immobilienkauf in der Türkei",
       "list": [
         "Grundbuchgebühr (Tapu-Gebühr): 4 % des angegebenen Kaufpreises, gesetzlich aufgeteilt in 2 % für den Käufer und 2 % für den Verkäufer, wobei die Parteien etwas anderes vereinbaren können. Der angegebene Kaufpreis darf nicht unter dem steuerlichen Wert der Immobilie liegen.",
+        "Kayasis-Verkaufsprovision: 2 % des Kaufpreises, vom Käufer zu zahlen.",
         "DASK-Erdbebenversicherung: eine moderate Jahresprämie, die sich nach Größe und Bauart des Gebäudes richtet.",
         "Wertgutachten: das Honorar des Gutachters, sofern ein Gutachten erforderlich ist.",
         "Kosten für Dolmetscher, Übersetzungen und Notar.",
@@ -94,7 +95,7 @@
   "faq_heading": "Kurz beantwortet",
   "faq": [
     {"q": "Dürfen Ausländer in Antalya eine Immobilie kaufen?", "a": "Ja. Die meisten Staatsangehörigen können in der Türkei Wohneigentum auf den eigenen Namen erwerben. Beschränkungen können je nach Staatsangehörigkeit, in der Nähe von Militär- oder Sicherheitszonen sowie für die insgesamt besessene Fläche gelten, und das Grundbuchamt prüft jeden Verkauf."},
-    {"q": "Was kostet der Immobilienkauf in der Türkei?", "a": "Der größte Kostenpunkt ist die Grundbuchgebühr (Tapu-Gebühr) von 4 % des angegebenen Kaufpreises, gesetzlich aufgeteilt in 2 % für den Käufer und 2 % für den Verkäufer. Hinzu kommen die DASK-Versicherung, Übersetzungs- und Notarkosten, Anwaltshonorare und bei Bedarf ein Wertgutachten. Bei Neubauten kann Mehrwertsteuer anfallen; für ausländische Käufer, die in Fremdwährung zahlen, ist eine Befreiung möglich."},
+    {"q": "Was kostet der Immobilienkauf in der Türkei?", "a": "Der größte Kostenpunkt ist die Grundbuchgebühr (Tapu-Gebühr) von 4 % des angegebenen Kaufpreises, gesetzlich aufgeteilt in 2 % für den Käufer und 2 % für den Verkäufer. Hinzu kommen die DASK-Versicherung, Übersetzungs- und Notarkosten, Anwaltshonorare und bei Bedarf ein Wertgutachten. Bei Neubauten kann Mehrwertsteuer anfallen; für ausländische Käufer, die in Fremdwährung zahlen, ist eine Befreiung möglich. Bei Kayasis zahlt der Käufer zusätzlich eine Provision von 2 % des Kaufpreises."},
     {"q": "Was ist das sichere Zahlungssystem?", "a": "Ab dem 1. Dezember 2026 laufen Immobilienzahlungen, die in bar, per Überweisung oder per EFT geleistet werden, über ein System des Handelsministeriums, das das Geld verwahrt, bis die Eigentumsübertragung abgeschlossen ist, und es dann an den Verkäufer freigibt."},
     {"q": "Erhalte ich durch den Kauf einer Immobilie in Antalya eine Aufenthaltserlaubnis?", "a": "Der Besitz einer Wohnimmobilie im Wert von mindestens 200.000 USD kann einen Antrag auf eine kurzfristige Aufenthaltserlaubnis stützen, die verlängert werden kann, solange Sie Eigentümer der Immobilie sind. Zusätzlich ist eine Krankenversicherung erforderlich."},
     {"q": "Kann der Kauf einer Villa zur türkischen Staatsbürgerschaft führen?", "a": "Ein Kauf im Wert von mindestens 400.000 USD, vollständig bezahlt und drei Jahre lang gehalten, kann einen Antrag auf die türkische Staatsbürgerschaft stützen. Die Berechtigung hängt vom Gutachten, der Zahlung und dem Antrag ab. Holen Sie daher unabhängigen Rechtsrat ein."},
