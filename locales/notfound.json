@@ -1,0 +1,56 @@
+{
+ "tr": {
+  "title": "Sayfa bulunamadı | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "Aradığınız sayfa bulunamadı",
+  "text": "Adres değişmiş ya da yanlış yazılmış olabilir. Ana sayfadan devam edebilir veya doğrudan bizimle iletişime geçebilirsiniz.",
+  "home": "Ana sayfa",
+  "villas": "Villalar ve fiyatlar",
+  "contact": "İletişim"
+ },
+ "en": {
+  "title": "Page not found | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "We couldn’t find that page",
+  "text": "The address may have changed or been mistyped. Continue from the home page or get in touch with us directly.",
+  "home": "Home",
+  "villas": "Villas and prices",
+  "contact": "Contact"
+ },
+ "de": {
+  "title": "Seite nicht gefunden | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "Diese Seite wurde nicht gefunden",
+  "text": "Die Adresse hat sich vielleicht geändert oder wurde falsch eingegeben. Machen Sie auf der Startseite weiter oder kontaktieren Sie uns direkt.",
+  "home": "Startseite",
+  "villas": "Villen und Preise",
+  "contact": "Kontakt"
+ },
+ "fr": {
+  "title": "Page introuvable | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "Cette page est introuvable",
+  "text": "L’adresse a peut-être changé ou contient une erreur. Poursuivez depuis l’accueil ou contactez-nous directement.",
+  "home": "Accueil",
+  "villas": "Villas et prix",
+  "contact": "Contact"
+ },
+ "pl": {
+  "title": "Nie znaleziono strony | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "Nie znaleźliśmy tej strony",
+  "text": "Adres mógł się zmienić lub zawierać błąd. Przejdź do strony głównej lub skontaktuj się z nami bezpośrednio.",
+  "home": "Strona główna",
+  "villas": "Wille i ceny",
+  "contact": "Kontakt"
+ },
+ "nl": {
+  "title": "Pagina niet gevonden | Kayasis Villas",
+  "eyebrow": "404",
+  "h1": "Deze pagina bestaat niet",
+  "text": "Het adres is mogelijk gewijzigd of verkeerd getypt. Ga verder op de homepage of neem direct contact met ons op.",
+  "home": "Home",
+  "villas": "Villa’s en prijzen",
+  "contact": "Contact"
+ }
+}
