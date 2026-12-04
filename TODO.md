@@ -56,6 +56,11 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [x] 404 sayfası: `404.html`, 10 dil (adres yolundan ya da tarayıcı dilinden seçer), metinler `locales/notfound.json`.
 - [ ] Arama hacimlerini doğrula (Semrush birimi veya Keyword Planner) ve başlıkları rakama göre gözden geçir.
 
+## B2B partner paneli (/panel/)
+- [ ] Firmaları sihirbazla ekle; kayıtlar yalnızca o tarayıcıda durur, haftada bir Excel/JSON yedeği al.
+- [ ] Başlangıç listesindeki 13 firmanın web sitesi ve karar vericileri doğrulanacak (site adresi uydurulmadı).
+- [ ] Almanya, Hollanda, Fransa için daha derin yerel araştırma.
+
 ## Düzenli bakım
 
 - [ ] Rehberlerdeki mevzuat ve bölge bilgilerini 3 ayda bir kontrol et; kaynaklar `locales/guide/facts.json`.
