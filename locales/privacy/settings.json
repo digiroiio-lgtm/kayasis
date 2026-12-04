@@ -1,5 +1,5 @@
 {
- "_how": "Gizlilik sayfası. published false iken sayfa yalnızca .preview/ klasörüne üretilir (yayına gitmez); alt bilgide ve formlarda link yoktur, sitemap'e girmez. Yayın için: avukat onayı, tüm [köşeli parantez] alanları dolu, 4 dilin çevirisi (_translation_pending kalkar), updated tarihi, sonra published true.",
- "published": false,
- "updated": null
+ "_how": "Gizlilik sayfası. published false iken sayfa yalnızca .preview/ klasörüne üretilir (yayına gitmez); alt bilgide ve formlarda link yoktur, sitemap'e girmez. Yayın için: avukat onayı, tüm [köşeli parantez] alanları dolu, tüm dillerin çevirisi (_translation_pending kalkar), updated tarihi, sonra published true.",
+ "published": true,
+ "updated": "2026-12-04"
 }
