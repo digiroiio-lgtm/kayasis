@@ -141,7 +141,7 @@
     {
       "id": "dressing",
       "title": "Vaatehuone",
-      "text": "Valaistut lasiovelliset vaatekaapit, joissa peili- ja savulasiovet."
+      "text": "Valaistut lasiset vaatekaapit, joissa peili- ja savulasiovet."
     },
     {
       "id": "bathrooms",
@@ -203,5 +203,5 @@
   ],
   "tod_slider": "Vuorokaudenaika",
   "tod_play": "Toista",
-  "tod_pause": "Tauko"
+  "tod_pause": "Keskeytä"
 }

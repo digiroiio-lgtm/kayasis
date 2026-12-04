@@ -59,7 +59,7 @@
       "h2": "Kiinteistön oston kulut Turkissa",
       "list": [
         "Lainhuutomaksu: 4% ilmoitetusta kauppahinnasta. Laissa se on jaettu niin, että ostaja maksaa 2% ja myyjä 2%, mutta osapuolet voivat sopia toisin. Ilmoitettu hinta ei voi olla kiinteistön verotusarvoa alhaisempi.",
-        "Kayasiksen myyntipalkkio: 2% kauppahinnasta, ostajan maksettavaksi.",
+        "Kayasisin myyntipalkkio: 2% kauppahinnasta, ostajan maksettavaksi.",
         "DASK-maanjäristysvakuutus: kohtuullinen vuosimaksu, joka määräytyy rakennuksen koon ja tyypin mukaan.",
         "Arviolausunto: arvioijan palkkio, jos lausuntoa tarvitaan.",
         "Tulkki-, käännös- ja notaarimaksut.",
@@ -72,7 +72,7 @@
       "id": "residence",
       "h2": "Oleskelulupa kiinteistön omistuksen perusteella",
       "paragraphs": [
-        "Kodin omistaminen voi tukea lyhytaikaisen oleskeluluvan hakemusta. Lokakuusta 2023 lähtien asunnon arvon on oltava arviolausunnolla osoitettuna vähintään 200 000 USD, ja arvon on muodostuttava yhdestä asunnosta eikä useasta yhteenlasketusta kiinteistöstä.",
+        "Kodin omistaminen voi tukea lyhytaikaisen oleskeluluvan hakemusta. Lokakuusta 2023 lähtien asunnon arvon on oltava arviolausunnolla osoitettuna vähintään 200 000 USD, ja arvon on muodostuttava yhdestä asunnosta eikä useasta yhteenlasketusta kiinteistöstä.",
         "Tarvitset lisäksi sairausvakuutuksen, joka kattaa luvan voimassaoloajan. Lupa myönnetään yleensä enintään kahdeksi vuodeksi, ja sen voi uusia niin kauan kuin omistat kiinteistön. Oleskelulupa on itse ostosta erillinen prosessi."
       ]
     },
@@ -80,13 +80,13 @@
       "id": "citizenship",
       "h2": "Turkin kansalaisuus kiinteistösijoituksen kautta",
       "paragraphs": [
-        "Ulkomaalaiset, jotka ostavat vähintään 400 000 USD:n arvoisen kiinteistön, voivat hakea Turkin kansalaisuutta. Arvo vahvistetaan virallisella arviolla, koko summa on maksettava eikä sitä saa rahoittaa luotolla, ja lainhuutoasiakirjaan tehdään merkintä, ettei kiinteistöä myydä kolmeen vuoteen. Puoliso ja alle 18-vuotiaat lapset voidaan yleensä sisällyttää samaan hakemukseen.",
-        "Kayasiksen ohjeelliset hinnat ylittävät tämän rajan, mutta oikeus kansalaisuuteen riippuu maksusta, arviosta ja itse hakemuksesta. Hanki riippumatonta oikeudellista neuvontaa ennen kuin luotat siihen, että osto johtaa kansalaisuuteen."
+        "Ulkomaalaiset, jotka ostavat vähintään 400 000 USD:n arvoisen kiinteistön, voivat hakea Turkin kansalaisuutta. Arvo vahvistetaan virallisella arviolla, koko summa on maksettava eikä sitä saa rahoittaa luotolla, ja lainhuutoasiakirjaan tehdään merkintä, ettei kiinteistöä myydä kolmeen vuoteen. Puoliso ja alle 18-vuotiaat lapset voidaan yleensä sisällyttää samaan hakemukseen.",
+        "Kayasisin ohjeelliset hinnat ylittävät tämän rajan, mutta oikeus kansalaisuuteen riippuu maksusta, arviosta ja itse hakemuksesta. Hanki riippumatonta oikeudellista neuvontaa ennen kuin luotat siihen, että osto johtaa kansalaisuuteen."
       ]
     },
     {
       "id": "kayasis",
-      "h2": "Huvilan osto Kayasiksesta",
+      "h2": "Huvilan osto Kayasisista",
       "paragraphs": [
         "Myyntitiimimme toimittaa valitsemasi huvilan asiakirjat, selittää maksusuunnitelman ja järjestää esittelyjä tai videoesittelyn verkossa. Suosittelemme, että jokainen ostaja valtuuttaa riippumattoman asianajajan, ja teemme yhteistyötä asianajajasi kanssa koko prosessin ajan."
       ]
@@ -94,14 +94,14 @@
   ],
   "faq_heading": "Lyhyet vastaukset",
   "faq": [
-    {"q": "Voivatko ulkomaalaiset ostaa kiinteistön Antalyasta?", "a": "Kyllä. Useimpien maiden kansalaiset voivat ostaa asuinkiinteistön Turkista omiin nimiinsä. Rajoituksia voi koskea tiettyjä kansalaisuuksia, sotilas- tai turvallisuusalueiden läheisyyttä ja omistettua kokonaispinta-alaa, ja maarekisteriviranomainen tarkistaa jokaisen kaupan."},
-    {"q": "Paljonko kiinteistön osto Turkista maksaa?", "a": "Suurin kulu on lainhuutomaksu, 4% ilmoitetusta hinnasta, joka on laissa jaettu niin, että ostaja maksaa 2% ja myyjä 2%. Lisäksi tulevat DASK-vakuutus, käännös- ja notaarimaksut, asianajopalkkiot ja tarvittaessa arviolausunto. Uusista asunnoista voidaan periä arvonlisäveroa, mutta ulkomaan valuutassa maksaville ulkomaisille ostajille vapautus on mahdollinen. Kayasiksessa ostaja maksaa lisäksi 2%:n palkkion kauppahinnasta."},
+    {"q": "Voivatko ulkomaalaiset ostaa kiinteistön Antalyasta?", "a": "Kyllä. Useimpien maiden kansalaiset voivat ostaa asuinkiinteistön Turkista omiin nimiinsä. Rajoituksia voidaan soveltaa kansalaisuuden perusteella, sotilas- tai turvallisuusalueiden läheisyydessä ja omistetun kokonaispinta-alan mukaan, ja maarekisteriviranomainen tarkistaa jokaisen kaupan."},
+    {"q": "Paljonko kiinteistön osto Turkista maksaa?", "a": "Suurin kulu on lainhuutomaksu, 4% ilmoitetusta hinnasta, joka on laissa jaettu niin, että ostaja maksaa 2% ja myyjä 2%. Lisäksi tulevat DASK-vakuutus, käännös- ja notaarimaksut, asianajopalkkiot ja tarvittaessa arviolausunto. Uusista asunnoista voidaan periä arvonlisäveroa, mutta ulkomaan valuutassa maksaville ulkomaisille ostajille vapautus on mahdollinen. Kayasisissa ostaja maksaa lisäksi 2%:n palkkion kauppahinnasta."},
     {"q": "Mikä on turvallinen maksujärjestelmä?", "a": "1. joulukuuta 2026 alkaen käteisellä, tilisiirrolla tai EFT-siirrolla maksettavat kiinteistömaksut kulkevat kauppaministeriön järjestelmän kautta. Järjestelmä pitää rahat hallussaan, kunnes omistusoikeuden siirto on saatettu päätökseen, ja vapauttaa ne sitten myyjälle."},
-    {"q": "Voinko saada oleskeluluvan ostamalla kodin Antalyasta?", "a": "Vähintään 200 000 USD:n arvoisen kodin omistaminen voi tukea lyhytaikaisen oleskeluluvan hakemusta. Luvan voi uusia niin kauan kuin omistat kiinteistön. Lisäksi vaaditaan sairausvakuutus."},
-    {"q": "Voiko huvilan osto johtaa Turkin kansalaisuuteen?", "a": "Vähintään 400 000 USD:n arvoinen, kokonaan maksettu ja kolme vuotta omistettu kiinteistö voi tukea Turkin kansalaisuushakemusta. Oikeus riippuu arviosta, maksusta ja hakemuksesta, joten hanki riippumatonta oikeudellista neuvontaa."},
+    {"q": "Voinko saada oleskeluluvan ostamalla kodin Antalyasta?", "a": "Vähintään 200 000 USD:n arvoisen kodin omistaminen voi tukea lyhytaikaisen oleskeluluvan hakemusta. Luvan voi uusia niin kauan kuin omistat kiinteistön. Lisäksi vaaditaan sairausvakuutus."},
+    {"q": "Voiko huvilan osto johtaa Turkin kansalaisuuteen?", "a": "Vähintään 400 000 USD:n arvoinen, kokonaan maksettu ja kolme vuotta omistettu kiinteistö voi tukea Turkin kansalaisuushakemusta. Oikeus riippuu arviosta, maksusta ja hakemuksesta, joten hanki riippumatonta oikeudellista neuvontaa."},
     {"q": "Tarvitsenko asianajajan ostaessani kiinteistön Turkista?", "a": "Se ei ole pakollista, mutta suosittelemme painokkaasti riippumatonta asianajajaa, joka tarkistaa lainhuutoasiakirjan, luvat ja sopimuksen sekä opastaa sinua maksussa ja rekisteröinnissä."}
   ],
-  "cta_heading": "Suunnitteletko ostoa Kayasiksesta?",
+  "cta_heading": "Suunnitteletko ostoa Kayasisista?",
   "cta_text": "Kysy myyntitiimiltämme tietystä huvilasta, sen asiakirjoista ja maksusuunnitelmasta tai varaa yksityisesittely.",
   "cta_button": "Varaa yksityisesittely",
   "footer_link": "Asunnon osto Antalyasta"
