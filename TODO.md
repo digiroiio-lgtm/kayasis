@@ -27,6 +27,14 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] Vaziyet planı (tıklanabilir plan için), kat planları, video / 360° tur linki.
 - [ ] Lisanslı çevre fotoğrafları (en az 3) → çevre galerisi.
 
+## Sonra devam: "Neden bu konum?" stok görselleri
+
+- [ ] 3 karta telifsiz stok görsel: Yakında eğitim (genel çalışma/kitap görseli, belirli bir okul değil), Sağlığa erişim (sade hastane/klinik, yüz ve marka yok), Sahil yaşamı (yalnızca gerçek Antalya/Konyaaltı sahili).
+  - Engel: Unsplash/Pexels otomatik indirmeyi bot korumasıyla engelliyor. İki yol: (1) kullanıcı 3 fotoğrafı indirip gönderir, (2) Unsplash geliştirici API anahtarı eklenir.
+  - Adaylar (lisansı sayfada teyit et, unsplash.com/photos/...): sahil MdshtB1VOj8, oi5reIe1SBc, UgOfwerDxzQ; eğitim HNjWq8WPyoY; sağlık Pk-KuizxQv8, LwXMl6IL-0k.
+  - Uygulama: `images/loc-education|loc-health|loc-coast-{640,1600}.webp` (4:5), `scripts/build-locales.py` → `WHY_CARDS`, 6 dilde `alt_why_education/health/coast` (+ mevcut 2 Kayasis fotoğrafına alt metin), kaynak kaydı `locales/guide/facts.json` → `image_credits` (sitede link yok).
+  - Villa içi kartlarına ve ışık bloğuna stok görsel konmaz.
+
 ## Yayın öncesi
 
 - [ ] "Yabancı olarak Antalya'da mülk almak" rehberini avukata okut (Güvenli Ödeme Sistemi, DAB, ikamet/vatandaşlık eşikleri, KDV istisnası).
