@@ -26,7 +26,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] Villa giriş kapısından ölçülen mesafeler (17 nokta) → `location.destinations`, `measured_from: "project"`.
 - [ ] Satış danışmanı adı, telefon, konuşulan diller → `locales/villas.json` → `sales`.
 - [x] Villa 9 ve 10: sakinleri yaşıyor (status lived_in, satış linki yok); "Kayasis’te yaşam başladı" bölümü (#yasam).
-- [ ] Sakin görüşleri: yazılı onayla, isimsiz ("Villa 09 sakini") → villas.json → residents.quotes (6 dil). 1–8 satışta; fiyat talep üzerine, aralıkta sınırlı pazarlık, alıcıdan %2 komisyon (fiyat bloğu, müsaitlik notu, alım rehberi masraflar + SSS; kaynak facts.json → sales_terms).
+- [ ] Sakin görüşleri: yazılı onayla, isimsiz ("Villa 09 sakini") → villas.json → residents.quotes (6 dil).
+- [x] Villa 1–8 satışta; fiyat talep üzerine, aralıkta sınırlı pazarlık, alıcıdan %2 komisyon (fiyat bloğu, müsaitlik notu, alım rehberi masraflar + SSS; kaynak facts.json → sales_terms).
 - [x] Villa E = Tip A, Villa G = Tip B; villa 1–5 Tip A, 6–10 Tip B (kullanıcı teyidi).
 - [x] Villa E ve Villa G panoları (KAD Architects) eklendi: plan kırpmaları #planlar'da, render kırpmaları galeride (Dış mekân). Kaynak: `photos-src/board-villa-*.png` (source_only).
 - [ ] Panolarda ölçü/m² yok → oda alanları, net/brüt m², oda-banyo sayıları satış ekibinden gelince `types` + `plans.rooms` doldurulacak. Diğer villaların planları gelirse aynı yöntemle eklenir.
@@ -38,6 +39,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [x] 3 karta Unsplash License görselleri eklendi (eğitim: çalışma masası, sağlık: sade hastane koridoru, sahil: Konyaaltı). `photos-src/loc-*.jpg` → `locales/photos.json`; kaynak ve fotoğrafçı `locales/guide/facts.json` → `image_credits` (sitede link yok). Villa içi kartlarına ve ışık bloğuna stok görsel konmaz.
 
 ## Yayın öncesi
+
+- [x] Kök klasördeki 24 ham fotoğraf kaldırıldı (kopyaları `photos-src/` içinde; yayına gidiyorlardı).
 
 - [ ] "Yabancı olarak Antalya'da mülk almak" rehberini avukata okut (Güvenli Ödeme Sistemi, DAB, ikamet/vatandaşlık eşikleri, KDV istisnası).
 - [ ] Kayasis villalarında yabancıya KDV istisnasının uygulanıp uygulanamayacağını satış ekibine sor.
