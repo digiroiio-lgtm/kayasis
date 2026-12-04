@@ -1,0 +1,74 @@
+{
+  "page_title": "Partnerschaften für Makler und Agenturen | Kayasis Villas, Antalya",
+  "meta_description": "Internationale Immobilienagenturen und Makler, deren Kunden in der Türkei Immobilien kaufen, können mit Kayasis Villas zusammenarbeiten: zehn freistehende Villen in Döşemealtı, Antalya.",
+  "breadcrumb_home": "Kayasis Villas",
+  "breadcrumb_page": "Partnerschaften",
+  "eyebrow": "B2B · Partnerschaften für Agenturen",
+  "h1": "Partner von Kayasis Villas: Gemeinschaftsgeschäft für internationale Makler",
+  "subtitle": "Ihr Partner vor Ort für Kunden, die in Antalya kaufen.",
+  "intro": "Wir arbeiten mit etablierten internationalen Immobilienagenturen, Immobilienberatern und unabhängigen Maklern zusammen, deren Kunden ein Eigenheim in der Türkei suchen. Stellen Sie Ihren Kunden Kayasis Villas vor – wir übernehmen alles vor Ort: Projektinformationen, Besichtigungen und die Koordination in Antalya.",
+  "cta_partner": "Partner werden",
+  "cta_buyer": "Suchauftrag übermitteln",
+  "blocks_heading": "Was wir unseren Partnern bieten",
+  "blocks": [
+    {
+      "title": "Das Kayasis-Portfolio",
+      "text": "Zehn freistehende Villen in zwei Grundrissvarianten, entworfen von KAD Architect, in Döşemealtı, Antalya. Aktuelle Verfügbarkeit und Preise bestätigt unser Vertriebsteam auf Anfrage."
+    },
+    {
+      "title": "Kundenvermittlung und Gemeinschaftsgeschäft",
+      "text": "Vermitteln Sie einen Kunden oder verkaufen Sie gemeinsam mit uns. Provision und Zuständigkeiten werden für jede Partnerschaft schriftlich vereinbart, bevor ein Kunde vorgestellt wird."
+    },
+    {
+      "title": "Vertriebsunterlagen",
+      "text": "Projektfotos, Informationen zur Architektur und Grundrisse auf Anfrage sowie eine Projektwebsite in sechs Sprachen, die Sie mit Ihren Kunden teilen können."
+    },
+    {
+      "title": "Unterstützung vor Ort",
+      "text": "Persönliche Besichtigungen in Antalya, Online-Videoführungen für Kunden im Ausland und ein direkter Draht zu unserem Vertriebsteam per WhatsApp."
+    }
+  ],
+  "form_heading": "Partnerbewerbung",
+  "form_intro": "Stellen Sie uns Ihre Agentur vor. Unser Vertriebsteam beantwortet jede Bewerbung per E-Mail.",
+  "f_company": "Firmenname",
+  "f_country": "Land des Firmensitzes",
+  "f_website": "Website",
+  "f_contact": "Ansprechpartner",
+  "f_email": "Geschäftliche E-Mail-Adresse",
+  "f_markets": "Wichtigste Herkunftsmärkte Ihrer Kunden",
+  "f_markets_hint": "z. B. Deutschland, Polen, Großbritannien",
+  "f_focus": "Immobilienschwerpunkt",
+  "o_focus_villas": "Villen",
+  "o_focus_residences": "Residenzen und Wohnungen",
+  "o_focus_investment": "Anlageimmobilien",
+  "f_experience": "Erfahrung im Verkauf in der Türkei",
+  "o_exp_none": "Noch keine",
+  "o_exp_short": "1–3 Jahre",
+  "o_exp_long": "Mehr als 3 Jahre",
+  "f_interest": "Gewünschte Form der Zusammenarbeit",
+  "o_int_cobroker": "Gemeinschaftsgeschäft",
+  "o_int_referral": "Kundenvermittlung",
+  "o_int_buyer": "Suchauftrag",
+  "o_int_info": "Allgemeine Informationen",
+  "f_message": "Nachricht oder Suchauftrag (optional)",
+  "f_submit": "Bewerbung vorbereiten",
+  "f_help": "Senden Sie die vorbereitete Bewerbung über Ihr E-Mail-Programm an das Vertriebsteam von Kayasis Villas.",
+  "f_noscript": "Sie können uns auch direkt schreiben an",
+  "mail_subject": "Partnerbewerbung",
+  "footer": {
+    "col_project": "Kayasis Villas",
+    "architecture": "Architektur",
+    "villa_types": "Villentypen",
+    "villas": "Villen",
+    "gallery": "Galerie",
+    "col_info": "Informationen",
+    "location_guide": "Ratgeber zur Lage",
+    "faq": "FAQ",
+    "contact": "Kontakt",
+    "architect": "Projekt beim Architekten ↗",
+    "col_b2b": "B2B · Partnerschaften für Agenturen",
+    "b2b_text": "Wir arbeiten mit internationalen Immobilienagenturen und Maklern zusammen, deren Kunden in der Türkei Immobilien kaufen.",
+    "b2b_link": "Partner werden →",
+    "back_to_top": "Nach oben"
+  }
+}

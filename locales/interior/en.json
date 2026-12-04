@@ -1,0 +1,94 @@
+{
+  "eyebrow": "Four levels, one flow",
+  "h2": "Inside the villas: basement, ground floor, upper floor and roof terrace",
+  "intro": "Every Kayasis villa is designed by KAD Architect over four levels, with room for many ways of living. The flow between spaces, the way you move through the house and the privacy of each room were considered in detail to create a comfortable home with a warm character.",
+  "overview_sentence": "Each villa is planned over four levels, a basement, ground floor, upper floor and glass-enclosed roof terrace, with a landscaped garden, infinity pool, private parking and its own independent utility connections.",
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "Privacy, arrival and parking",
+      "text": "Details that keep each villa private from its neighbours, from the balconies to the moment you drive in.",
+      "points": [
+        "Vertical timber screens on the balconies",
+        "Automatic shutters, operated by switch or remote control",
+        "Remote-controlled automatic garage door",
+        "Private parking for the villa",
+        "High-quality materials throughout"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Ground floor",
+      "text": "An open, light-filled living level arranged around daily life.",
+      "points": [
+        "Cloakroom at the entrance",
+        "Kitchen open to the living area",
+        "TV wall placed with the sun’s position in mind",
+        "Double-height gallery void for light and space"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Garden and infinity pool",
+      "text": "A private outdoor space designed as carefully as the interior.",
+      "points": [
+        "Infinity pool",
+        "Landscaped garden with an olive tree",
+        "High-quality outdoor paving",
+        "The living area opens directly onto the terrace and pool"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Upper floor",
+      "text": "Bedrooms designed for rest, family life and work.",
+      "points": [
+        "Master bedroom with a walk-in dressing room",
+        "Further bedrooms suited to children or a study"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Roof terrace",
+      "text": "A large terrace enclosed by glass at the top of the villa, ready to be used as a living space of its own.",
+      "points": [
+        "Glass-enclosed terrace",
+        "A large, flexible area"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Basement",
+      "text": "A generous, flexible level that adapts to the way you live.",
+      "points": [
+        "Storage",
+        "Hobby room",
+        "Space to use as you need"
+      ]
+    }
+  ],
+  "spec_cta": "Request the technical specification",
+  "spec_note": "A technical specification and materials information pack, including the brands used, is available on request.",
+  "topic_specs": "Technical specification and materials",
+  "faq_q": "What does each villa include?",
+  "faq_a": "Each of the ten villas is planned over four levels: a flexible basement for storage or hobbies; a ground floor with an entrance cloakroom, a kitchen open to the living area and a double-height gallery void, opening onto the terrace and infinity pool; an upper floor with a master bedroom with walk-in dressing room and further bedrooms; and a large glass-enclosed roof terrace. Timber screens on the balconies, automatic shutters operated by switch or remote control, a remote-controlled garage door and private parking add privacy. Every villa has its own electricity, water, natural gas and infrastructure connections, with no shared bills with neighbours. A technical specification is available on request.",
+  "gallery_categories": {
+    "exterior": "Exterior",
+    "garden": "Garden and pool",
+    "interior": "Interiors",
+    "terrace": "Terrace"
+  },
+  "independent_title": "A fully independent home",
+  "independent_text": "Every villa has its own utility connections. There are no shared bills and no shared energy supply with neighbouring villas.",
+  "independent_points": [
+    "Own electricity installation",
+    "Own water supply",
+    "Own natural gas connection",
+    "Own infrastructure connections"
+  ],
+  "light_eyebrow": "Light and shadow",
+  "light_text": "After dark, the architecture comes into its own: warm light, deep shadow and glass make the play of volumes clearly legible.",
+  "render_label": "Visualisation",
+  "placeholder_label": "Visual coming soon",
+  "light_placeholder": "Night visualisation coming soon"
+}

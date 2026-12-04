@@ -1,0 +1,94 @@
+{
+  "eyebrow": "Dört kat, tek akış",
+  "h2": "Villaların içi: bodrum kat, giriş katı, üst kat ve çatı terası",
+  "intro": "Her Kayasis villası, KAD Architect tarafından dört kat üzerinde ve farklı yaşam biçimlerine yer açacak şekilde tasarlandı. Mekânlar arasındaki akış, ev içindeki dolaşım ve her odanın mahremiyeti ayrıntılı biçimde düşünüldü. Ortaya sıcak karakterli, konforlu bir ev çıktı.",
+  "overview_sentence": "Her villa dört kat üzerinde planlandı: bodrum kat, giriş katı, üst kat ve camla çevrili çatı terası. Villaya peyzajlı bir bahçe, infinity havuz ve villaya özel otopark eşlik ediyor; her villanın tesisat bağlantıları da kendine ait ve bağımsız.",
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "Mahremiyet, giriş ve otopark",
+      "text": "Balkonlardan aracınızla eve girdiğiniz ana kadar, her villanın mahremiyetini komşulara karşı koruyan ayrıntılar.",
+      "points": [
+        "Balkonlarda dikey ahşap latalar",
+        "Tuş veya kumandayla çalışan otomatik panjurlar",
+        "Kumandalı otomatik garaj kapısı",
+        "Villaya özel otopark",
+        "Baştan sona yüksek kaliteli malzemeler"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Giriş katı",
+      "text": "Günlük yaşamın etrafında düzenlenmiş, açık ve aydınlık bir yaşam katı.",
+      "points": [
+        "Girişte vestiyer",
+        "Yaşam alanına açık mutfak",
+        "Güneşin konumu gözetilerek yerleştirilmiş TV duvarı",
+        "Işık ve ferahlık için çift yükseklikte galeri boşluğu"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Bahçe ve infinity havuz",
+      "text": "İç mekânlar kadar özenle tasarlanmış, size ait bir dış mekân.",
+      "points": [
+        "Infinity havuz",
+        "Zeytin ağaçlı peyzajlı bahçe",
+        "Yüksek kaliteli dış mekân zemin kaplaması",
+        "Yaşam alanı doğrudan terasa ve havuza açılır"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Üst kat",
+      "text": "Dinlenme, aile yaşamı ve çalışma için tasarlanmış yatak odaları.",
+      "points": [
+        "Giyinme odalı ebeveyn yatak odası",
+        "Çocuk odası ya da çalışma odası olarak uygun diğer yatak odaları"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Çatı terası",
+      "text": "Villanın en üstünde, camla çevrili geniş bir teras. Başlı başına bir yaşam alanı olarak kullanıma hazır.",
+      "points": [
+        "Camla çevrili teras",
+        "Geniş ve esnek bir alan"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Bodrum kat",
+      "text": "Yaşam biçiminize uyum sağlayan geniş ve esnek bir kat.",
+      "points": [
+        "Depolama alanı",
+        "Hobi odası",
+        "İhtiyacınıza göre kullanabileceğiniz alan"
+      ]
+    }
+  ],
+  "spec_cta": "Teknik şartnameyi talep edin",
+  "spec_note": "Kullanılan markaları da içeren teknik şartname ve malzeme bilgi dosyası talep üzerine sunulur.",
+  "topic_specs": "Teknik şartname ve malzemeler",
+  "faq_q": "Her villada neler var?",
+  "faq_a": "On villanın her biri dört kat üzerinde planlandı: depolama ya da hobiler için esnek bir bodrum kat; girişte vestiyer, yaşam alanına açık mutfak ve çift yükseklikte galeri boşluğu bulunan, terasa ve infinity havuza açılan bir giriş katı; giyinme odalı ebeveyn yatak odası ve diğer yatak odalarının yer aldığı bir üst kat; ve camla çevrili geniş bir çatı terası. Balkonlardaki ahşap latalar, tuş veya kumandayla çalışan otomatik panjurlar, kumandalı otomatik garaj kapısı ve villaya özel otopark mahremiyeti artırır. Her villanın kendine ait elektrik, su, doğalgaz ve altyapı tesisatı bulunur; komşu villalarla ortak fatura yoktur. Teknik şartname talep üzerine sunulur.",
+  "gallery_categories": {
+    "exterior": "Dış mekân",
+    "garden": "Bahçe ve havuz",
+    "interior": "İç mekânlar",
+    "terrace": "Teras"
+  },
+  "independent_title": "Tamamen bağımsız bir ev",
+  "independent_text": "Her villanın tesisat bağlantıları kendine aittir. Komşu villalarla ortak fatura yok; enerji beslemesi de ortak değil.",
+  "independent_points": [
+    "Bağımsız elektrik tesisatı",
+    "Bağımsız su tesisatı",
+    "Bağımsız doğalgaz bağlantısı",
+    "Bağımsız altyapı bağlantıları"
+  ],
+  "light_eyebrow": "Işık ve gölge",
+  "light_text": "Akşam olduğunda mimari kendini gösteriyor: sıcak ışık, derin gölgeler ve cam, kütlelerin oyununu net biçimde ortaya çıkarıyor.",
+  "render_label": "Görselleştirme",
+  "placeholder_label": "Görsel yakında",
+  "light_placeholder": "Gece görselleştirmesi yakında"
+}

@@ -1,0 +1,94 @@
+{
+  "eyebrow": "Vier Ebenen, ein fließendes Ganzes",
+  "h2": "Die Villen von innen: Untergeschoss, Erdgeschoss, Obergeschoss und Dachterrasse",
+  "intro": "Jede Kayasis-Villa wurde von KAD Architect auf vier Ebenen geplant und lässt Raum für ganz unterschiedliche Lebensweisen. Die Übergänge zwischen den Räumen, die Wege durch das Haus und die Privatsphäre jedes Zimmers wurden im Detail durchdacht. So entsteht ein komfortables Zuhause mit warmem Charakter.",
+  "overview_sentence": "Jede Villa erstreckt sich über vier Ebenen – Untergeschoss, Erdgeschoss, Obergeschoss und eine verglaste Dachterrasse – mit angelegtem Garten, Infinity-Pool, privatem Parkplatz und eigenen, unabhängigen Versorgungsanschlüssen.",
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "Privatsphäre, Ankunft und Parken",
+      "text": "Details, die jede Villa vor den Blicken der Nachbarn schützen – von den Balkonen bis zur Einfahrt.",
+      "points": [
+        "Vertikale Holzlamellen an den Balkonen",
+        "Automatische Rollläden, per Schalter oder Fernbedienung bedienbar",
+        "Automatisches Garagentor mit Fernbedienung",
+        "Privater Parkplatz für die Villa",
+        "Hochwertige Materialien im ganzen Haus"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Erdgeschoss",
+      "text": "Eine offene, lichtdurchflutete Wohnebene, ganz auf den Alltag ausgerichtet.",
+      "points": [
+        "Garderobe im Eingangsbereich",
+        "Zum Wohnbereich offene Küche",
+        "TV-Wand, nach dem Sonnenstand platziert",
+        "Galerie mit doppelter Raumhöhe für Licht und Weite"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Garten und Infinity-Pool",
+      "text": "Ein privater Außenbereich, so sorgfältig gestaltet wie die Innenräume.",
+      "points": [
+        "Infinity-Pool",
+        "Angelegter Garten mit Olivenbaum",
+        "Hochwertige Außenbeläge",
+        "Der Wohnbereich öffnet sich direkt zur Terrasse und zum Pool"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Obergeschoss",
+      "text": "Schlafzimmer für Ruhe, Familienleben und Arbeit.",
+      "points": [
+        "Hauptschlafzimmer mit begehbarem Ankleideraum",
+        "Weitere Schlafzimmer, geeignet für Kinder oder als Arbeitszimmer"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Dachterrasse",
+      "text": "Eine große, verglaste Terrasse ganz oben in der Villa – bereit, als eigener Wohnbereich genutzt zu werden.",
+      "points": [
+        "Verglaste Terrasse",
+        "Eine große, flexibel nutzbare Fläche"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Untergeschoss",
+      "text": "Eine großzügige, flexible Ebene, die sich Ihrer Lebensweise anpasst.",
+      "points": [
+        "Stauraum",
+        "Hobbyraum",
+        "Fläche zur freien Nutzung"
+      ]
+    }
+  ],
+  "spec_cta": "Baubeschreibung anfordern",
+  "spec_note": "Eine Baubeschreibung mit Materialinformationen, einschließlich der verwendeten Marken, erhalten Sie auf Anfrage.",
+  "topic_specs": "Baubeschreibung und Materialien",
+  "faq_q": "Was umfasst jede Villa?",
+  "faq_a": "Jede der zehn Villen erstreckt sich über vier Ebenen: ein flexibles Untergeschoss für Stauraum oder Hobbys; ein Erdgeschoss mit Garderobe im Eingangsbereich, zum Wohnbereich offener Küche und Galerie mit doppelter Raumhöhe, das sich zur Terrasse und zum Infinity-Pool öffnet; ein Obergeschoss mit Hauptschlafzimmer samt begehbarem Ankleideraum und weiteren Schlafzimmern; sowie eine große, verglaste Dachterrasse. Holzlamellen an den Balkonen, automatische Rollläden mit Bedienung per Schalter oder Fernbedienung, ein Garagentor mit Fernbedienung und ein privater Parkplatz sorgen für zusätzliche Privatsphäre. Jede Villa verfügt über eigene Anschlüsse für Strom, Wasser, Erdgas und Infrastruktur – ohne gemeinsame Rechnungen mit den Nachbarn. Eine Baubeschreibung erhalten Sie auf Anfrage.",
+  "gallery_categories": {
+    "exterior": "Außen",
+    "garden": "Garten und Pool",
+    "interior": "Innenräume",
+    "terrace": "Terrasse"
+  },
+  "independent_title": "Ein vollständig unabhängiges Zuhause",
+  "independent_text": "Jede Villa hat ihre eigenen Versorgungsanschlüsse. Es gibt keine gemeinsamen Rechnungen und keine gemeinsame Energieversorgung mit den Nachbarvillen.",
+  "independent_points": [
+    "Eigene Elektroinstallation",
+    "Eigene Wasserversorgung",
+    "Eigener Erdgasanschluss",
+    "Eigene Infrastrukturanschlüsse"
+  ],
+  "light_eyebrow": "Licht und Schatten",
+  "light_text": "Nach Einbruch der Dunkelheit kommt die Architektur ganz zur Geltung: warmes Licht, tiefe Schatten und Glas machen das Spiel der Volumen klar lesbar.",
+  "render_label": "Visualisierung",
+  "placeholder_label": "Bild folgt in Kürze",
+  "light_placeholder": "Nachtvisualisierung folgt in Kürze"
+}

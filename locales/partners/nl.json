@@ -1,0 +1,74 @@
+{
+  "page_title": "Samenwerking met makelaars en agentschappen | Kayasis Villas, Antalya",
+  "meta_description": "Internationale vastgoedkantoren en makelaars met klanten die vastgoed in Türkiye kopen, kunnen samenwerken met Kayasis Villas: tien vrijstaande villa's in Döşemealtı, Antalya.",
+  "breadcrumb_home": "Kayasis Villas",
+  "breadcrumb_page": "Samenwerking",
+  "eyebrow": "B2B · Samenwerking met makelaars",
+  "h1": "Partner van Kayasis Villas: co-makelaardij voor internationale kantoren",
+  "subtitle": "Een lokale partner voor uw klanten die in Antalya kopen.",
+  "intro": "Wij werken samen met gevestigde internationale vastgoedkantoren, vastgoedadviseurs en zelfstandige makelaars van wie de klanten een woning in Türkiye zoeken. Breng uw klanten in contact met Kayasis Villas; wij verzorgen de lokale kant: projectinformatie, bezichtigingen en de coördinatie ter plaatse.",
+  "cta_partner": "Word partner",
+  "cta_buyer": "Zoekopdracht van een koper doorgeven",
+  "blocks_heading": "Wat wij partners bieden",
+  "blocks": [
+    {
+      "title": "Het Kayasis-aanbod",
+      "text": "Tien vrijstaande villa's in twee indelingen, ontworpen door KAD Architect, in Döşemealtı, Antalya. De actuele beschikbaarheid en prijzen worden op aanvraag door ons verkoopteam bevestigd."
+    },
+    {
+      "title": "Klantaanbreng en co-makelaardij",
+      "text": "Draag een klant aan of verkoop samen met ons. Courtage en verantwoordelijkheden worden per samenwerking schriftelijk vastgelegd, nog vóór de eerste introductie."
+    },
+    {
+      "title": "Verkoopmateriaal",
+      "text": "Projectfotografie, architectonische informatie en plattegronden op aanvraag, plus een projectwebsite in zes talen die u met uw klanten kunt delen."
+    },
+    {
+      "title": "Lokale ondersteuning",
+      "text": "Persoonlijke bezichtigingen in Antalya, online videorondleidingen voor klanten in het buitenland en een directe lijn met ons verkoopteam via WhatsApp."
+    }
+  ],
+  "form_heading": "Partneraanvraag",
+  "form_intro": "Vertel ons over uw kantoor. Ons verkoopteam beantwoordt elke aanvraag per e-mail.",
+  "f_company": "Bedrijfsnaam",
+  "f_country": "Land van hoofdkantoor",
+  "f_website": "Website",
+  "f_contact": "Contactpersoon",
+  "f_email": "Zakelijk e-mailadres",
+  "f_markets": "Belangrijkste herkomstlanden van klanten",
+  "f_markets_hint": "bijv. Duitsland, Polen, VK",
+  "f_focus": "Type vastgoed",
+  "o_focus_villas": "Villa's",
+  "o_focus_residences": "Residenties en appartementen",
+  "o_focus_investment": "Beleggingsvastgoed",
+  "f_experience": "Ervaring met verkoop in Türkiye",
+  "o_exp_none": "Nog niet",
+  "o_exp_short": "1–3 jaar",
+  "o_exp_long": "Meer dan 3 jaar",
+  "f_interest": "Gewenste samenwerking",
+  "o_int_cobroker": "Co-makelaardij",
+  "o_int_referral": "Klantaanbreng",
+  "o_int_buyer": "Zoekopdracht van een koper",
+  "o_int_info": "Algemene informatie",
+  "f_message": "Bericht of zoekopdracht van een koper (optioneel)",
+  "f_submit": "Aanvraag voorbereiden",
+  "f_help": "Verstuur de voorbereide aanvraag met uw e-mailprogramma naar het verkoopteam van Kayasis Villas.",
+  "f_noscript": "U kunt ons ook rechtstreeks schrijven via",
+  "mail_subject": "Partneraanvraag",
+  "footer": {
+    "col_project": "Kayasis Villas",
+    "architecture": "Architectuur",
+    "villa_types": "Villatypes",
+    "villas": "Villa's",
+    "gallery": "Galerij",
+    "col_info": "Informatie",
+    "location_guide": "Gids voor de omgeving",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "architect": "Project van de architect ↗",
+    "col_b2b": "B2B · Samenwerking met makelaars",
+    "b2b_text": "Wij werken samen met internationale vastgoedkantoren en makelaars met klanten die vastgoed in Türkiye kopen.",
+    "b2b_link": "Word partner →",
+    "back_to_top": "Naar boven"
+  }
+}

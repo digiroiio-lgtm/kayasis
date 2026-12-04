@@ -1,0 +1,273 @@
+{
+  "_note": "Satış ekibinin doğruladığı rakamları buraya girin. Bilinmeyen her değer null kalır ve sitede 'Talep üzerine' görünür. type: a | b | null. status: available | reserved | sold | on_request. construction_stage: planning | groundwork | structure | finishing | complete | null. handover: \"2027-06\" biçiminde (yıl-ay) veya null. included değerleri: true (dahil) | false (dahil değil) | null. sales.languages: [\"tr\", \"en\"] gibi dil kodları. Değiştirdikten sonra: python3 scripts/build-locales.py",
+  "types": {
+    "a": {
+      "bedrooms": null,
+      "bathrooms": null,
+      "net_interior_m2": null,
+      "floors": null,
+      "plot_m2": null,
+      "private_pool": true
+    },
+    "b": {
+      "bedrooms": null,
+      "bathrooms": null,
+      "net_interior_m2": null,
+      "floors": null,
+      "plot_m2": null,
+      "private_pool": true
+    }
+  },
+  "villas": [
+    {
+      "no": 1,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 2,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 3,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 4,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 5,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 6,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 7,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 8,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 9,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    },
+    {
+      "no": 10,
+      "type": null,
+      "plot_m2": null,
+      "status": "on_request",
+      "price_eur": null
+    }
+  ],
+  "delivery": {
+    "construction_stage": null,
+    "handover": null,
+    "included": {
+      "private_pool": true,
+      "landscaping": true,
+      "fitted_kitchen": null,
+      "parking": true
+    }
+  },
+  "location": {
+    "_how": "Siteye yalnızca measured_from = \"project\" olan mesafeler çıkar. Villa giriş kapısından Google Maps ile ölçün, km ve minutes girin, measured_from'u \"project\" yapın. \"school\" = Antalya Toplum Koleji'nden ölçülmüş eski referans değer (yayınlanmaz).",
+    "destinations": [
+      {
+        "category": "transport",
+        "place": "airport",
+        "km": 34,
+        "minutes": 33,
+        "measured_from": "school"
+      },
+      {
+        "category": "transport",
+        "place": "bus_terminal",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "transport",
+        "place": "d650",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "education",
+        "place": "toplum_koleji",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "education",
+        "place": "bilim_university",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "health",
+        "place": "dosemealti_hospital",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "health",
+        "place": "city_hospital",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "health",
+        "place": "termessos_hospital",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "health",
+        "place": "kepez_hospital",
+        "km": 16.6,
+        "minutes": 26,
+        "measured_from": "school"
+      },
+      {
+        "category": "shopping",
+        "place": "migros_dosemealti",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "shopping",
+        "place": "erasta",
+        "km": 17.6,
+        "minutes": 22,
+        "measured_from": "school"
+      },
+      {
+        "category": "shopping",
+        "place": "ozdilek",
+        "km": 17.3,
+        "minutes": 21,
+        "measured_from": "school"
+      },
+      {
+        "category": "leisure",
+        "place": "konyaalti",
+        "km": 23.7,
+        "minutes": 29,
+        "measured_from": "school"
+      },
+      {
+        "category": "leisure",
+        "place": "lara",
+        "km": 29.3,
+        "minutes": 44,
+        "measured_from": "school"
+      },
+      {
+        "category": "leisure",
+        "place": "kaleici",
+        "km": 26.3,
+        "minutes": 43,
+        "measured_from": "school"
+      },
+      {
+        "category": "leisure",
+        "place": "termessos",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      },
+      {
+        "category": "leisure",
+        "place": "guver",
+        "km": null,
+        "minutes": null,
+        "measured_from": null
+      }
+    ]
+  },
+  "sales": {
+    "agency": null,
+    "contact_name": null,
+    "phone": null,
+    "whatsapp": "+90 532 577 88 74",
+    "languages": []
+  },
+  "neighborhood_gallery": {
+    "_how": "Çevre galerisi en az 3 fotoğraf eklenince sitede görünür. Her kayıt: photo = images/ klasöründeki dosya adı kökü (images/<photo>-640.webp ve -1600.webp), place = konum rehberindeki yer anahtarı (konyaalti, kaleici, termessos...), credit = isteğe bağlı fotoğraf sahibi (düz metin, link değil). Yalnızca kullanma hakkınız olan fotoğrafları ekleyin.",
+    "photos": []
+  },
+  "gallery": {
+    "_how": "Galerideki fotoğraflar. photo = images/<photo>-640.webp ve -1600.webp; alt = locales/<dil>.json içindeki açıklama anahtarı (yoksa eklenmeli); category = exterior | garden | interior | terrace. En az 2 kategoride fotoğraf olunca galerinin üstünde kategori düğmeleri çıkar.",
+    "photos": [
+      {
+        "photo": "avlu",
+        "alt": "alt_courtyard",
+        "category": "exterior"
+      },
+      {
+        "photo": "yerlesim",
+        "alt": "alt_gardens",
+        "category": "exterior"
+      },
+      {
+        "photo": "balkon",
+        "alt": "alt_neighbours",
+        "category": "exterior"
+      },
+      {
+        "photo": "panorama",
+        "alt": "alt_region",
+        "category": "exterior"
+      },
+      {
+        "photo": "cephe",
+        "alt": "alt_facade",
+        "category": "exterior"
+      }
+    ]
+  },
+  "light_block": {
+    "_how": "Işık ve gölge bloğu: photo = images/<photo>-640.webp ve -1600.webp (mimarın gece render'ı, izinle ve logosuz). Boş (null) kaldıkça blok sitede görünmez. is_render = true ise görselin üzerinde 'Görselleştirme' etiketi çıkar.",
+    "photo": null,
+    "is_render": true
+  }
+}

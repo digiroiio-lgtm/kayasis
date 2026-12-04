@@ -1,13 +1,8 @@
 'use strict';
 
 const copy = JSON.parse(document.getElementById('page-copy').textContent);
-const images = [
-  { name: 'avlu', alt: copy.alt_courtyard },
-  { name: 'yerlesim', alt: copy.alt_gardens },
-  { name: 'balkon', alt: copy.alt_neighbours },
-  { name: 'panorama', alt: copy.alt_region },
-  { name: 'cephe', alt: copy.alt_facade }
-];
+const galleryData = JSON.parse(document.getElementById('gallery-data').textContent);
+let images = galleryData.photos;
 let active = 0;
 
 function changeImage(step) {
@@ -22,6 +17,31 @@ function changeImage(step) {
 
 document.getElementById('prev').addEventListener('click', () => changeImage(-1));
 document.getElementById('next').addEventListener('click', () => changeImage(1));
+
+// Category buttons appear once photos exist in at least two categories.
+const used = [...new Set(galleryData.photos.map(photo => photo.category))];
+if (used.length > 1) {
+  const tabs = document.getElementById('gallery-tabs');
+  const show = category => {
+    images = category ? galleryData.photos.filter(photo => photo.category === category) : galleryData.photos;
+    active = -1;
+    changeImage(1);
+    tabs.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === (category || ''))));
+  };
+  const all = document.createElement('button');
+  all.type = 'button'; all.dataset.category = ''; all.textContent = copy.gallery; all.setAttribute('aria-pressed', 'true');
+  all.addEventListener('click', () => show(''));
+  tabs.append(all);
+  used.forEach(category => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.dataset.category = category;
+    button.textContent = galleryData.categories[category];
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => show(category));
+    tabs.append(button);
+  });
+  tabs.hidden = false;
+}
 
 const menus = document.querySelectorAll('.menu, .language-picker');
 menus.forEach(menu => {
@@ -41,27 +61,34 @@ document.addEventListener('keydown', event => {
 });
 
 const enquiry = document.getElementById('enquiry');
-enquiry.hidden = false;
-document.querySelectorAll('.requests a').forEach(link => {
+// Links that open the enquiry form carry the choice the visitor just made.
+document.querySelectorAll('.requests a, a[data-villa-no], a[data-topic]').forEach(link => {
   link.addEventListener('click', () => {
-    enquiry.elements.villa.value = link.dataset.villa;
-    enquiry.elements.topic.value = 'plans';
+    const { villa, villaNo, topic } = link.dataset;
+    if (villa) enquiry.elements.villa.value = villa;
+    enquiry.elements.villa_no.value = villaNo || '';
+    enquiry.elements.topic.value = topic || 'plans';
   });
 });
-enquiry.addEventListener('submit', event => {
-  event.preventDefault();
-  const values = new FormData(enquiry);
-  const topic = enquiry.elements.topic.selectedOptions[0].textContent;
-  const villa = enquiry.elements.villa.selectedOptions[0].textContent;
-  const body = [
-    copy.full_name + ': ' + values.get('name'),
-    copy.email + ': ' + values.get('email'),
-    copy.villa_preference + ': ' + villa,
-    copy.your_enquiry + ': ' + topic,
-    values.get('phone') && copy.phone_optional + ': ' + values.get('phone'),
-    values.get('note')
-  ].filter(Boolean).join('\r\n');
-  window.location.href = 'mailto:sales@kayasisvillas.com?subject='
-    + encodeURIComponent('Kayasis Villas | ' + topic)
-    + '&body=' + encodeURIComponent(body);
+window.sendForm(enquiry, copy, data => {
+  const villaNo = enquiry.elements.villa_no.value;
+  return 'Kayasis Villas | ' + data.get('topic') + (villaNo ? ' | ' + copy.villa + ' ' + villaNo : '');
 });
+
+// Links from the location guide can preselect the enquiry topic (?topic=viewing).
+const preset = new URLSearchParams(window.location.search).get('topic');
+if (preset && [...enquiry.elements.topic.options].some(option => option.value === preset)) {
+  enquiry.elements.topic.value = preset;
+}
+
+// Phone: the 'Inside the villas' cards scroll sideways; keep the counter in step.
+const roomGrid = document.getElementById('room-grid');
+const roomCount = document.getElementById('room-count');
+if (roomGrid && roomCount) {
+  const cards = roomGrid.children;
+  roomGrid.addEventListener('scroll', () => {
+    const step = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+    const index = Math.min(cards.length - 1, Math.round(roomGrid.scrollLeft / step));
+    roomCount.textContent = (index + 1) + ' / ' + cards.length;
+  }, { passive: true });
+}

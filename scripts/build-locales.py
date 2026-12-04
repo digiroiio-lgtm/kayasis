@@ -1,4 +1,4 @@
-"""Build the six static landing pages, SEO links and sitemap.
+"""Build the localized landing pages, location guides, SEO links and sitemap.
 
 Run python3 scripts/build-locales.py from the repository.
 The public origin is configured in locales/config.json.
@@ -31,11 +31,707 @@ def page_path(code):
 def absolute(code):
     return ORIGIN + page_path(code)
 
+# Sales data shared by every language. Unknown figures stay null and are
+# shown as "on request"; nothing is invented on the page.
+DATA = json.loads((ROOT / "locales/villas.json").read_text())
+STATUSES = {"available", "reserved", "sold", "on_request"}
+STAGES = {"planning", "groundwork", "structure", "finishing", "complete"}
+TYPE_ROWS = [
+    ("bedrooms", "bedrooms", "count"),
+    ("bathrooms", "bathrooms", "count"),
+    ("net_interior_area", "net_interior_m2", "m2"),
+    ("floors", "floors", "count"),
+    ("plot_area", "plot_m2", "m2"),
+    ("private_pool", "private_pool", "bool"),
+]
+if set(DATA["types"]) != {"a", "b"}:
+    raise ValueError("villas.json must describe types a and b.")
+if [v["no"] for v in DATA["villas"]] != list(range(1, 11)):
+    raise ValueError("villas.json must list villas 1 to 10 in order.")
+for villa in DATA["villas"]:
+    if villa["status"] not in STATUSES or villa["type"] not in {"a", "b", None}:
+        raise ValueError(f"Invalid status or type for villa {villa['no']}.")
+if DATA["delivery"]["construction_stage"] not in STAGES | {None}:
+    raise ValueError("Invalid construction_stage in villas.json.")
+handover = DATA["delivery"]["handover"]
+if handover is not None and not re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", handover):
+    raise ValueError("handover must look like 2027-06.")
+LOCALE_LABELS = {item["code"]: item["label"] for item in LOCALES}
+for code in DATA["sales"]["languages"]:
+    if code not in LOCALE_LABELS:
+        raise ValueError(f"Unknown sales language code: {code}")
+
+def euros(value, code):
+    return f"{number(value, code)} €" if code in {"fr", "pl"} else f"€{number(value, code)}"
+
+def escape(text):
+    return html.escape(str(text), quote=True)
+
+def value_html(value, kind, msg, code):
+    if value is None:
+        return f'<span class="pending">{escape(msg["on_request"])}</span>'
+    if kind == "bool":
+        return escape(msg["yes"] if value else msg["no"])
+    if kind == "m2":
+        return escape(f"{number(value, code)} m²")
+    if kind == "eur":
+        return escape(euros(value, code))
+    if kind == "included":
+        return escape(msg["included"] if value else msg["not_included"])
+    return escape(number(value, code))
+
+def type_comparison(msg, code):
+    rows = "".join(
+        f'<tr><th scope="row">{escape(msg[label])}</th>'
+        + "".join(f"<td>{value_html(DATA['types'][t][key], kind, msg, code)}</td>" for t in "ab")
+        + "</tr>"
+        for label, key, kind in TYPE_ROWS
+    )
+    return (
+        f'<table class="compare"><thead><tr><th scope="col">{escape(msg["feature"])}</th>'
+        f'<th scope="col">{escape(msg["type_a"])}</th><th scope="col">{escape(msg["type_b"])}</th>'
+        f"</tr></thead><tbody>{rows}</tbody></table>"
+    )
+
+def villa_list(msg, code):
+    villas = DATA["villas"]
+    # A column appears only once the sales team has supplied at least one value.
+    columns = [
+        (label, key, kind)
+        for label, key, kind in [("type_col", "type", "type"), ("plot_col", "plot_m2", "m2"), ("price_col", "price_eur", "eur")]
+        if any(v[key] is not None for v in villas)
+    ]
+    items = []
+    for villa in villas:
+        cells = []
+        for label, key, kind in columns:
+            value = villa[key]
+            shown = escape(msg["type_" + value]) if kind == "type" and value else value_html(value, kind, msg, code)
+            cells.append(f'<span><small>{escape(msg[label])}</small>{shown}</span>')
+        status = villa["status"]
+        attrs = f'data-villa="{villa["type"] or "undecided"}" data-villa-no="{villa["no"]}" data-topic="pricing"'
+        if status == "sold":
+            items.append(
+                f'<li class="sold"><div><span class="villa-no">{escape(msg["villa"])} {villa["no"]:02d}</span>'
+                + "".join(cells)
+                + f'<span class="status status-sold">{escape(msg["status_sold"])}</span></div></li>'
+            )
+            continue
+        items.append(
+            f'<li><a href="#iletisim" {attrs}><span class="villa-no">{escape(msg["villa"])} {villa["no"]:02d}</span>'
+            + "".join(cells)
+            + f'<span class="status status-{status.replace("_", "-")}">{escape(msg["status_" + status])}</span>'
+            + f'<span class="go">{escape(msg["enquire"])}</span></a></li>'
+        )
+    return '<ol class="villa-list">' + "".join(items) + "</ol>"
+
+def row(label, value):
+    return f"<div><dt>{escape(label)}</dt><dd>{value}</dd></div>"
+
+def delivery(msg, code):
+    stage = DATA["delivery"]["construction_stage"]
+    stage_html = escape(msg["stage_" + stage]) if stage else value_html(None, "", msg, code)
+    hand = DATA["delivery"]["handover"]
+    hand_html = escape(hand[5:] + ("/" if code in {"en", "fr"} else ".") + hand[:4]) if hand else value_html(None, "", msg, code)
+    rows = [row(msg["construction_stage"], stage_html), row(msg["expected_handover"], hand_html)]
+    rows += [
+        row(msg[key], value_html(value, "included", msg, code))
+        for key, value in DATA["delivery"]["included"].items()
+    ]
+    return (
+        f'<dl>{"".join(rows[:2])}</dl><p class="eyebrow included-title">{escape(msg["included_in_sale"])}</p>'
+        f'<dl>{"".join(rows[2:])}</dl>'
+    )
+
+CATEGORIES = ["transport", "education", "health", "shopping", "leisure"]
+for item in DATA["location"]["destinations"]:
+    if item["category"] not in CATEGORIES:
+        raise ValueError(f"Unknown category for {item['place']}")
+    if item["measured_from"] not in {"project", "school", None}:
+        raise ValueError(f"measured_from must be project, school or null: {item['place']}")
+
+def number(value, code):
+    whole, _, decimals = f"{value:,}".partition(".")
+    separator = {"en": ","}.get(code, "\u00a0" if code in {"fr", "pl"} else ".")
+    point = "." if code == "en" else ","
+    return whole.replace(",", separator) + (point + decimals if decimals else "")
+
+ICON_PATHS = {
+    "transport": '<path d="M2 16l20-6-20-6 3 6-3 6z"/><path d="M5 10h9"/>',
+    "education": '<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/>',
+    "health": '<path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/><path d="M7 12h3l1.5-2.5 2 5 1.5-2.5h2"/>',
+    "shopping": '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    "leisure": '<path d="M12 21v-6"/><path d="M12 15c-4 0-6-3-6-6a6 6 0 0 1 12 0c0 3-2 6-6 6z"/><path d="M3 21h18"/>',
+}
+
+def icon(category):
+    return (
+        '<svg aria-hidden="true" class="cat-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" '
+        'stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">'
+        + ICON_PATHS[category] + "</svg>"
+    )
+
+def location_guide(msg, code):
+    """Five categories of nearby places. Distances appear only once they have
+    been measured from the villas themselves (measured_from == "project")."""
+    blocks = []
+    any_measured = False
+    for category in CATEGORIES:
+        rows = []
+        for item in DATA["location"]["destinations"]:
+            if item["category"] != category:
+                continue
+            distance = ""
+            if item["measured_from"] == "project" and item.get("km") is not None:
+                any_measured = True
+                distance = f'<span class="far">{escape(number(item["km"], code))}&nbsp;km'
+                if item.get("minutes"):
+                    distance += f'<small>{escape(msg["drive_minutes"].replace("{n}", str(item["minutes"])))}</small>'
+                distance += "</span>"
+            rows.append(
+                f'<li><span><strong>{escape(msg["place_" + item["place"]])}</strong>'
+                f'<small>{escape(msg["why_" + item["place"]])}</small></span>{distance}</li>'
+            )
+        blocks.append(f'<div class="place-group">{icon(category)}<h3>{escape(msg["cat_" + category])}</h3><ul>{"".join(rows)}</ul></div>')
+    note = msg["loc_measured_note"] if any_measured else msg["loc_pending_note"]
+    return f'<div class="place-grid">{"".join(blocks)}</div><p class="note">{escape(note)}</p>'
+
+def sales_contact(msg, code):
+    sales = DATA["sales"]
+    lines = []
+    if sales["agency"]:
+        lines.append(row(msg["sales_agency"], escape(sales["agency"])))
+    if sales["contact_name"]:
+        lines.append(row(msg["contact_person"], escape(sales["contact_name"])))
+    if sales["phone"]:
+        tel = re.sub(r"[^\d+]", "", sales["phone"])
+        lines.append(row(msg["phone"], f'<a href="tel:{tel}">{escape(sales["phone"])}</a>'))
+    if sales["whatsapp"]:
+        digits = re.sub(r"\D", "", sales["whatsapp"])
+        lines.append(row("WhatsApp", f'<a href="https://wa.me/{digits}">{escape(sales["whatsapp"])}</a>'))
+    if sales["languages"]:
+        lines.append(row(msg["spoken_languages"], escape(", ".join(LOCALE_LABELS[c] for c in sales["languages"]))))
+    if not lines:
+        return ""
+    return f'<div class="sales-contact"><p class="eyebrow">{escape(msg["your_contact"])}</p><dl>{"".join(lines)}</dl></div>'
+
+WHY_CARDS = [
+    # (key, own photo or None, icon for cards without a Kayasis photo)
+    ("peace", "yerlesim", None),
+    ("edu", None, "education"),
+    ("health", None, "health"),
+    ("coast", None, "coast"),
+    ("growth", "panorama", None),
+]
+ICON_PATHS["coast"] = '<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/>'
+
+def why_cards(msg):
+    """Location advantages. Only Kayasis's own photography is used; other
+    cards show an icon until licensed photos are supplied."""
+    cards = []
+    for key, photo, icon_name in WHY_CARDS:
+        if photo:
+            visual = (
+                f'<img alt="" decoding="async" loading="lazy" height="1200" width="1600" '
+                f'sizes="(max-width:700px) 90vw, 30vw" src="/images/{photo}-640.webp" '
+                f'srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>'
+            )
+        else:
+            visual = f'<div class="why-icon">{icon(icon_name).replace("26", "54")}</div>'
+        cards.append(
+            f'<article class="why-card">{visual}<h3>{escape(msg["why_" + key + "_t"])}</h3>'
+            f'<p>{escape(msg["why_" + key])}</p></article>'
+        )
+    return f'<div class="why-location"><h3 class="why-title">{escape(msg["why_heading"])}</h3><div class="why-grid">{"".join(cards)}</div></div>'
+
+NEIGHBOURHOOD = DATA.get("neighborhood_gallery", {}).get("photos", [])
+for shot in NEIGHBOURHOOD:
+    if not re.fullmatch(r"[a-z0-9-]+", shot["photo"]):
+        raise ValueError(f"Invalid photo name: {shot['photo']}")
+    for size in (640, 1600):
+        if not (ROOT / f"images/{shot['photo']}-{size}.webp").exists():
+            raise ValueError(f"Missing images/{shot['photo']}-{size}.webp")
+
+def neighbourhood_gallery(msg):
+    """Shown only once at least three licensed photos are listed."""
+    if len(NEIGHBOURHOOD) < 3:
+        return ""
+    figures = []
+    for shot in NEIGHBOURHOOD:
+        name = escape(msg["place_" + shot["place"]])
+        credit = f'<small>{escape(shot["credit"])}</small>' if shot.get("credit") else ""
+        figures.append(
+            f'<figure><img alt="{name}" decoding="async" loading="lazy" height="1200" width="1600" '
+            f'sizes="(max-width:700px) 82vw, 40vw" src="/images/{shot["photo"]}-1600.webp" '
+            f'srcset="/images/{shot["photo"]}-640.webp 640w, /images/{shot["photo"]}-1600.webp 1600w"/>'
+            f'<figcaption>{name}<span>{escape(msg["why_" + shot["place"]])}</span>{credit}</figcaption></figure>'
+        )
+    return (
+        f'<section id="cevre"><p class="eyebrow">{escape(msg["nbg_eyebrow"])}</p><h2>{escape(msg["nbg_heading"])}</h2>'
+        f'<p class="nbg-intro">{escape(msg["nbg_intro"])}</p><div class="nbg-strip">{"".join(figures)}</div></section>'
+    )
+
+def nbg_menu(msg):
+    return f'<a href="#cevre">{escape(msg["nbg_eyebrow"])}</a>' if len(NEIGHBOURHOOD) >= 3 else ""
+
+def whatsapp_cta(msg):
+    number = DATA["sales"]["whatsapp"]
+    if not number:
+        return ""
+    digits = re.sub(r"\D", "", number)
+    return f'<a class="cta ghost" href="https://wa.me/{digits}">{escape(msg["whatsapp_cta"])}</a>'
+
+def faq_schema(msg, extra=None):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": msg[f"faq_q{i}"],
+             "acceptedAnswer": {"@type": "Answer", "text": msg[f"faq_a{i}"]}}
+            for i in range(1, 9)
+        ] + ([{"@type": "Question", "name": extra[0], "acceptedAnswer": {"@type": "Answer", "text": extra[1]}}] if extra else []),
+    }
+    body = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{body}</script>'
+
+# ---------------------------------------------------------------------------
+# Location guide: one page per language with the full, categorised FAQ.
+# Content lives in locales/guide/<code>.json; answers never carry distances,
+# which are only published once measured from the villas.
+# ---------------------------------------------------------------------------
+GUIDE_LINKS = {"konum", "villa-tipleri", "villalar", "galeri", "bolge", "iletisim"}
+SLUGS = {item["code"]: item["guideSlug"] for item in LOCALES}
+STYLE = re.search(r"<style>(.*?)</style>", SOURCE, re.S)[1].replace("@@FOOTER_CSS@@", "")
+GUIDE_CSS = (
+    ".guide-head{display:flex;align-items:center;justify-content:space-between;gap:25px;width:88%;margin:auto;padding:28px 0;border-bottom:1px solid var(--line)}"
+    ".guide-head .brand{text-decoration:none;font-size:32px;line-height:1;letter-spacing:.3em}"
+    ".guide{width:min(980px,88%);margin:60px auto 0}.crumbs{font-size:11px;letter-spacing:.04em;margin-bottom:40px}.crumbs a{color:#62695e}"
+    ".guide h1{font-size:clamp(2.6rem,5.5vw,5rem);margin:10px 0 26px}.guide .lead{font-size:17px;max-width:62ch;color:#4b5348}"
+    ".toc{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 70px}.toc a{border:1px solid var(--line);padding:9px 16px;font-size:12px;text-decoration:none}.toc a:hover{background:var(--sand)}"
+    ".guide section{margin-bottom:70px}.guide section>h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin:0 0 8px}.guide section>p{color:#62695e;margin-bottom:22px}"
+    ".qa{border-bottom:1px solid var(--line)}.qa:first-of-type{border-top:1px solid var(--line)}.qa summary{list-style:none;cursor:pointer;padding:20px 34px 20px 0;position:relative}"
+    ".qa summary::-webkit-details-marker{display:none}.qa summary:after{content:\"+\";position:absolute;right:4px;top:20px;font:22px var(--sans)}.qa[open] summary:after{content:\"\\2013\"}"
+    ".qa h3{font-size:20px;line-height:1.35;letter-spacing:-.01em;margin:0}.qa p{margin:0 0 14px;max-width:66ch;color:#4b5348}.qa .more{display:inline-block;margin-bottom:22px;font-size:12px}"
+    ".guide .plan-visit{margin:30px 0 80px}.guide footer{width:100%}"
+    "@media(max-width:700px){.guide-head .brand{font-size:22px;letter-spacing:.2em}.guide{margin-top:35px}.qa h3{font-size:17px}.guide .plan-visit{padding:28px}}"
+)
+
+def guide_path(code):
+    return page_path(code) + SLUGS[code] + "/"
+
+FLAG_SVG = {
+    "tr": '<rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><polygon points="14.80,10.00 16.49,9.41 16.53,7.62 17.61,9.05 19.32,8.53 18.30,10.00 19.32,11.47 17.61,10.95 16.53,12.38 16.49,10.59" fill="#fff"/>',
+    "en": '<clipPath id="ID"><path d="M15,10h15v10zv10h-15zh-15v-10zv-10h15z"/></clipPath><rect width="30" height="20" fill="#012169"/><path d="M0,0L30,20M30,0L0,20" stroke="#fff" stroke-width="4"/><path d="M0,0L30,20M30,0L0,20" clip-path="url(#ID)" stroke="#C8102E" stroke-width="2"/><path d="M15,0v20M0,10h30" stroke="#fff" stroke-width="6"/><path d="M15,0v20M0,10h30" stroke="#C8102E" stroke-width="3.6"/>',
+    "de": '<rect width="30" height="20" fill="#FFCE00"/><rect width="30" height="13.34" fill="#DD0000"/><rect width="30" height="6.67" fill="#000"/>',
+    "fr": '<rect width="30" height="20" fill="#ED2939"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/>',
+    "pl": '<rect width="30" height="20" fill="#DC143C"/><rect width="30" height="10" fill="#fff"/>',
+    "nl": '<rect width="30" height="20" fill="#21468B"/><rect width="30" height="13.34" fill="#fff"/><rect width="30" height="6.67" fill="#AE1C28"/>',
+}
+_flag_ids = iter(range(1, 10**6))
+
+def flag(code):
+    """Small decorative flag; ids are unique so repeated flags never clash."""
+    body = FLAG_SVG[code].replace("ID", f"flag-clip-{next(_flag_ids)}")
+    return f'<svg aria-hidden="true" class="flag" viewBox="0 0 30 20" width="21" height="14" focusable="false">{body}</svg>'
+
+OG_LOCALES = {"tr": "tr_TR", "en": "en_GB", "de": "de_DE", "fr": "fr_FR", "pl": "pl_PL", "nl": "nl_NL"}
+
+def social_tags(code, title, description, url):
+    """Share preview (WhatsApp, Facebook, LinkedIn, X) and site icons for every page."""
+    image = ORIGIN + "/images/og-kayasis.jpg"
+    tags = [
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        '<meta name="theme-color" content="#30382f">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Kayasis Villas">',
+        f'<meta property="og:title" content="{escape(title)}">',
+        f'<meta property="og:description" content="{escape(description)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{image}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:locale" content="{OG_LOCALES[code]}">',
+    ]
+    tags += [f'<meta property="og:locale:alternate" content="{OG_LOCALES[c]}">' for c in OG_LOCALES if c != code]
+    tags += ['<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:image" content="{image}">']
+    return tags
+
+def sub_language_menu(code, msg, path_of):
+    links = "".join(
+        f'<a href="{path_of(item["code"])}" lang="{item["code"]}" hreflang="{item["code"]}"'
+        + (' aria-current="page"' if item["code"] == code else "")
+        + f'>{flag(item["code"])}<span>{html.escape(item["label"])}</span></a>'
+        for item in LOCALES
+    )
+    return (
+        f'<details class="language-picker"><summary aria-label="{escape(msg["languages"])}: {code.upper()}">'
+        f'{flag(code)}<span>{code.upper()}</span></summary>'
+        f'<nav aria-label="{escape(msg["languages"])}">{links}</nav></details>'
+    )
+
+def guide_language_menu(code, msg):
+    return sub_language_menu(code, msg, guide_path)
+
+PARTNER_SLUGS = {item["code"]: item["partnerSlug"] for item in LOCALES}
+
+def partner_path(code):
+    return page_path(code) + PARTNER_SLUGS[code] + "/"
+
+FOOTER_CSS = (
+    ".site-footer{display:block;width:88%;margin:auto;border-top:1px solid var(--line);padding:50px 0 34px;font-size:12px}"
+    ".site-footer .cols{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:40px}.site-footer .f-head{font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}"
+    ".site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{margin:0 0 9px}.site-footer a{text-decoration:none}.site-footer a:hover{text-decoration:underline}"
+    ".site-footer .b2b{background:var(--sand);padding:24px}.site-footer .b2b p{color:#4b5348;margin:0 0 14px;max-width:44ch}.site-footer .b2b a{font-weight:600}"
+    ".site-footer .base{display:flex;justify-content:space-between;gap:20px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:#62695e;font-size:11px}"
+    "@media(max-width:700px){.site-footer .cols{grid-template-columns:1fr;gap:28px}}"
+)
+
+def footer(code, fmsg, on_home):
+    home = "" if on_home else page_path(code)
+    link = lambda anchor, label: f'<li><a href="{home}#{anchor}">{escape(label)}</a></li>'
+    return (
+        '<footer class="site-footer"><div class="cols">'
+        f'<nav aria-label="{escape(fmsg["col_project"])}"><p class="f-head">{escape(fmsg["col_project"])}</p><ul>'
+        + link("mimari", fmsg["architecture"]) + link("villa-tipleri", fmsg["villa_types"])
+        + link("villalar", fmsg["villas"]) + link("galeri", fmsg["gallery"]) + "</ul></nav>"
+        f'<nav aria-label="{escape(fmsg["col_info"])}"><p class="f-head">{escape(fmsg["col_info"])}</p><ul>'
+        f'<li><a href="{guide_path(code)}">{escape(fmsg["location_guide"])}</a></li>'
+        + f'<li><a href="{buying_path(code)}">{escape(BUYING[code]["footer_link"])}</a></li>'
+        + link("sss", fmsg["faq"]) + link("iletisim", fmsg["contact"])
+        + f'<li><a href="https://www.kadarchitect.com/portfolio/kayasis-villas/">{escape(fmsg["architect"])}</a></li></ul></nav>'
+        f'<div class="b2b"><p class="f-head">{escape(fmsg["col_b2b"])}</p><p>{escape(fmsg["b2b_text"])}</p>'
+        f'<a href="{partner_path(code)}">{escape(fmsg["b2b_link"])}</a></div>'
+        '</div><div class="base"><span>© 2026 Kayasis Villas</span>'
+        f'<a href="#top">{escape(fmsg["back_to_top"])}</a></div></footer>'
+    )
+
+def build_guide(code, msg, guide):
+    home = page_path(code)
+    sections = []
+    faq_entities = []
+    for category in guide["categories"]:
+        items = []
+        for item in category["items"]:
+            more = ""
+            if item.get("link"):
+                if item["link"] not in GUIDE_LINKS:
+                    raise ValueError(f"Unknown guide link {item['link']} ({code})")
+                more = f'<a class="more" href="{home}#{item["link"]}">{escape(guide["link_labels"][item["link"]])} →</a>'
+            items.append(
+                f'<details class="qa"><summary><h3>{escape(item["q"])}</h3></summary>'
+                f'<p>{escape(item["a"])}</p>{more}</details>'
+            )
+            faq_entities.append({"@type": "Question", "name": item["q"],
+                                 "acceptedAnswer": {"@type": "Answer", "text": item["a"]}})
+        sections.append(
+            f'<section id="{category["id"]}" aria-labelledby="h-{category["id"]}">'
+            f'<h2 id="h-{category["id"]}">{escape(category["title"])}</h2><p>{escape(category["intro"])}</p>'
+            + "".join(items) + "</section>"
+        )
+    toc = "".join(f'<a href="#{c["id"]}">{escape(c["title"])}</a>' for c in guide["categories"])
+    url = ORIGIN + guide_path(code)
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": guide["h1"], "url": url,
+         "inLanguage": code, "description": guide["meta_description"],
+         "about": {"@type": "Place", "name": "Döşemealtı, Antalya",
+                   "address": {"@type": "PostalAddress", "addressLocality": "Döşemealtı",
+                               "addressRegion": "Antalya", "addressCountry": "TR"}}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": guide["breadcrumb_home"], "item": absolute(code)},
+            {"@type": "ListItem", "position": 2, "name": guide["breadcrumb_guide"], "item": url}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_entities},
+    ]
+    head_links = [f'<link rel="canonical" href="{url}">']
+    head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + guide_path(i["code"])}">' for i in LOCALES]
+    head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + guide_path(DEFAULT)}">')
+    head_links += social_tags(code, guide["page_title"], guide["meta_description"], url)
+    ld = "".join(
+        '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        for x in schema
+    )
+    return (
+        f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
+        '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
+        f'<meta content="{escape(guide["meta_description"])}" name="description"/>\n'
+        f'<title>{escape(guide["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}{FOOTER_CSS}</style>\n'
+        + "\n".join(head_links) + "\n" + ld + "\n</head>\n<body id=\"top\">\n"
+        f'<header class="guide-head"><a class="brand" href="{home}">KAYASIS</a>'
+        f'<div class="language-switch">{guide_language_menu(code, msg)}</div></header>\n'
+        f'<main class="guide"><nav aria-label="Breadcrumb" class="crumbs"><a href="{home}">{escape(guide["breadcrumb_home"])}</a> / '
+        f'<span aria-current="page">{escape(guide["breadcrumb_guide"])}</span></nav>'
+        f'<p class="eyebrow">{escape(guide["updated"])}</p><h1>{escape(guide["h1"])}</h1>'
+        f'<p class="lead">{escape(guide["intro"])}</p><p class="note">{escape(guide["distance_note"])}</p>'
+        f'<nav aria-label="{escape(guide["on_this_page"])}" class="toc">{toc}</nav>'
+        + "".join(sections)
+        + f'<div class="plan-visit"><div><h3>{escape(guide["cta_heading"])}</h3><p>{escape(guide["cta_text"])}</p></div>'
+        f'<div class="visit-actions"><a class="cta visit" href="{home}?topic=viewing#iletisim">{escape(guide["cta_button"])}</a>'
+        f'{whatsapp_cta(msg)}</div></div></main>\n'
+        + footer(code, partners[code]["footer"], False) + "\n</body>\n</html>\n"
+    )
+
+GUIDE_REFERENCE = json.loads((ROOT / "locales/guide/en.json").read_text())
+def check_guide(code, guide):
+    if guide.keys() != GUIDE_REFERENCE.keys() or guide["link_labels"].keys() != GUIDE_REFERENCE["link_labels"].keys():
+        raise ValueError(f"Guide keys differ: {code}")
+    shape = lambda g: [(c["id"], [i.get("link") for i in c["items"]]) for c in g["categories"]]
+    if shape(guide) != shape(GUIDE_REFERENCE):
+        raise ValueError(f"Guide structure differs from English: {code}")
+    texts = [guide[k] for k in guide if isinstance(guide[k], str)]
+    texts += [t for c in guide["categories"] for t in [c["title"], c["intro"]] + [x for i in c["items"] for x in (i["q"], i["a"])]]
+    if any(not t.strip() for t in texts):
+        raise ValueError(f"Empty guide text: {code}")
+
+def build_partner(code, msg, p):
+    home = page_path(code)
+    url = ORIGIN + partner_path(code)
+    blocks = "".join(
+        f'<article><span class="num">0{i}</span><h3>{escape(b["title"])}</h3><p>{escape(b["text"])}</p></article>'
+        for i, b in enumerate(p["blocks"], 1)
+    )
+    opt = lambda value, key: f'<option value="{value}">{escape(p[key])}</option>'
+    form = (
+        f'<form action="https://formspree.io/f/xaeozjwp" class="partner-form" id="partner-form" method="POST">'
+        '<input name="form" type="hidden" value="Partner application"/>'
+        f'<input name="language" type="hidden" value="{code}"/>'
+        '<input aria-hidden="true" class="gotcha" name="_gotcha" tabindex="-1" autocomplete="off"/>'
+        f'<label>{escape(p["f_company"])}<input name="company" required maxlength="120" autocomplete="organization"/></label>'
+        f'<label>{escape(p["f_country"])}<input name="country" required maxlength="80" autocomplete="country-name"/></label>'
+        f'<label>{escape(p["f_website"])}<input name="website" required maxlength="200" type="url" placeholder="https://"/></label>'
+        f'<label>{escape(p["f_contact"])}<input name="contact" required maxlength="100" autocomplete="name"/></label>'
+        f'<label>{escape(p["f_email"])}<input name="email" required maxlength="254" type="email" autocomplete="email"/></label>'
+        f'<label>{escape(p["f_markets"])}<input name="markets" required maxlength="160" placeholder="{escape(p["f_markets_hint"])}"/></label>'
+        f'<label>{escape(p["f_focus"])}<select name="focus">{opt("villas","o_focus_villas")}{opt("residences","o_focus_residences")}{opt("investment","o_focus_investment")}</select></label>'
+        f'<label>{escape(p["f_experience"])}<select name="experience">{opt("none","o_exp_none")}{opt("short","o_exp_short")}{opt("long","o_exp_long")}</select></label>'
+        f'<label class="wide">{escape(p["f_interest"])}<select name="interest">{opt("cobroker","o_int_cobroker")}{opt("referral","o_int_referral")}{opt("buyer","o_int_buyer")}<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>{opt("info","o_int_info")}</select></label>'
+        f'<label class="wide">{escape(p["f_message"])}<textarea name="message" rows="4" maxlength="1200"></textarea></label>'
+        f'<div class="wide"><button class="cta" type="submit">{escape(msg["partner_submit"])}</button><p class="note">{escape(msg["email_help"])}</p>'
+        f'<p class="form-privacy">{escape(msg["form_privacy"])}</p><p aria-live="polite" class="form-status" role="status"></p></div>'
+        '</form>'
+        f'<p class="partner-fallback">{escape(p["f_noscript"])} <a href="mailto:sales@kayasisvillas.com">sales@kayasisvillas.com</a></p>'
+    )
+    copy = {k: p[k] for k in p if k.startswith(("f_", "o_")) or k == "mail_subject"}
+    copy.update({k: msg[k] for k in ("form_sending", "form_success", "form_error")})
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "url": url,
+         "inLanguage": code, "description": p["meta_description"]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": p["breadcrumb_home"], "item": absolute(code)},
+            {"@type": "ListItem", "position": 2, "name": p["breadcrumb_page"], "item": url}]},
+    ]
+    head_links = [f'<link rel="canonical" href="{url}">']
+    head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + partner_path(i["code"])}">' for i in LOCALES]
+    head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + partner_path(DEFAULT)}">')
+    head_links += social_tags(code, p["page_title"], p["meta_description"], url)
+    ld = "".join(
+        '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        for x in schema
+    )
+    return (
+        f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
+        '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
+        f'<meta content="{escape(p["meta_description"])}" name="description"/>\n'
+        f'<title>{escape(p["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}{FOOTER_CSS}{PARTNER_CSS}</style>\n'
+        + "\n".join(head_links) + "\n" + ld + '\n</head>\n<body id="top">\n'
+        f'<header class="guide-head"><a class="brand" href="{home}">KAYASIS</a>'
+        f'<div class="language-switch">{sub_language_menu(code, msg, partner_path)}</div></header>\n'
+        f'<main class="guide partner"><nav aria-label="Breadcrumb" class="crumbs"><a href="{home}">{escape(p["breadcrumb_home"])}</a> / '
+        f'<span aria-current="page">{escape(p["breadcrumb_page"])}</span></nav>'
+        f'<p class="eyebrow">{escape(p["eyebrow"])}</p><h1>{escape(p["h1"])}</h1><p class="loc-sub">{escape(p["subtitle"])}</p>'
+        f'<p class="lead">{escape(p["intro"])}</p>'
+        f'<div class="partner-actions"><a class="cta visit" data-interest="cobroker" href="#apply">{escape(p["cta_partner"])}</a>'
+        f'<a class="cta ghost" data-interest="buyer" href="#apply">{escape(p["cta_buyer"])}</a></div>'
+        f'<section aria-labelledby="offer"><h2 id="offer">{escape(p["blocks_heading"])}</h2><div class="offer-grid">{blocks}</div></section>'
+        f'<section class="apply" id="apply" aria-labelledby="apply-h"><h2 id="apply-h">{escape(p["form_heading"])}</h2><p>{escape(p["form_intro"])}</p>{form}</section>'
+        '</main>\n'
+        + footer(code, p["footer"], False)
+        + '\n<script id="partner-copy" type="application/json">' + json.dumps(copy, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+        '<script defer src="/forms.js"></script><script defer src="/partners.js"></script>\n</body>\n</html>\n'
+    )
+
+PARTNER_CSS = (
+    ".partner .loc-sub{margin:-8px 0 18px}.partner-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 80px}.partner .cta.visit{background:var(--ink);color:var(--paper);border-color:var(--ink)}"
+    ".offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.offer-grid article{border-top:1px solid var(--line);padding:22px 0 26px}.offer-grid .num{font-size:10px;letter-spacing:.2em;color:#8c7250}"
+    ".offer-grid h3{font-size:22px;margin:8px 0 10px}.offer-grid p{color:#4b5348;margin:0}"
+    ".apply{background:#303d34;color:#f2efe8;padding:50px;margin-top:20px}.apply>p{color:#d2d6ce}"
+    ".partner-form:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.partner-form label{display:grid;gap:8px;font-size:10px;letter-spacing:.04em}"
+    ".partner-form input,.partner-form select,.partner-form textarea{min-width:0;width:100%;padding:10px 0;border:0;border-bottom:1px solid #829084;border-radius:0;background:transparent;color:#f2efe8;font-size:13px}"
+    ".gotcha{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.partner-form .form-privacy{font-size:10px;color:#d2d6ce}.partner-form .form-status:not(:empty){margin-top:14px;padding:12px 14px;border:1px solid #829084;font-size:12px}.partner-form .form-status a{color:inherit}.partner-form select option{background:#303d34}.partner-form .note{color:#d2d6ce;margin-top:14px}.partner-form button{width:100%}.apply .partner-fallback{font-size:12px;margin-top:24px}"
+    "@media(max-width:700px){.offer-grid,.partner-form:not([hidden]){grid-template-columns:1fr}.apply{padding:28px}}"
+)
+
+PARTNER_REFERENCE = json.loads((ROOT / "locales/partners/en.json").read_text())
+partners = {}
+for locale in LOCALES:
+    code = locale["code"]
+    data = json.loads((ROOT / f"locales/partners/{code}.json").read_text())
+    if (data.keys() != PARTNER_REFERENCE.keys() or data["footer"].keys() != PARTNER_REFERENCE["footer"].keys()
+            or len(data["blocks"]) != len(PARTNER_REFERENCE["blocks"])):
+        raise ValueError(f"Partner content differs from English: {code}")
+    partners[code] = data
+
+# ---------------------------------------------------------------------------
+# Buyer's guide: buying property in Antalya as a foreigner, one page per
+# language. Content lives in locales/buying/<code>.json.
+# ---------------------------------------------------------------------------
+BUYING = {item["code"]: json.loads((ROOT / f"locales/buying/{item['code']}.json").read_text()) for item in LOCALES}
+BUYING_REFERENCE = BUYING["en"]
+for _code, _b in BUYING.items():
+    _shape = lambda x: [(s["id"], tuple(sorted(s)), len(s.get("list", [])), len(s.get("paragraphs", []))) for s in x["sections"]]
+    if _b.keys() != BUYING_REFERENCE.keys() or _shape(_b) != _shape(BUYING_REFERENCE) or len(_b["faq"]) != len(BUYING_REFERENCE["faq"]):
+        raise ValueError(f"Buyer's guide differs from English: {_code}")
+    if not re.fullmatch(r"[a-z0-9-]+", _b["slug"]):
+        raise ValueError(f"Invalid buyer's guide slug: {_code}")
+
+def buying_path(code):
+    return page_path(code) + BUYING[code]["slug"] + "/"
+
+BUYING_CSS = (
+    ".buying .notice{border-left:3px solid #8c7250;background:#e8e1d3;padding:16px 20px;font-size:13px;color:#4b5348;margin:0 0 10px}"
+    ".buying section>p{color:#4b5348;max-width:68ch;margin-bottom:16px}.buying section>h2{margin-bottom:18px}"
+    ".buying ol,.buying ul.points{margin:0;padding:0;list-style:none;max-width:72ch}.buying li{position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--line);color:#4b5348}"
+    ".buying ol{counter-reset:step}.buying ol li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:13px;font:15px Georgia,serif;color:#8c7250}"
+    ".buying ul.points li:before{content:\"\";position:absolute;left:6px;top:24px;width:14px;height:1px;background:#8c7250}"
+)
+
+def build_buying(code, msg, data):
+    home = page_path(code)
+    url = ORIGIN + buying_path(code)
+    sections = []
+    for sec in data["sections"]:
+        body = "".join(f"<p>{escape(p)}</p>" for p in sec.get("paragraphs", []))
+        if sec.get("list"):
+            tag = "ol" if sec.get("ordered") else 'ul class="points"'
+            close = "ol" if sec.get("ordered") else "ul"
+            body += f"<{tag}>" + "".join(f"<li>{escape(i)}</li>" for i in sec["list"]) + f"</{close}>"
+        sections.append(f'<section id="{sec["id"]}" aria-labelledby="h-{sec["id"]}"><h2 id="h-{sec["id"]}">{escape(sec["h2"])}</h2>{body}</section>')
+    faq = "".join(
+        f'<details class="qa"><summary><h3>{escape(f["q"])}</h3></summary><p>{escape(f["a"])}</p></details>'
+        for f in data["faq"]
+    )
+    toc = "".join(f'<a href="#{s["id"]}">{escape(s["h2"])}</a>' for s in data["sections"])
+    steps = next(s for s in data["sections"] if s["id"] == "steps")
+    schema = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": data["h1"], "url": url, "inLanguage": code,
+         "description": data["meta_description"], "dateModified": "2026-11-28"},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": data["breadcrumb_home"], "item": absolute(code)},
+            {"@type": "ListItem", "position": 2, "name": data["breadcrumb_page"], "item": url}]},
+        {"@context": "https://schema.org", "@type": "HowTo", "name": steps["h2"],
+         "step": [{"@type": "HowToStep", "position": i, "text": t} for i, t in enumerate(steps["list"], 1)]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in data["faq"]]},
+    ]
+    head_links = [f'<link rel="canonical" href="{url}">']
+    head_links += [f'<link rel="alternate" hreflang="{i["code"]}" href="{ORIGIN + buying_path(i["code"])}">' for i in LOCALES]
+    head_links.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN + buying_path("en")}">')
+    head_links += social_tags(code, data["page_title"], data["meta_description"], url)
+    ld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for x in schema)
+    return (
+        f'<!DOCTYPE html>\n<html lang="{code}">\n<head>\n<meta charset="utf-8"/>\n'
+        '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
+        f'<meta content="{escape(data["meta_description"])}" name="description"/>\n'
+        f'<title>{escape(data["page_title"])}</title>\n<style>{STYLE}{GUIDE_CSS}{FOOTER_CSS}{BUYING_CSS}</style>\n'
+        + "\n".join(head_links) + "\n" + ld + '\n</head>\n<body id="top">\n'
+        f'<header class="guide-head"><a class="brand" href="{home}">KAYASIS</a>'
+        f'<div class="language-switch">{sub_language_menu(code, msg, buying_path)}</div></header>\n'
+        f'<main class="guide buying"><nav aria-label="Breadcrumb" class="crumbs"><a href="{home}">{escape(data["breadcrumb_home"])}</a> / '
+        f'<span aria-current="page">{escape(data["breadcrumb_page"])}</span></nav>'
+        f'<p class="eyebrow">{escape(data["eyebrow"])}</p><h1>{escape(data["h1"])}</h1>'
+        f'<p class="lead">{escape(data["intro"])}</p><p class="notice" role="note">{escape(data["disclaimer"])}</p>'
+        f'<nav aria-label="{escape(data["on_this_page"])}" class="toc">{toc}</nav>'
+        + "".join(sections)
+        + f'<section id="faq" aria-labelledby="h-faq"><h2 id="h-faq">{escape(data["faq_heading"])}</h2>{faq}</section>'
+        f'<div class="plan-visit"><div><h3>{escape(data["cta_heading"])}</h3><p>{escape(data["cta_text"])}</p></div>'
+        f'<div class="visit-actions"><a class="cta visit" href="{home}?topic=viewing#iletisim">{escape(data["cta_button"])}</a>'
+        f'{whatsapp_cta(msg)}</div></div></main>\n'
+        + footer(code, partners[code]["footer"], False) + "\n</body>\n</html>\n"
+    )
+
+# ---------------------------------------------------------------------------
+# Inside the villas: floor-by-floor features shared by all ten villas.
+# Content lives in locales/interior/<code>.json.
+# ---------------------------------------------------------------------------
+INTERIOR = {item["code"]: json.loads((ROOT / f"locales/interior/{item['code']}.json").read_text()) for item in LOCALES}
+for _code, _i in INTERIOR.items():
+    _ref = INTERIOR["en"]
+    if (_i.keys() != _ref.keys() or [c["id"] for c in _i["cards"]] != [c["id"] for c in _ref["cards"]]
+            or any(len(x["points"]) != len(y["points"]) for x, y in zip(_i["cards"], _ref["cards"]))
+            or _i["gallery_categories"].keys() != _ref["gallery_categories"].keys()
+            or len(_i["independent_points"]) != len(_ref["independent_points"])):
+        raise ValueError(f"Interior content differs from English: {_code}")
+ROOM_PHOTOS = {}  # interior photos per card, e.g. {"garden": "<photo>"}, once available
+GALLERY = DATA["gallery"]["photos"]
+for _shot in GALLERY:
+    if _shot["category"] not in INTERIOR["en"]["gallery_categories"] or _shot["alt"] not in REFERENCE:
+        raise ValueError(f"Invalid gallery entry: {_shot['photo']}")
+
+def interior_section(code, msg):
+    data = INTERIOR[code]
+    cards = []
+    for card in data["cards"]:
+        photo = ROOM_PHOTOS.get(card["id"])
+        img = (f'<img alt="" decoding="async" loading="lazy" height="1200" width="1600" sizes="(max-width:700px) 90vw, 30vw" '
+               f'src="/images/{photo}-640.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>') if photo else (
+            f'<div class="img-placeholder" role="img" aria-label="{escape(data["placeholder_label"])}">'
+            f'{PLACEHOLDER_ICON}<span>{escape(data["placeholder_label"])}</span></div>')
+        cards.append(
+            f'<article>{img}<h3>{escape(card["title"])}</h3><p>{escape(card["text"])}</p>'
+            '<ul>' + "".join(f"<li>{escape(x)}</li>" for x in card["points"]) + "</ul></article>"
+        )
+    return (
+        '<section class="interior" id="villa-ici" aria-labelledby="h-villa-ici"><div class="head">'
+        f'<div><p class="eyebrow">{escape(data["eyebrow"])}</p><h2 id="h-villa-ici">{escape(data["h2"])}</h2></div>'
+        f'<div><p>{escape(data["intro"])}</p></div></div><div class="room-grid" id="room-grid">{"".join(cards)}</div>'
+        f'<p aria-hidden="true" class="room-count" id="room-count">1 / {len(cards)}</p>'
+        f'<div class="independent"><div><h3>{escape(data["independent_title"])}</h3><p>{escape(data["independent_text"])}</p></div>'
+        '<ul>' + "".join(f"<li>{escape(x)}</li>" for x in data["independent_points"]) + "</ul></div>"
+        f'<div class="spec-request"><p>{escape(data["spec_note"])}</p>'
+        f'<a class="cta" data-topic="specs" href="#iletisim">{escape(data["spec_cta"])}</a></div></section>'
+    )
+
+PLACEHOLDER_ICON = ('<svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" '
+                    'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/>'
+                    '<circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>')
+MOON_ICON = ('<svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" '
+             'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>')
+
+def light_block(code):
+    """Full-width night visual with one sentence. Until the approved render is
+    set in villas.json, a night-toned placeholder marks where it will go."""
+    block = DATA.get("light_block") or {}
+    photo = block.get("photo")
+    data = INTERIOR[code]
+    if photo:
+        label = f'<span class="render-label">{escape(data["render_label"])}</span>' if block.get("is_render") else ""
+        visual = (f'{label}<img alt="{escape(data["light_text"])}" decoding="async" loading="lazy" height="1200" width="1600" '
+                  f'sizes="100vw" src="/images/{photo}-1600.webp" srcset="/images/{photo}-640.webp 640w, /images/{photo}-1600.webp 1600w"/>')
+        cls = "light-block"
+    else:
+        visual = (f'<div class="light-placeholder" role="img" aria-label="{escape(data["light_placeholder"])}">'
+                  f'{MOON_ICON}<span>{escape(data["light_placeholder"])}</span></div>')
+        cls = "light-block is-placeholder"
+    return (f'<figure class="{cls}">{visual}'
+            f'<figcaption><span class="eyebrow">{escape(data["light_eyebrow"])}</span>{escape(data["light_text"])}</figcaption></figure>')
+
+def gallery_data(code, msg):
+    data = {"photos": [{"name": g["photo"], "alt": msg[g["alt"]], "category": g["category"]} for g in GALLERY],
+            "categories": INTERIOR[code]["gallery_categories"]}
+    return '<script id="gallery-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+
+guides = {}
+for locale in LOCALES:
+    code = locale["code"]
+    guides[code] = json.loads((ROOT / f"locales/guide/{code}.json").read_text())
+    check_guide(code, guides[code])
+
+OPTIONAL_KEYS = set()
 catalogues = {}
 for locale in LOCALES:
     code = locale["code"]
     messages = json.loads((ROOT / f"locales/{code}.json").read_text())
-    if messages.keys() != REFERENCE.keys() or any(
+    # Keys being rolled out English-first may be missing in other languages.
+    if (messages.keys() | OPTIONAL_KEYS) != (REFERENCE.keys() | OPTIONAL_KEYS) or any(
         not isinstance(value, str) or not value.strip() for value in messages.values()
     ):
         raise ValueError(f"Incomplete or mismatched catalogue: {code}")
@@ -51,23 +747,34 @@ for locale in LOCALES:
         for item in LOCALES
     ]
     links.append(f'<link rel="alternate" hreflang="x-default" href="{absolute(DEFAULT)}">')
-    language_links = "".join(
-        f'<a href="{page_path(item["code"])}" lang="{item["code"]}" '
-        f'hreflang="{item["code"]}"'
-        + (' aria-current="page"' if item["code"] == code else '')
-        + f'>{html.escape(item["label"])}</a>'
-        for item in LOCALES
-    )
-    language_menu = (
-        '<details class="language-picker"><summary>'
-        + code.upper()
-        + '</summary><nav aria-label="'
-        + html.escape(messages["languages"], quote=True)
-        + '">' + language_links + '</nav></details>'
-    )
+    language_menu = sub_language_menu(code, messages, page_path)
+    page = page.replace("@@INTERIOR@@", interior_section(code, messages))
+    page = page.replace("@@LIGHT_BLOCK@@", light_block(code))
+    page = page.replace("@@OVERVIEW_SENTENCE@@", f'<p>{escape(INTERIOR[code]["overview_sentence"])}</p>')
+    page = page.replace("@@SPECS_OPTION@@", f'<option value="specs">{escape(INTERIOR[code]["topic_specs"])}</option>')
+    page = page.replace("@@EXTRA_FAQ@@", f'<details><summary>{escape(INTERIOR[code]["faq_q"])}</summary><p>{escape(INTERIOR[code]["faq_a"])}</p></details>')
+    page = page.replace("@@H1_KEYWORD@@", f'<span class="h1-key">{escape(messages["h1_keyword"])}</span>' if messages.get("h1_keyword") else "")
+    page = page.replace("@@TYPE_COMPARISON@@", type_comparison(messages, code))
+    page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
+    page = page.replace("@@DELIVERY@@", delivery(messages, code))
+    page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
+    page = page.replace("@@WHATSAPP_CTA@@", whatsapp_cta(messages))
+    page = page.replace("@@WHY_CARDS@@", why_cards(messages))
+    page = page.replace("@@NEIGHBOURHOOD_GALLERY@@", neighbourhood_gallery(messages))
+    page = page.replace("@@NBG_MENU@@", nbg_menu(messages))
+    page = page.replace("@@SALES_CONTACT@@", sales_contact(messages, code))
+    page = page.replace("@@VILLA_OPTIONS@@", "".join(
+        f'<option value="{n}">{escape(messages["villa"])} {n:02d}</option>' for n in range(1, 11)
+    ))
+    page = page.replace("@@GUIDE_LINK@@", f'<a class="guide-link" href="{guide_path(code)}">{escape(guides[code]["home_link_label"])}</a>'
+                        f'<a class="guide-link" href="{buying_path(code)}">{escape(BUYING[code]["footer_link"])} →</a>')
+    page = page.replace("@@FOOTER@@", footer(code, partners[code]["footer"], True))
+    page = page.replace("@@FOOTER_CSS@@", FOOTER_CSS)
     page = page.replace("@@LANG@@", code)
     page = page.replace("@@LANGUAGE_MENU@@", language_menu)
-    page = page.replace("@@SEO@@", "\n".join(links))
+    links += social_tags(code, messages["page_title"], messages["meta_description"], absolute(code))
+    page = page.replace("@@SEO@@", "\n".join(links + [faq_schema(messages, (INTERIOR[code]["faq_q"], INTERIOR[code]["faq_a"]))]))
+    page = page.replace('<script id="page-copy"', gallery_data(code, messages) + '<script id="page-copy"')
     page = page.replace(
         "@@PAGE_COPY@@",
         json.dumps(messages, ensure_ascii=False).replace("<", "\\u003c"),
@@ -77,6 +784,24 @@ for locale in LOCALES:
     target = ROOT / page_path(code).strip("/") if code != DEFAULT else ROOT
     target.mkdir(exist_ok=True)
     (target / "index.html").write_text(page, encoding="utf-8")
+    guide_dir = ROOT / guide_path(code).strip("/")
+    guide_dir.mkdir(parents=True, exist_ok=True)
+    guide_page = build_guide(code, messages, guides[code])
+    if "@@" in guide_page:
+        raise ValueError(f"Unresolved marker in guide: {code}")
+    (guide_dir / "index.html").write_text(guide_page, encoding="utf-8")
+    buying_page = build_buying(code, messages, BUYING[code])
+    if "@@" in buying_page:
+        raise ValueError(f"Unresolved marker in buyer's guide: {code}")
+    buying_dir = ROOT / buying_path(code).strip("/")
+    buying_dir.mkdir(parents=True, exist_ok=True)
+    (buying_dir / "index.html").write_text(buying_page, encoding="utf-8")
+    partner_dir = ROOT / partner_path(code).strip("/")
+    partner_dir.mkdir(parents=True, exist_ok=True)
+    partner_page = build_partner(code, messages, partners[code])
+    if "@@" in partner_page:
+        raise ValueError(f"Unresolved marker in partner page: {code}")
+    (partner_dir / "index.html").write_text(partner_page, encoding="utf-8")
 
 # The legacy Turkish address is served by a permanent redirect in Vercel.
 legacy = ROOT / DEFAULT / "index.html"
@@ -90,19 +815,20 @@ XHTML = "http://www.w3.org/1999/xhtml"
 ET.register_namespace("", SITEMAP)
 ET.register_namespace("xhtml", XHTML)
 urlset = ET.Element(f"{{{SITEMAP}}}urlset")
-for locale in LOCALES:
-    item = ET.SubElement(urlset, f"{{{SITEMAP}}}url")
-    ET.SubElement(item, f"{{{SITEMAP}}}loc").text = absolute(locale["code"])
-    for alternate in LOCALES + [{"code": "x-default"}]:
-        alt_code = alternate["code"]
-        ET.SubElement(item, f"{{{XHTML}}}link", {
-            "rel": "alternate",
-            "hreflang": alt_code,
-            "href": absolute(DEFAULT if alt_code == "x-default" else alt_code),
-        })
+for url_of in (absolute, lambda c: ORIGIN + guide_path(c), lambda c: ORIGIN + buying_path(c), lambda c: ORIGIN + partner_path(c)):
+    for locale in LOCALES:
+        item = ET.SubElement(urlset, f"{{{SITEMAP}}}url")
+        ET.SubElement(item, f"{{{SITEMAP}}}loc").text = url_of(locale["code"])
+        for alternate in LOCALES + [{"code": "x-default"}]:
+            alt_code = alternate["code"]
+            ET.SubElement(item, f"{{{XHTML}}}link", {
+                "rel": "alternate",
+                "hreflang": alt_code,
+                "href": url_of(DEFAULT if alt_code == "x-default" else alt_code),
+            })
 ET.indent(urlset)
 (ROOT / "sitemap.xml").write_bytes(ET.tostring(urlset, encoding="utf-8", xml_declaration=True))
 (ROOT / "robots.txt").write_text(
     f"User-agent: *\nAllow: /\nDisallow: /locales/\nDisallow: /scripts/\n\nSitemap: {ORIGIN}/sitemap.xml\n"
 )
-print(f"Built {len(LOCALES)} localized landing pages.")
+print(f"Built {len(LOCALES)} landing pages, {len(LOCALES)} location guides, {len(LOCALES)} buyer’s guides and {len(LOCALES)} partner pages.")
