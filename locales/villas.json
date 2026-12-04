@@ -557,5 +557,9 @@
       "a": null,
       "b": null
     }
+  },
+  "residents": {
+    "_how": "Kayasis'te yaşam başladı bölümü. Sayı, villas listesindeki status 'lived_in' villalardan gelir. quotes: [{\"villa\": 9, \"text\": {\"tr\": \"...\", \"en\": \"...\", ...}}] — yalnızca sakinin yazılı onayıyla eklenir; isim yazılmaz.",
+    "quotes": []
   }
 }

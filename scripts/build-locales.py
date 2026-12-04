@@ -93,6 +93,19 @@ def type_comparison(msg, code):
         f"</tr></thead><tbody>{rows}</tbody></table>"
     )
 
+def residents_section(msg, code):
+    """'Life has begun at Kayasis': lived-in villas, optional consented resident quotes."""
+    lived = [v["no"] for v in DATA["villas"] if v["status"] == "lived_in"]
+    if not lived:
+        return ""
+    quotes = "".join(
+        f'<blockquote><p>“{escape(q["text"][code])}”</p><cite>{escape(msg["life_resident"].format(n=f"{q['villa']:02d}"))}</cite></blockquote>'
+        for q in DATA["residents"]["quotes"])
+    return (f'<section class="spread life" id="yasam"><div><p class="eyebrow">{escape(msg["life_eyebrow"])}</p>'
+            f'<h2>{escape(msg["life_heading"])}</h2></div><div><p class="life-stat"><strong>{len(lived)}</strong>'
+            f'<span>{escape(msg["life_stat"])}</span></p><p>{escape(msg["life_text"])}</p>{quotes}'
+            f'<a class="life-cta" data-topic="viewing" href="#iletisim">{escape(msg["visit_cta"])}</a></div></section>')
+
 def villa_list(msg, code):
     villas = DATA["villas"]
     # A column appears only once the sales team has supplied at least one value.
@@ -942,6 +955,7 @@ for locale in LOCALES:
     page = page.replace("@@TYPE_COMPARISON@@", type_comparison(messages, code))
     page = page.replace("@@PLANS@@", plans_section(messages, code))
     page = page.replace("@@VILLA_LIST@@", villa_list(messages, code))
+    page = page.replace("@@RESIDENTS@@", residents_section(messages, code))
     page = page.replace("@@DELIVERY@@", delivery(messages, code))
     page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
     page = page.replace("@@WHATSAPP_CTA@@", whatsapp_cta(messages))
