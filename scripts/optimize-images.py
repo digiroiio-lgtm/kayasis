@@ -5,6 +5,7 @@ Kaynak: locales/photos.json + photos-src/ (orijinaller, yayına gitmez).
 Çıktı:  images/<slug>-640.webp, -1024.webp, -full.webp (doğal genişlik, büyütme yok).
 
 Bir kayıtta "lossless": true varsa tam boy görsel kayıpsız WebP olur (kat planları).
+"source_only": true olan kayıt yalnızca kırpma kaynağıdır, çıktı üretilmez.
 Bir kayıtta "from" + "crop" varsa, o kaynak görselden [sol, üst, sağ, alt] kırpılarak
 detay görseli üretilir. Yalnızca kaynağı veya ayarı değişen görseller yeniden işlenir.
 
@@ -41,6 +42,8 @@ def source_image(entry, by_slug):
     im = ImageOps.exif_transpose(im).convert("RGB")
     if entry.get("crop"):
         im = im.crop(tuple(entry["crop"]))
+    if entry.get("max_width") and im.width > entry["max_width"]:  # very large sources (4K+ boards)
+        im = im.resize((entry["max_width"], round(im.height * entry["max_width"] / im.width)), Image.LANCZOS)
     return im, os.path.join(SRC, base["src"])
 
 
@@ -64,9 +67,11 @@ def main():
     changed = False
     report = []
     for p in photos:
+        if p.get("source_only"):  # yalnızca kırpma kaynağı (ör. plan panosu), yayına gitmez
+            continue
         im, src_path = source_image(p, by_slug)
         with open(src_path, "rb") as f:
-            key = hashlib.sha1(f.read() + json.dumps([p.get("crop"), QUALITY, WIDTHS, p.get("lossless", False)]).encode()).hexdigest()
+            key = hashlib.sha1(f.read() + json.dumps([p.get("crop"), QUALITY, WIDTHS, p.get("lossless", False), p.get("max_width")]).encode()).hexdigest()
         outs = [os.path.join(OUT, f"{p['slug']}-{w}.webp") for w in WIDTHS] + [os.path.join(OUT, f"{p['slug']}-full.webp")]
         w, h = im.size
         if p.get("width") != w or p.get("height") != h:
@@ -98,7 +103,7 @@ def main():
             f.write("\n")
     for slug, *sizes in report:
         print(f"{slug:16} " + "  ".join(f"{s:4d} KB" for s in sizes))
-    print(f"{len(report)} görsel işlendi, {len(photos) - len(report)} güncel.")
+    print(f"{len(report)} görsel işlendi.")
 
 
 if __name__ == "__main__":

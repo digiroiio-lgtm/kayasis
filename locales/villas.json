@@ -338,6 +338,14 @@
         "category": "exterior"
       },
       {
+        "photo": "render-villa-g",
+        "category": "exterior"
+      },
+      {
+        "photo": "render-villa-e",
+        "category": "exterior"
+      },
+      {
         "photo": "living-02",
         "category": "living"
       },
@@ -525,7 +533,20 @@
   },
   "plans": {
     "_how": "Plan görselleri ve alan tablosu. Görsel ekleme: python3 scripts/add-plan.py public/<dosya>.png <slug> --kind floor_plan|site_plan [--type a|b]. items boş kaldıkça plan bölümü sitede görünmez. rooms: tip → kat → [[oda anahtarı, m²], ...]; anahtarlar locales/plans/<dil>.json → rooms ve floors içinde olmalı. Yalnızca plandan okunan, teyitli rakamlar girilir.",
-    "items": [],
+    "items": [
+      {
+        "slug": "plan-villa-e",
+        "kind": "floor_plan",
+        "type": null,
+        "label": "Villa E"
+      },
+      {
+        "slug": "plan-villa-g",
+        "kind": "floor_plan",
+        "type": null,
+        "label": "Villa G"
+      }
+    ],
     "rooms": {
       "a": {},
       "b": {}

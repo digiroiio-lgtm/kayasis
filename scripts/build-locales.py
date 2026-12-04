@@ -669,7 +669,7 @@ for _code, _i in INTERIOR.items():
 # Project photos: locales/photos.json (manifest) + locales/photos/<code>.json
 # (alt text). WebP files come from scripts/optimize-images.py.
 # ---------------------------------------------------------------------------
-PHOTOS = {p["slug"]: p for p in json.loads((ROOT / "locales/photos.json").read_text())["photos"]}
+PHOTOS = {p["slug"]: p for p in json.loads((ROOT / "locales/photos.json").read_text())["photos"] if not p.get("source_only")}
 PHOTO_ALT = {item["code"]: json.loads((ROOT / f"locales/photos/{item['code']}.json").read_text())["alt"] for item in LOCALES}
 for _code, _alts in PHOTO_ALT.items():
     if _alts.keys() != PHOTO_ALT["en"].keys() or any(not v.strip() for v in _alts.values()):
@@ -850,7 +850,7 @@ def plans_section(msg, code):
     lab = PLAN_LABELS[code]
     figures = "".join(
         f'<figure>{picture(it["slug"], code, "(max-width:700px) 92vw, 46vw")}'
-        f'<figcaption>{escape(lab["kind_" + it["kind"]])}'
+        f'<figcaption>{escape(it["label"]) + " · " if it.get("label") else ""}{escape(lab["kind_" + it["kind"]])}'
         + (f' · {escape(msg["type_" + it["type"]])}' if it.get("type") else "") + '</figcaption></figure>'
         for it in items)
     tables = []
@@ -872,7 +872,7 @@ def plans_section(msg, code):
         tables.append(f'<div><h4>{escape(msg["type_" + t])}</h4><table class="schedule"><thead><tr><th scope="col">{escape(lab["room"])}</th>'
                       f'<th scope="col">{escape(lab["area"])}</th></tr></thead><tbody>{"".join(body)}</tbody></table></div>')
     schedule = (f'<h3 class="schedule-h">{escape(lab["schedule"])}</h3><div class="schedule-grid">{"".join(tables)}</div>') if tables else ""
-    return (f'<div class="plans" id="planlar"><p class="eyebrow">{escape(lab["eyebrow"])}</p><h3 class="plans-h">{escape(lab["heading"])}</h3>'
+    return (f'<div class="plans" id="planlar"><p class="eyebrow">{escape(lab["eyebrow"])}</p><h3 class="plans-h">{escape(lab["heading"] if tables else lab["heading_plans"])}</h3>'
             f'<p>{escape(lab["intro"])}</p><div class="plan-grid">{figures}</div>{schedule}<p class="note">{escape(lab["note"])}</p></div>')
 
 HERO_PHOTO = "pool-06"

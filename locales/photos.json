@@ -913,6 +913,82 @@
    "alt": "gallery_void_view",
    "width": 1536,
    "height": 1024
+  },
+  {
+   "slug": "board-villa-e",
+   "src": "board-villa-e.png",
+   "original": "E BLOK.png",
+   "room": "board",
+   "alt": "render_villa_e",
+   "source_only": true
+  },
+  {
+   "slug": "board-villa-g",
+   "src": "board-villa-g.png",
+   "original": "G BLOK.png",
+   "room": "board",
+   "alt": "render_villa_g",
+   "source_only": true
+  },
+  {
+   "slug": "plan-villa-e",
+   "from": "board-villa-e",
+   "crop": [
+    0,
+    351,
+    4320,
+    2538
+   ],
+   "room": "plan",
+   "alt": "plan_villa_e",
+   "width": 3200,
+   "height": 1620,
+   "max_width": 3200
+  },
+  {
+   "slug": "plan-villa-g",
+   "from": "board-villa-g",
+   "crop": [
+    0,
+    0,
+    4320,
+    2640
+   ],
+   "room": "plan",
+   "alt": "plan_villa_g",
+   "width": 3200,
+   "height": 1956,
+   "max_width": 3200
+  },
+  {
+   "slug": "render-villa-e",
+   "from": "board-villa-e",
+   "crop": [
+    0,
+    2538,
+    4320,
+    5400
+   ],
+   "room": "exterior",
+   "alt": "render_villa_e",
+   "width": 2400,
+   "height": 1590,
+   "max_width": 2400
+  },
+  {
+   "slug": "render-villa-g",
+   "from": "board-villa-g",
+   "crop": [
+    0,
+    2700,
+    4320,
+    5400
+   ],
+   "room": "exterior",
+   "alt": "render_villa_g",
+   "width": 2400,
+   "height": 1500,
+   "max_width": 2400
   }
  ]
 }

@@ -63,6 +63,10 @@
   "plan_type_a": "Plans de la villa type A",
   "plan_type_b": "Plans de la villa type B",
   "plan_site": "Plan de masse Kayasis : implantation des dix villas",
-  "plan_floors": "Plans des villas Kayasis"
+  "plan_floors": "Plans des villas Kayasis",
+  "plan_villa_e": "Plan de la Villa E, KAD Architects",
+  "plan_villa_g": "Villa G, plans du rez-de-chaussée et de l’étage, KAD Architects",
+  "render_villa_e": "Villa E, façade d’entrée, visualisation architecturale",
+  "render_villa_g": "Villa G, piscine et façade, visualisation architecturale"
  }
 }

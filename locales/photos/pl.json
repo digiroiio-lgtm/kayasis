@@ -63,6 +63,10 @@
   "plan_type_a": "Rzuty willi typu A",
   "plan_type_b": "Rzuty willi typu B",
   "plan_site": "Plan zagospodarowania Kayasis: układ dziesięciu willi",
-  "plan_floors": "Rzuty willi Kayasis"
+  "plan_floors": "Rzuty willi Kayasis",
+  "plan_villa_e": "Rzut Villa E, KAD Architects",
+  "plan_villa_g": "Villa G, rzuty parteru i piętra, KAD Architects",
+  "render_villa_e": "Villa E, elewacja wejściowa, wizualizacja architektoniczna",
+  "render_villa_g": "Villa G, basen i elewacja, wizualizacja architektoniczna"
  }
 }

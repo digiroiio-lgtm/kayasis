@@ -63,6 +63,10 @@
   "plan_type_a": "Plattegronden villa type A",
   "plan_type_b": "Plattegronden villa type B",
   "plan_site": "Situatietekening Kayasis: indeling van de tien villa’s",
-  "plan_floors": "Plattegronden Kayasis-villa’s"
+  "plan_floors": "Plattegronden Kayasis-villa’s",
+  "plan_villa_e": "Plattegrond Villa E, KAD Architects",
+  "plan_villa_g": "Villa G, plattegronden begane grond en verdieping, KAD Architects",
+  "render_villa_e": "Villa E, entreegevel, architectuurvisualisatie",
+  "render_villa_g": "Villa G, zwembad en gevel, architectuurvisualisatie"
  }
 }

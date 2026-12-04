@@ -63,6 +63,10 @@
   "plan_type_a": "Type A villa floor plans",
   "plan_type_b": "Type B villa floor plans",
   "plan_site": "Kayasis site plan: layout of the ten villas",
-  "plan_floors": "Kayasis villa floor plans"
+  "plan_floors": "Kayasis villa floor plans",
+  "plan_villa_e": "Villa E floor plan, KAD Architects",
+  "plan_villa_g": "Villa G ground and upper floor plans, KAD Architects",
+  "render_villa_e": "Villa E entrance façade, architectural visualisation",
+  "render_villa_g": "Villa G pool and façade, architectural visualisation"
  }
 }

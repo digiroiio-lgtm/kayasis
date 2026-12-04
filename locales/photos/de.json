@@ -63,6 +63,10 @@
   "plan_type_a": "Grundrisse der Villa Typ A",
   "plan_type_b": "Grundrisse der Villa Typ B",
   "plan_site": "Lageplan Kayasis: Anordnung der zehn Villen",
-  "plan_floors": "Grundrisse der Kayasis-Villen"
+  "plan_floors": "Grundrisse der Kayasis-Villen",
+  "plan_villa_e": "Grundriss Villa E, KAD Architects",
+  "plan_villa_g": "Villa G Grundrisse Erd- und Obergeschoss, KAD Architects",
+  "render_villa_e": "Villa E Eingangsfassade, Architekturvisualisierung",
+  "render_villa_g": "Villa G Pool und Fassade, Architekturvisualisierung"
  }
 }

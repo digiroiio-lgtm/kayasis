@@ -63,6 +63,10 @@
   "plan_type_a": "Tip A villa kat planları",
   "plan_type_b": "Tip B villa kat planları",
   "plan_site": "Kayasis vaziyet planı: on villanın yerleşimi",
-  "plan_floors": "Kayasis villa kat planları"
+  "plan_floors": "Kayasis villa kat planları",
+  "plan_villa_e": "Villa E kat planı, KAD Architects",
+  "plan_villa_g": "Villa G zemin ve üst kat planları, KAD Architects",
+  "render_villa_e": "Villa E giriş cephesi, mimari görselleştirme",
+  "render_villa_g": "Villa G havuz ve cephe, mimari görselleştirme"
  }
 }
