@@ -1,0 +1,207 @@
+{
+  "eyebrow": "Fyra plan, ett flöde",
+  "h2": "Inne i villorna: källare, entréplan, övervåning och takterrass",
+  "intro": "Varje Kayasis-villa är ritad av KAD Architects i fyra plan, med utrymme för många sätt att leva. Flödet mellan rummen, hur du rör dig genom huset och avskildheten i varje rum är genomtänkta in i minsta detalj för att skapa ett bekvämt hem med en varm karaktär.",
+  "overview_sentence": "Varje villa är planerad i fyra plan, källare, entréplan, övervåning och en inglasad takterrass, med anlagd trädgård, infinitypool, egen parkering och egna, fristående anslutningar för el, vatten och gas.",
+  "cards": [
+    {
+      "id": "privacy",
+      "title": "Avskildhet, ankomst och parkering",
+      "text": "Detaljer som håller varje villa avskild från grannarna, från balkongerna till ögonblicket du kör in.",
+      "points": [
+        "Vertikala träribbor som insynsskydd på balkongerna",
+        "Automatiska rulljalusier som styrs med strömbrytare eller fjärrkontroll",
+        "Fjärrstyrd automatisk garageport",
+        "Egen parkering för villan",
+        "Högkvalitativa material genomgående"
+      ]
+    },
+    {
+      "id": "ground",
+      "title": "Entréplan",
+      "text": "Ett öppet, ljust bostadsplan som är utformat kring vardagslivet.",
+      "points": [
+        "Kapprum vid entrén",
+        "Kök öppet mot vardagsrummet",
+        "TV-vägg placerad med hänsyn till solens läge",
+        "Galleri med dubbel takhöjd för ljus och rymd",
+        "Öppen spis i vardagsrummet",
+        "Svart induktionshäll och integrerad diskmaskin",
+        "Hiss mellan våningarna"
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Trädgård och infinitypool",
+      "text": "En privat uteplats som är lika omsorgsfullt utformad som interiören.",
+      "points": [
+        "Infinitypool",
+        "Anlagd trädgård med ett olivträd",
+        "Högkvalitativ markbeläggning utomhus",
+        "Vardagsrummet öppnar sig direkt mot terrassen och poolen"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "Övervåning",
+      "text": "Sovrum utformade för vila, familjeliv och arbete.",
+      "points": [
+        "Huvudsovrum med walk-in-closet",
+        "Ytterligare sovrum som passar som barnrum eller arbetsrum"
+      ]
+    },
+    {
+      "id": "roof",
+      "title": "Takterrass",
+      "text": "En stor inglasad terrass högst upp i villan, redo att användas som ett eget vardagsrum.",
+      "points": [
+        "Inglasad terrass",
+        "En stor, flexibel yta"
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Källare",
+      "text": "Ett rymligt, flexibelt plan som anpassar sig efter hur du lever.",
+      "points": [
+        "Förråd",
+        "Hobbyrum",
+        "Utrymme att använda efter behov"
+      ]
+    }
+  ],
+  "spec_cta": "Begär den tekniska beskrivningen",
+  "spec_note": "En teknisk beskrivning och materialinformation, inklusive de varumärken som används, finns tillgänglig på begäran.",
+  "topic_specs": "Teknisk beskrivning och material",
+  "faq_q": "Vad ingår i varje villa?",
+  "faq_a": "Var och en av de tio villorna är planerad i fyra plan: en flexibel källare för förråd eller hobbyer; ett entréplan med kapprum vid entrén, ett kök öppet mot vardagsrummet och ett galleri med dubbel takhöjd, som öppnar sig mot terrassen och infinitypoolen; en övervåning med huvudsovrum med walk-in-closet och ytterligare sovrum; och en stor inglasad takterrass. Träribbor på balkongerna, automatiska rulljalusier som styrs med strömbrytare eller fjärrkontroll, en fjärrstyrd garageport och egen parkering ger avskildhet. Varje villa har egna anslutningar för el, vatten, naturgas och infrastruktur, utan delade räkningar med grannarna. Det finns en öppen spis i vardagsrummet, en svart induktionshäll och integrerad diskmaskin i köket samt en hiss mellan våningarna. En teknisk beskrivning finns tillgänglig på begäran.",
+  "gallery_categories": {
+    "exterior": "Exteriör",
+    "pool": "Pool och trädgård",
+    "living": "Vardagsrum och kök",
+    "bedroom": "Sovrum och klädkammare",
+    "bath": "Badrum",
+    "stairs": "Trappa och galleri",
+    "roof": "Tak och källare",
+    "aerial": "Flygbilder"
+  },
+  "independent_title": "Ett helt fristående hem",
+  "independent_text": "Varje villa har egna anslutningar för el, vatten och gas. Det finns inga delade räkningar och ingen delad energiförsörjning med grannvillorna.",
+  "independent_points": [
+    "Egen elinstallation",
+    "Egen vattenförsörjning",
+    "Egen naturgasanslutning",
+    "Egna infrastrukturanslutningar"
+  ],
+  "light_eyebrow": "Ljus och skugga",
+  "light_text": "När mörkret faller kommer arkitekturen verkligen till sin rätt: varmt ljus, djupa skuggor och glas gör volymernas samspel tydligt avläsbart.",
+  "render_label": "Visualisering",
+  "placeholder_label": "Bild kommer snart",
+  "light_placeholder": "Kvällsvisualisering kommer snart",
+  "tour_eyebrow": "Rum för rum",
+  "tour_h2": "Gå runt i villan",
+  "tour_intro": "Bilderna av varje rum visar den design och de material som alla tio villor delar. Tryck på ett rum för att öppna alla dess bilder i helskärm.",
+  "tour_photos": "{n} bilder",
+  "details_eyebrow": "På nära håll",
+  "details_h2": "Material och hantverk",
+  "olive_eyebrow": "Utsikten",
+  "olive_h2": "Från fönstret till olivlundarna",
+  "olive_text": "Stora svartramade fönster vetter mot de omgivande olivlundarna och de öppna gröna fälten och släpper in dagsljus hela dagen.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Entré och hall",
+      "text": "Ytterdörr i frostat glas, inbyggd förvaring och ett lugnt välkomnande."
+    },
+    {
+      "id": "living",
+      "title": "Vardagsrum",
+      "text": "Fiskbensparkett, öppen spis, TV-vägg och linjära takdetaljer med varmt LED-ljus."
+    },
+    {
+      "id": "kitchen",
+      "title": "Kök",
+      "text": "Köksö med svart induktionshäll, integrerad diskmaskin och öppen planlösning mot vardagsrummet."
+    },
+    {
+      "id": "stairs",
+      "title": "Trappa",
+      "text": "LED-belysta trappsteg och glasräcken."
+    },
+    {
+      "id": "gallery",
+      "title": "Galleri",
+      "text": "Ett galleri med dubbel takhöjd och höga fönster leder dagsljuset över två våningar."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Sovrum",
+      "text": "Trägolv, svartramade fönster och utsikt över olivlundarna."
+    },
+    {
+      "id": "dressing",
+      "title": "Klädkammare",
+      "text": "Belysta garderober i glas med speglade dörrar och dörrar i rökfärgat glas."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Badrum",
+      "text": "Svartramade walk-in-duschar, vägghängda toaletter och kommoder med dubbla handfat."
+    },
+    {
+      "id": "roof",
+      "title": "Takterrass",
+      "text": "En bred terrass med glasräcken, öppen himmel och utsikt åt alla håll."
+    },
+    {
+      "id": "basement",
+      "title": "Källare",
+      "text": "Rymliga, ljusa rum att inreda efter behov."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Öppen spis och fiskbensparkett"
+    },
+    {
+      "id": "induction",
+      "title": "Köksö med svart induktionshäll"
+    },
+    {
+      "id": "ceiling",
+      "title": "Linjärt takgaller och LED"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Rökfärgat glas och spegel"
+    },
+    {
+      "id": "stairs",
+      "title": "LED-belysta trappsteg"
+    },
+    {
+      "id": "louvres",
+      "title": "Träribbor"
+    },
+    {
+      "id": "window",
+      "title": "Svarta ramar, utsikt mot olivlunden"
+    },
+    {
+      "id": "dressing",
+      "title": "Belysta garderober i glas"
+    }
+  ],
+  "tod_text": "En dag i galleriet med dubbel takhöjd: från mjukt morgonljus till gyllene eftermiddag och varm belysning på kvällen.",
+  "tod_times": [
+    "Morgon",
+    "Middag",
+    "Eftermiddag",
+    "Kväll",
+    "Natt"
+  ],
+  "tod_slider": "Tid på dygnet",
+  "tod_play": "Spela",
+  "tod_pause": "Pausa"
+}
