@@ -1,0 +1,74 @@
+{
+  "page_title": "Samarbeid med eiendomsmeglere | Kayasis Villas, Antalya",
+  "meta_description": "Internasjonale eiendomsmeglerforetak og meglere med kunder som kjøper bolig i Tyrkia, kan samarbeide med Kayasis Villas: ti frittliggende villaer i Döşemealtı, Antalya.",
+  "breadcrumb_home": "Kayasis Villas",
+  "breadcrumb_page": "Samarbeid",
+  "eyebrow": "B2B · Meglersamarbeid",
+  "h1": "Samarbeid med Kayasis Villas: felles megling for internasjonale meglere",
+  "subtitle": "En lokal partner for kundene dine som kjøper i Antalya.",
+  "intro": "Vi samarbeider med etablerte internasjonale eiendomsmeglerforetak, eiendomsrådgivere og uavhengige meglere med kunder som ønsker å kjøpe bolig i Tyrkia. Presenter Kayasis Villas for kundene dine, så tar vi oss av den lokale delen: prosjektinformasjon, visninger og koordinering på stedet.",
+  "cta_partner": "Bli partner",
+  "cta_buyer": "Send inn et kjøperbehov",
+  "blocks_heading": "Hva vi tilbyr partnere",
+  "blocks": [
+    {
+      "title": "Kayasis-porteføljen",
+      "text": "Ti frittliggende villaer i to planløsninger, tegnet av KAD Architects, i Döşemealtı, Antalya. Aktuell tilgjengelighet og priser bekreftes av salgsteamet vårt på forespørsel."
+    },
+    {
+      "title": "Kundehenvisning og felles megling",
+      "text": "Henvis en kunde eller selg sammen med oss. Provisjon og ansvarsfordeling avtales skriftlig for hvert samarbeid før en kunde presenteres."
+    },
+    {
+      "title": "Salgsmateriell",
+      "text": "Prosjektfoto, arkitektonisk informasjon og planløsninger på forespørsel, samt et prosjektnettsted på ti språk som du kan dele med kundene dine."
+    },
+    {
+      "title": "Lokal støtte",
+      "text": "Private visninger i Antalya, videovisninger på nett for kunder i utlandet og direkte kontakt med salgsteamet vårt på WhatsApp."
+    }
+  ],
+  "form_heading": "Partnersøknad",
+  "form_intro": "Fortell oss om foretaket ditt. Salgsteamet vårt svarer på alle søknader per e-post.",
+  "f_company": "Firmanavn",
+  "f_country": "Land for hovedkontor",
+  "f_website": "Nettsted",
+  "f_contact": "Kontaktperson",
+  "f_email": "Jobb-e-post",
+  "f_markets": "Viktigste kundemarkeder",
+  "f_markets_hint": "f.eks. Tyskland, Polen, Storbritannia",
+  "f_focus": "Eiendomsfokus",
+  "o_focus_villas": "Villaer",
+  "o_focus_residences": "Boliger og leiligheter",
+  "o_focus_investment": "Investeringseiendom",
+  "f_experience": "Erfaring med salg i Tyrkia",
+  "o_exp_none": "Ikke ennå",
+  "o_exp_short": "1–3 år",
+  "o_exp_long": "Mer enn 3 år",
+  "f_interest": "Ønsket samarbeid",
+  "o_int_cobroker": "Felles megling",
+  "o_int_referral": "Kundehenvisning",
+  "o_int_buyer": "Kjøperbehov",
+  "o_int_info": "Generell informasjon",
+  "f_message": "Melding eller kjøperbehov (valgfritt)",
+  "f_submit": "Klargjør søknaden din",
+  "f_help": "Send den klargjorte søknaden til salgsteamet hos Kayasis Villas med e-postprogrammet ditt.",
+  "f_noscript": "Du kan også skrive direkte til oss på",
+  "mail_subject": "Partnersøknad",
+  "footer": {
+    "col_project": "Kayasis Villas",
+    "architecture": "Arkitektur",
+    "villa_types": "Villatyper",
+    "villas": "Villaer",
+    "gallery": "Galleri",
+    "col_info": "Informasjon",
+    "location_guide": "Områdeguide",
+    "faq": "Vanlige spørsmål",
+    "contact": "Kontakt",
+    "architect": "Arkitektens prosjekt ↗",
+    "col_b2b": "B2B · Meglersamarbeid",
+    "b2b_text": "Vi samarbeider med internasjonale eiendomsmeglerforetak og meglere med kunder som kjøper bolig i Tyrkia.",
+    "b2b_link": "Bli partner →",
+    "back_to_top": "Til toppen"
+  }
+}
