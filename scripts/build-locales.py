@@ -34,7 +34,7 @@ def absolute(code):
 # Sales data shared by every language. Unknown figures stay null and are
 # shown as "on request"; nothing is invented on the page.
 DATA = json.loads((ROOT / "locales/villas.json").read_text())
-STATUSES = {"available", "reserved", "sold", "on_request"}
+STATUSES = {"available", "reserved", "sold", "on_request", "lived_in"}
 STAGES = {"planning", "groundwork", "structure", "finishing", "complete"}
 TYPE_ROWS = [
     ("bedrooms", "bedrooms", "count"),
@@ -110,11 +110,12 @@ def villa_list(msg, code):
             cells.append(f'<span><small>{escape(msg[label])}</small>{shown}</span>')
         status = villa["status"]
         attrs = f'data-villa="{villa["type"] or "undecided"}" data-villa-no="{villa["no"]}" data-topic="pricing"'
-        if status == "sold":
+        if status in {"sold", "lived_in"}:  # not for sale: no enquiry link; lived-in villas drop the price cell
+            shown_cells = [cell for col, cell in zip(columns, cells) if not (status == "lived_in" and col[1] == "price_eur")]
             items.append(
-                f'<li class="sold"><div><span class="villa-no">{escape(msg["villa"])} {villa["no"]:02d}</span>'
-                + "".join(cells)
-                + f'<span class="status status-sold">{escape(msg["status_sold"])}</span></div></li>'
+                f'<li class="{status.replace("_", "-")}"><div><span class="villa-no">{escape(msg["villa"])} {villa["no"]:02d}</span>'
+                + "".join(shown_cells)
+                + f'<span class="status status-{status.replace("_", "-")}">{escape(msg["status_" + status])}</span></div></li>'
             )
             continue
         items.append(

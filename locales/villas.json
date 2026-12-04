@@ -79,14 +79,14 @@
       "no": 9,
       "type": "b",
       "plot_m2": null,
-      "status": "available",
+      "status": "lived_in",
       "price_eur": null
     },
     {
       "no": 10,
       "type": "b",
       "plot_m2": null,
-      "status": "available",
+      "status": "lived_in",
       "price_eur": null
     }
   ],
