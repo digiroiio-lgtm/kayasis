@@ -9,6 +9,42 @@
   "intro": "Wir arbeiten mit etablierten internationalen Immobilienagenturen, Immobilienberatern und unabhängigen Maklern zusammen, deren Kunden ein Eigenheim in der Türkei suchen. Stellen Sie Ihren Kunden Kayasis Villas vor – wir übernehmen alles vor Ort: Projektinformationen, Besichtigungen und die Koordination in Antalya.",
   "cta_partner": "Partner werden",
   "cta_buyer": "Suchauftrag übermitteln",
+  "models_eyebrow": "Vier Wege der Zusammenarbeit",
+  "models_heading": "Wir sind offen für Partnerschaften mit Agenturen und Maklern",
+  "models_intro": "Wählen Sie das Modell, das zu Ihrem Geschäft passt, oder kombinieren Sie mehrere. Provision und Zuständigkeiten werden vor jeder Vorstellung schriftlich vereinbart.",
+  "models": [
+    {
+      "id": "list-villas",
+      "interest": "listing",
+      "title": "Unsere Villen listen",
+      "text": "Listen Sie die Kayasis-Villen auf Ihrer Website und Ihren Vertriebsplattformen. Wir stellen Projektfotos, Grundrisse und eine schriftliche Listing-Genehmigung bereit; aktuelle Preise bestätigt unser Vertriebsteam.",
+      "cta": "Listing-Genehmigung anfragen"
+    },
+    {
+      "id": "refer-buyers",
+      "interest": "referral",
+      "title": "Käufer vermitteln",
+      "text": "Stellen Sie uns einen Kaufinteressenten vor, ohne das Projekt zu listen. Registrierung, Besichtigungen und den Verkaufsprozess in Antalya übernehmen wir.",
+      "cta": "Käufer registrieren"
+    },
+    {
+      "id": "sell-together",
+      "interest": "cobroker",
+      "title": "Gemeinsam verkaufen",
+      "text": "Sie behalten die Beziehung zu Ihrem Kunden und präsentieren Kayasis Ihrem privaten Kundenstamm. Wir übernehmen den Verkauf vor Ort in Antalya.",
+      "cta": "Vertriebspartner werden"
+    },
+    {
+      "id": "private-viewing",
+      "interest": "viewing",
+      "title": "Private Besichtigung",
+      "text": "Wir organisieren Besichtigungen vor Ort in Antalya oder per Online-Video für Sie oder Ihren Kunden.",
+      "cta": "Besichtigung buchen"
+    }
+  ],
+  "contact_direct": "Oder kontaktieren Sie uns direkt:",
+  "contact_email": "E-Mail",
+  "wa_text": "Guten Tag, ich schreibe Ihnen wegen einer Partnerschaft mit Kayasis Villas.",
   "blocks_heading": "Was wir unseren Partnern bieten",
   "blocks": [
     {
@@ -46,9 +82,11 @@
   "o_exp_short": "1–3 Jahre",
   "o_exp_long": "Mehr als 3 Jahre",
   "f_interest": "Gewünschte Form der Zusammenarbeit",
+  "o_int_listing": "Listing-Genehmigung",
   "o_int_cobroker": "Gemeinschaftsgeschäft",
   "o_int_referral": "Kundenvermittlung",
   "o_int_buyer": "Suchauftrag",
+  "o_int_viewing": "Private Besichtigung",
   "o_int_info": "Allgemeine Informationen",
   "f_message": "Nachricht oder Suchauftrag (optional)",
   "f_submit": "Bewerbung vorbereiten",
@@ -67,7 +105,7 @@
     "contact": "Kontakt",
     "architect": "Projekt beim Architekten ↗",
     "col_b2b": "B2B · Partnerschaften für Agenturen",
-    "b2b_text": "Wir arbeiten mit internationalen Immobilienagenturen und Maklern zusammen, deren Kunden in der Türkei Immobilien kaufen.",
+    "b2b_text": "Wir sind offen für Partnerschaften mit internationalen Agenturen und Maklern. Vier Wege der Zusammenarbeit:",
     "b2b_link": "Partner werden →",
     "back_to_top": "Nach oben"
   }

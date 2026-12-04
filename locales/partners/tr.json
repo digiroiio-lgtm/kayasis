@@ -9,6 +9,42 @@
   "intro": "Müşterileri Türkiye’de konut satın almak isteyen köklü uluslararası emlak acenteleri, gayrimenkul danışmanları ve bağımsız brokerlarla çalışıyoruz. Müşterilerinizi Kayasis Villas ile tanıştırın; proje bilgileri, ziyaretler ve sahadaki koordinasyon gibi yerel süreçleri biz üstlenelim.",
   "cta_partner": "Partner olun",
   "cta_buyer": "Alıcı talebi iletin",
+  "models_eyebrow": "Birlikte çalışmanın dört yolu",
+  "models_heading": "Acente ve brokerlarla iş birliğine açığız",
+  "models_intro": "İşinize uyan modeli seçin ya da birkaçını birleştirin. Komisyon ve sorumluluklar, herhangi bir tanıştırmadan önce yazılı olarak belirlenir.",
+  "models": [
+    {
+      "id": "list-villas",
+      "interest": "listing",
+      "title": "Villalarımızı listeleyin",
+      "text": "Kayasis villalarını kendi web sitenizde ve satış platformlarınızda listeleyin. Proje fotoğraflarını, kat planlarını ve yazılı listeleme iznini biz sağlarız; güncel fiyatları satış ekibimiz teyit eder.",
+      "cta": "Listeleme izni isteyin"
+    },
+    {
+      "id": "refer-buyers",
+      "interest": "referral",
+      "title": "Alıcınızı yönlendirin",
+      "text": "Projeyi listelemeden potansiyel alıcınızı bize yönlendirin. Müşteri kaydını, gösterimleri ve Antalya’daki satış sürecini biz yönetiriz.",
+      "cta": "Alıcı kaydedin"
+    },
+    {
+      "id": "sell-together",
+      "interest": "cobroker",
+      "title": "Birlikte satalım",
+      "text": "Müşterinizle ilişkiniz sizde kalır; Kayasis’i özel portföyünüze sunarsınız. Antalya’daki yerel satış operasyonunu biz üstleniriz.",
+      "cta": "Satış partneri olun"
+    },
+    {
+      "id": "private-viewing",
+      "interest": "viewing",
+      "title": "Özel gösterim ayarlayın",
+      "text": "Size veya müşterinize Antalya’da yerinde ya da online video ile villa gösterimi düzenleriz.",
+      "cta": "Gösterim ayarlayın"
+    }
+  ],
+  "contact_direct": "Ya da bize doğrudan ulaşın:",
+  "contact_email": "E-posta",
+  "wa_text": "Merhaba, Kayasis Villas ile iş ortaklığı hakkında yazıyorum.",
   "blocks_heading": "İş ortaklarımıza sunduklarımız",
   "blocks": [
     {
@@ -46,9 +82,11 @@
   "o_exp_short": "1–3 yıl",
   "o_exp_long": "3 yıldan fazla",
   "f_interest": "İlgilendiğiniz işbirliği türü",
+  "o_int_listing": "Listeleme izni",
   "o_int_cobroker": "Ortak satış",
   "o_int_referral": "Alıcı yönlendirme",
   "o_int_buyer": "Alıcı talebi",
+  "o_int_viewing": "Özel gösterim",
   "o_int_info": "Genel bilgi",
   "f_message": "Mesajınız veya alıcı talebiniz (isteğe bağlı)",
   "f_submit": "Başvurunuzu hazırlayın",
@@ -67,7 +105,7 @@
     "contact": "İletişim",
     "architect": "Mimarın proje dosyası ↗",
     "col_b2b": "B2B · Acente işbirlikleri",
-    "b2b_text": "Müşterileri Türkiye’de mülk satın alan uluslararası emlak acenteleri ve brokerlarla çalışıyoruz.",
+    "b2b_text": "Uluslararası acente ve brokerlarla iş birliğine açığız. Birlikte çalışmanın dört yolu:",
     "b2b_link": "Partner olun →",
     "back_to_top": "Başa dön"
   }

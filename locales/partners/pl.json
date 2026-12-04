@@ -9,6 +9,42 @@
   "intro": "Współpracujemy z uznanymi międzynarodowymi agencjami nieruchomości, doradcami ds. nieruchomości oraz niezależnymi pośrednikami, których klienci szukają domu w Turcji. Przedstaw swoim klientom Kayasis Villas, a my zajmiemy się sprawami na miejscu: informacjami o projekcie, prezentacjami i koordynacją na miejscu.",
   "cta_partner": "Zostań partnerem",
   "cta_buyer": "Prześlij zapotrzebowanie klienta",
+  "models_eyebrow": "Cztery formy współpracy",
+  "models_heading": "Jesteśmy otwarci na współpracę z agencjami i pośrednikami",
+  "models_intro": "Wybierz model, który pasuje do Twojej działalności, lub połącz kilka. Prowizję i zakres obowiązków ustalamy na piśmie przed przedstawieniem jakiegokolwiek klienta.",
+  "models": [
+    {
+      "id": "list-villas",
+      "interest": "listing",
+      "title": "Wystaw nasze wille",
+      "text": "Prezentuj wille Kayasis na swojej stronie i platformach sprzedażowych. Zapewniamy zdjęcia projektu, rzuty i pisemną zgodę na publikację ogłoszeń; aktualne ceny potwierdza nasz dział sprzedaży.",
+      "cta": "Poproś o zgodę na publikację"
+    },
+    {
+      "id": "refer-buyers",
+      "interest": "referral",
+      "title": "Poleć nam kupującego",
+      "text": "Przedstaw nam potencjalnego kupującego bez wystawiania projektu. Rejestrację klienta, prezentacje i proces sprzedaży w Antalyi prowadzimy my.",
+      "cta": "Zarejestruj kupującego"
+    },
+    {
+      "id": "sell-together",
+      "interest": "cobroker",
+      "title": "Sprzedawajmy razem",
+      "text": "Zachowujesz relację z klientem i przedstawiasz Kayasis swoim prywatnym klientom. My zajmujemy się sprzedażą na miejscu w Antalyi.",
+      "cta": "Zostań partnerem sprzedaży"
+    },
+    {
+      "id": "private-viewing",
+      "interest": "viewing",
+      "title": "Umów prywatną prezentację",
+      "text": "Organizujemy prezentacje na miejscu w Antalyi lub online przez wideo dla Ciebie lub Twojego klienta.",
+      "cta": "Umów prezentację"
+    }
+  ],
+  "contact_direct": "Lub skontaktuj się z nami bezpośrednio:",
+  "contact_email": "E-mail",
+  "wa_text": "Dzień dobry, piszę w sprawie współpracy z Kayasis Villas.",
   "blocks_heading": "Co oferujemy partnerom",
   "blocks": [
     {
@@ -46,9 +82,11 @@
   "o_exp_short": "1–3 lata",
   "o_exp_long": "Ponad 3 lata",
   "f_interest": "Interesująca forma współpracy",
+  "o_int_listing": "Zgoda na publikację",
   "o_int_cobroker": "Współpośrednictwo",
   "o_int_referral": "Polecenie klienta",
   "o_int_buyer": "Zapotrzebowanie klienta",
+  "o_int_viewing": "Prywatna prezentacja",
   "o_int_info": "Informacje ogólne",
   "f_message": "Wiadomość lub zapotrzebowanie klienta (opcjonalnie)",
   "f_submit": "Przygotuj zgłoszenie",
@@ -67,7 +105,7 @@
     "contact": "Kontakt",
     "architect": "Projekt na stronie architekta ↗",
     "col_b2b": "B2B · Współpraca z agencjami",
-    "b2b_text": "Współpracujemy z międzynarodowymi agencjami nieruchomości i pośrednikami, których klienci kupują nieruchomości w Turcji.",
+    "b2b_text": "Jesteśmy otwarci na współpracę z międzynarodowymi agencjami i pośrednikami. Cztery formy współpracy:",
     "b2b_link": "Zostań partnerem →",
     "back_to_top": "Na górę"
   }

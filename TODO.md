@@ -60,6 +60,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] Firmaları sihirbazla ekle; kayıtlar yalnızca o tarayıcıda durur, haftada bir Excel/JSON yedeği al.
 - [ ] Başlangıç listesindeki 13 firmanın web sitesi ve karar vericileri doğrulanacak (site adresi uydurulmadı).
 - [ ] Almanya, Hollanda, Fransa için daha derin yerel araştırma.
+- [ ] Mesajlardaki linkler kayasisvillas.com'a gidiyor: alan adı bağlanmadan toplu gönderime başlama (ya da panelde "Mesajlardaki site adresi"ne önizleme adresini yaz).
+- [ ] 4 iş birliği modeli metinleri (iş ortaklığı sayfası + footer) ve panel mesaj şablonları: ana dili konuşan biri RU/SV/NO/FI/PL/NL/FR/DE'yi gözden geçirsin.
 
 ## Düzenli bakım
 
