@@ -24,7 +24,10 @@
         "Garderobe im Eingangsbereich",
         "Zum Wohnbereich offene Küche",
         "TV-Wand, nach dem Sonnenstand platziert",
-        "Galerie mit doppelter Raumhöhe für Licht und Weite"
+        "Galerie mit doppelter Raumhöhe für Licht und Weite",
+        "Kamin im Wohnbereich",
+        "Schwarzes Induktionskochfeld und integrierter Geschirrspüler",
+        "Aufzug zwischen den Etagen"
       ]
     },
     {
@@ -71,7 +74,7 @@
   "spec_note": "Eine Baubeschreibung mit Materialinformationen, einschließlich der verwendeten Marken, erhalten Sie auf Anfrage.",
   "topic_specs": "Baubeschreibung und Materialien",
   "faq_q": "Was umfasst jede Villa?",
-  "faq_a": "Jede der zehn Villen erstreckt sich über vier Ebenen: ein flexibles Untergeschoss für Stauraum oder Hobbys; ein Erdgeschoss mit Garderobe im Eingangsbereich, zum Wohnbereich offener Küche und Galerie mit doppelter Raumhöhe, das sich zur Terrasse und zum Infinity-Pool öffnet; ein Obergeschoss mit Hauptschlafzimmer samt begehbarem Ankleideraum und weiteren Schlafzimmern; sowie eine große, verglaste Dachterrasse. Holzlamellen an den Balkonen, automatische Rollläden mit Bedienung per Schalter oder Fernbedienung, ein Garagentor mit Fernbedienung und ein privater Parkplatz sorgen für zusätzliche Privatsphäre. Jede Villa verfügt über eigene Anschlüsse für Strom, Wasser, Erdgas und Infrastruktur – ohne gemeinsame Rechnungen mit den Nachbarn. Eine Baubeschreibung erhalten Sie auf Anfrage.",
+  "faq_a": "Jede der zehn Villen erstreckt sich über vier Ebenen: ein flexibles Untergeschoss für Stauraum oder Hobbys; ein Erdgeschoss mit Garderobe im Eingangsbereich, zum Wohnbereich offener Küche und Galerie mit doppelter Raumhöhe, das sich zur Terrasse und zum Infinity-Pool öffnet; ein Obergeschoss mit Hauptschlafzimmer samt begehbarem Ankleideraum und weiteren Schlafzimmern; sowie eine große, verglaste Dachterrasse. Holzlamellen an den Balkonen, automatische Rollläden mit Bedienung per Schalter oder Fernbedienung, ein Garagentor mit Fernbedienung und ein privater Parkplatz sorgen für zusätzliche Privatsphäre. Jede Villa verfügt über eigene Anschlüsse für Strom, Wasser, Erdgas und Infrastruktur – ohne gemeinsame Rechnungen mit den Nachbarn. Zur Ausstattung gehören ein Kamin im Wohnbereich, ein schwarzes Induktionskochfeld und ein integrierter Geschirrspüler in der Küche sowie ein Aufzug zwischen den Etagen. Eine Baubeschreibung erhalten Sie auf Anfrage.",
   "gallery_categories": {
     "exterior": "Außen",
     "pool": "Pool und Garten",
@@ -94,5 +97,100 @@
   "light_text": "Nach Einbruch der Dunkelheit kommt die Architektur ganz zur Geltung: warmes Licht, tiefe Schatten und Glas machen das Spiel der Volumen klar lesbar.",
   "render_label": "Visualisierung",
   "placeholder_label": "Bild folgt in Kürze",
-  "light_placeholder": "Nachtvisualisierung folgt in Kürze"
+  "light_placeholder": "Nachtvisualisierung folgt in Kürze",
+  "tour_eyebrow": "Raum für Raum",
+  "tour_h2": "Ein Rundgang durch die Villa",
+  "tour_intro": "Die Fotos zeigen Gestaltung und Materialien, die alle zehn Villen gemeinsam haben. Tippen Sie auf einen Raum, um alle Fotos im Vollbild zu sehen.",
+  "tour_photos": "{n} Fotos",
+  "details_eyebrow": "Im Detail",
+  "details_h2": "Materialien und Verarbeitung",
+  "olive_eyebrow": "Der Ausblick",
+  "olive_h2": "Vom Fenster bis zu den Olivenhainen",
+  "olive_text": "Große, schwarz gerahmte Fenster blicken auf die umliegenden Olivenhaine und offenen Felder und lassen den ganzen Tag Tageslicht herein.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Eingang und Flur",
+      "text": "Haustür aus Milchglas, Einbauschränke und ein ruhiger Empfang."
+    },
+    {
+      "id": "living",
+      "title": "Wohnbereich",
+      "text": "Fischgrätparkett, Kamin, TV-Wand und lineare Deckendetails mit warmem LED-Licht."
+    },
+    {
+      "id": "kitchen",
+      "title": "Küche",
+      "text": "Kochinsel mit schwarzem Induktionsfeld, integrierter Geschirrspüler und offener Übergang zum Wohnbereich."
+    },
+    {
+      "id": "stairs",
+      "title": "Treppe",
+      "text": "LED-beleuchtete Stufen und Glasbrüstungen."
+    },
+    {
+      "id": "gallery",
+      "title": "Galerie",
+      "text": "Ein Luftraum über zwei Geschosse und hohe Fenster bringen Licht auf beide Ebenen."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Schlafzimmer",
+      "text": "Holzböden, schwarz gerahmte Fenster und Blick auf die Olivenhaine."
+    },
+    {
+      "id": "dressing",
+      "title": "Ankleide",
+      "text": "Beleuchtete Glasschränke mit Spiegel- und Rauchglastüren."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Bäder",
+      "text": "Schwarz gerahmte Duschen, Hänge-WCs und Doppelwaschtische."
+    },
+    {
+      "id": "roof",
+      "title": "Dachterrasse",
+      "text": "Weite Terrasse mit Glasbrüstung, offenem Himmel und Rundblick."
+    },
+    {
+      "id": "basement",
+      "title": "Untergeschoss",
+      "text": "Großzügige, helle Räume, frei nach Bedarf zu gestalten."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Kamin und Fischgrätparkett"
+    },
+    {
+      "id": "induction",
+      "title": "Insel mit schwarzem Induktionsfeld"
+    },
+    {
+      "id": "ceiling",
+      "title": "Lineares Deckengitter und LED"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Rauchglas und Spiegel"
+    },
+    {
+      "id": "stairs",
+      "title": "LED-beleuchtete Stufen"
+    },
+    {
+      "id": "louvres",
+      "title": "Holzlamellen"
+    },
+    {
+      "id": "window",
+      "title": "Schwarze Rahmen, Olivenblick"
+    },
+    {
+      "id": "dressing",
+      "title": "Beleuchtete Glasschränke"
+    }
+  ]
 }

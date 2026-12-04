@@ -24,7 +24,10 @@
         "Garderobe bij de entree",
         "Keuken open naar de woonruimte",
         "Tv-wand geplaatst met oog op de stand van de zon",
-        "Vide over twee verdiepingen voor licht en ruimte"
+        "Vide over twee verdiepingen voor licht en ruimte",
+        "Openhaard in de woonruimte",
+        "Zwarte inductiekookplaat en ingebouwde vaatwasser",
+        "Lift tussen de verdiepingen"
       ]
     },
     {
@@ -71,7 +74,7 @@
   "spec_note": "Een technische omschrijving met materiaalinformatie, inclusief de gebruikte merken, is op aanvraag beschikbaar.",
   "topic_specs": "Technische omschrijving en materialen",
   "faq_q": "Wat omvat elke villa?",
-  "faq_a": "Elk van de tien villa’s telt vier niveaus: een flexibele kelderverdieping voor opslag of hobby’s; een begane grond met garderobe bij de entree, een keuken open naar de woonruimte en een vide over twee verdiepingen, die uitkomt op het terras en de infinity pool; een verdieping met een hoofdslaapkamer met inloopkast en extra slaapkamers; en een groot, met glas omsloten dakterras. Houten lamellen aan de balkons, automatische rolluiken met bediening via schakelaar of afstandsbediening, een garagedeur met afstandsbediening en een eigen parkeerplaats zorgen voor extra privacy. Elke villa heeft eigen aansluitingen voor elektriciteit, water, aardgas en infrastructuur, zonder gedeelde rekeningen met de buren. Een technische omschrijving is op aanvraag beschikbaar.",
+  "faq_a": "Elk van de tien villa’s telt vier niveaus: een flexibele kelderverdieping voor opslag of hobby’s; een begane grond met garderobe bij de entree, een keuken open naar de woonruimte en een vide over twee verdiepingen, die uitkomt op het terras en de infinity pool; een verdieping met een hoofdslaapkamer met inloopkast en extra slaapkamers; en een groot, met glas omsloten dakterras. Houten lamellen aan de balkons, automatische rolluiken met bediening via schakelaar of afstandsbediening, een garagedeur met afstandsbediening en een eigen parkeerplaats zorgen voor extra privacy. Elke villa heeft eigen aansluitingen voor elektriciteit, water, aardgas en infrastructuur, zonder gedeelde rekeningen met de buren. De woonruimte heeft een openhaard, de keuken een zwarte inductiekookplaat en ingebouwde vaatwasser, en een lift verbindt de verdiepingen. Een technische omschrijving is op aanvraag beschikbaar.",
   "gallery_categories": {
     "exterior": "Buiten",
     "pool": "Zwembad en tuin",
@@ -94,5 +97,100 @@
   "light_text": "Na zonsondergang komt de architectuur tot haar recht: warm licht, diepe schaduw en glas maken het spel van volumes duidelijk zichtbaar.",
   "render_label": "Visualisatie",
   "placeholder_label": "Beeld volgt binnenkort",
-  "light_placeholder": "Nachtvisualisatie volgt binnenkort"
+  "light_placeholder": "Nachtvisualisatie volgt binnenkort",
+  "tour_eyebrow": "Kamer voor kamer",
+  "tour_h2": "Loop door de villa",
+  "tour_intro": "De foto’s tonen het ontwerp en de materialen die alle tien villa’s delen. Tik op een ruimte om alle foto’s schermvullend te openen.",
+  "tour_photos": "{n} foto’s",
+  "details_eyebrow": "Van dichtbij",
+  "details_h2": "Materialen en afwerking",
+  "olive_eyebrow": "Het uitzicht",
+  "olive_h2": "Van het raam naar de olijfgaarden",
+  "olive_text": "Grote, zwart omlijste ramen kijken uit over de omliggende olijfgaarden en groene velden en laten de hele dag daglicht binnen.",
+  "rooms": [
+    {
+      "id": "entrance",
+      "title": "Entree en hal",
+      "text": "Voordeur van matglas, inbouwkasten en een rustige ontvangst."
+    },
+    {
+      "id": "living",
+      "title": "Woonruimte",
+      "text": "Visgraatparket, openhaard, tv-wand en lineaire plafonddetails met warm ledlicht."
+    },
+    {
+      "id": "kitchen",
+      "title": "Keuken",
+      "text": "Kookeiland met zwarte inductieplaat, ingebouwde vaatwasser en open naar de woonruimte."
+    },
+    {
+      "id": "stairs",
+      "title": "Trap",
+      "text": "Ledverlichte treden en glazen balustrades."
+    },
+    {
+      "id": "gallery",
+      "title": "Vide",
+      "text": "Een vide over twee verdiepingen en hoge ramen brengen daglicht op beide niveaus."
+    },
+    {
+      "id": "bedrooms",
+      "title": "Slaapkamers",
+      "text": "Houten vloeren, zwart omlijste ramen en uitzicht op de olijfgaarden."
+    },
+    {
+      "id": "dressing",
+      "title": "Inloopkast",
+      "text": "Verlichte glazen kasten met spiegel- en rookglazen deuren."
+    },
+    {
+      "id": "bathrooms",
+      "title": "Badkamers",
+      "text": "Inloopdouches in zwart kader, hangtoiletten en dubbele wastafels."
+    },
+    {
+      "id": "roof",
+      "title": "Dakterras",
+      "text": "Ruim terras met glazen balustrade, open hemel en uitzicht rondom."
+    },
+    {
+      "id": "basement",
+      "title": "Souterrain",
+      "text": "Ruime, lichte ruimtes om naar wens in te richten."
+    }
+  ],
+  "details": [
+    {
+      "id": "fireplace",
+      "title": "Openhaard en visgraatparket"
+    },
+    {
+      "id": "induction",
+      "title": "Eiland met zwarte inductieplaat"
+    },
+    {
+      "id": "ceiling",
+      "title": "Lineair plafondrooster en led"
+    },
+    {
+      "id": "wardrobe",
+      "title": "Rookglas en spiegel"
+    },
+    {
+      "id": "stairs",
+      "title": "Ledverlichte treden"
+    },
+    {
+      "id": "louvres",
+      "title": "Houten lamellen"
+    },
+    {
+      "id": "window",
+      "title": "Zwarte kozijnen, olijfgaardzicht"
+    },
+    {
+      "id": "dressing",
+      "title": "Verlichte glazen kasten"
+    }
+  ]
 }

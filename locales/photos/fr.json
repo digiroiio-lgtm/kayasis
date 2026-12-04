@@ -45,6 +45,14 @@
   "entrance_gate": "Portail d'entrée de la villa avec l'enseigne Kayasis",
   "pool_garden": "Façade vitrée ouverte sur le jardin et la piscine",
   "bedroom_olive_view": "Chambre moderne au parquet avec vue sur les oliveraies",
-  "distance_map": "Vue aérienne avec distances approximatives à vol d'oiseau depuis les villas Kayasis"
+  "distance_map": "Vue aérienne avec distances approximatives à vol d'oiseau depuis les villas Kayasis",
+  "detail_fireplace": "Gros plan sur la cheminée et le parquet à bâtons rompus",
+  "detail_induction": "Gros plan sur l’îlot avec plaque à induction noire",
+  "detail_ceiling": "Gros plan sur une grille linéaire et un ruban LED chaud",
+  "detail_wardrobe": "Gros plan sur des portes en verre fumé et miroir",
+  "detail_stairs": "Gros plan sur les marches éclairées et le garde-corps vitré",
+  "detail_louvres": "Gros plan sur les lames de bois et le parement en pierre",
+  "detail_window": "Vue sur les oliveraies par une fenêtre à cadre noir",
+  "detail_dressing": "Gros plan sur des armoires vitrées éclairées"
  }
 }

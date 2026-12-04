@@ -738,6 +738,118 @@
    "alt": "distance_map",
    "width": 1672,
    "height": 941
+  },
+  {
+   "slug": "detail-fireplace",
+   "from": "living-01",
+   "crop": [
+    60,
+    274,
+    660,
+    1024
+   ],
+   "room": "detail",
+   "alt": "detail_fireplace",
+   "width": 600,
+   "height": 750
+  },
+  {
+   "slug": "detail-induction",
+   "from": "kitchen-02",
+   "crop": [
+    500,
+    124,
+    1220,
+    1024
+   ],
+   "room": "detail",
+   "alt": "detail_induction",
+   "width": 720,
+   "height": 900
+  },
+  {
+   "slug": "detail-ceiling",
+   "from": "living-06",
+   "crop": [
+    260,
+    0,
+    980,
+    900
+   ],
+   "room": "detail",
+   "alt": "detail_ceiling",
+   "width": 720,
+   "height": 900
+  },
+  {
+   "slug": "detail-wardrobe",
+   "from": "dressing-02",
+   "crop": [
+    220,
+    50,
+    940,
+    950
+   ],
+   "room": "detail",
+   "alt": "detail_wardrobe",
+   "width": 720,
+   "height": 900
+  },
+  {
+   "slug": "detail-stairs",
+   "from": "stairs-02",
+   "crop": [
+    700,
+    224,
+    1340,
+    1024
+   ],
+   "room": "detail",
+   "alt": "detail_stairs",
+   "width": 640,
+   "height": 800
+  },
+  {
+   "slug": "detail-louvres",
+   "from": "exterior-01",
+   "crop": [
+    300,
+    0,
+    940,
+    800
+   ],
+   "room": "detail",
+   "alt": "detail_louvres",
+   "width": 640,
+   "height": 800
+  },
+  {
+   "slug": "detail-window",
+   "from": "bedroom-01",
+   "crop": [
+    360,
+    124,
+    1080,
+    1024
+   ],
+   "room": "detail",
+   "alt": "detail_window",
+   "width": 720,
+   "height": 900
+  },
+  {
+   "slug": "detail-dressing",
+   "from": "dressing-03",
+   "crop": [
+    160,
+    0,
+    880,
+    900
+   ],
+   "room": "detail",
+   "alt": "detail_dressing",
+   "width": 720,
+   "height": 900
   }
  ]
 }

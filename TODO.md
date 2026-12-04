@@ -7,9 +7,9 @@ Bu dosya projenin açık işlerini tutar. Her geliştirme oturumunun başında k
 Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alınacak:
 
 - [x] **Görselleri doğru yerlere yerleştir (Sprint 2):** hero, mimari, 6 kart, 8 kategorili galeri, tam ekran görüntüleyici. Kaynak: `locales/photos.json`, orijinaller `photos-src/`, optimize: `python3 scripts/optimize-images.py`.
-- [ ] Sprint 3: oda oda tur, "Detaylar" şeridi (minimal kırpmalar), zeytinlik manzarası bloğu. Teyit bekleyen özellikler: şömine, asansör, entegre bulaşık makinesi, indüksiyon ocak.
+- [x] Sprint 3: oda oda tur (10 alan), 8 detay kırpması, zeytinlik bölümü; şömine, indüksiyon ocak, ankastre bulaşık makinesi ve asansör kullanıcıca teyit edildi, metinlere eklendi.
 - [ ] Sprint 4: drone görselleri konum/bölge bölümüne, kuş uçuşu mesafe paneli (villa_mesafe → map-01..04), yeni OG görseli, ImageObject şeması, Lighthouse.
-- [ ] **Küçük detayları minimal kırpmalarla sun:** görsellerden ince detaylar (ör. ahşap latalar, panjur, giyinme odası, vestiyer, mutfak detayı, zemin döşemesi, zeytin ağacı) minimal ve şık kırpılarak detay görselleri olarak kullanılacak. Detaylar tek tek, ince ince çalışılacak.
+- [x] **Küçük detayları minimal kırpmalarla sun (Sprint 3, `locales/photos.json` → `from` + `crop`):** görsellerden ince detaylar (ör. ahşap latalar, panjur, giyinme odası, vestiyer, mutfak detayı, zemin döşemesi, zeytin ağacı) minimal ve şık kırpılarak detay görselleri olarak kullanılacak. Detaylar tek tek, ince ince çalışılacak.
 - [x] **Maksimum optimizasyon:** her görsel için 640 / 1024 / doğal genişlik WebP (`images/<slug>-640|1024|full.webp`), doğru `width/height`, `srcset/sizes`, `loading="lazy"`, anlamlı ve 6 dilde `alt` metni; dosya boyutu düşük, kalite yüksek. Hero ve ilk ekran görsellerinde lazy yok.
 - [x] Yerleşimden sonra masaüstü + telefonda ekran görüntüsüyle kontrol, önizlemeyi yenile.
 
