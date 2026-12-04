@@ -25,7 +25,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] İnşaat aşaması, teslim tarihi, ankastre mutfak durumu → `locales/villas.json` → `delivery`.
 - [ ] Villa giriş kapısından ölçülen mesafeler (17 nokta) → `location.destinations`, `measured_from: "project"`.
 - [ ] Satış danışmanı adı, telefon, konuşulan diller → `locales/villas.json` → `sales`.
-- [ ] Vaziyet planı (tıklanabilir plan için), kat planları, video / 360° tur linki.
+- [ ] Kat planı / villa planı PNG'leri (kullanıcı `public/` klasörüne yükleyecek): altyapı hazır (`scripts/add-plan.py`, #villa-tipleri → #planlar, alan tablosu, 6 dil). Gelince: ekle, plandan Tip A/B rakamlarını ve oda alanlarını oku, `types` + `plans.rooms` doldur.
+- [ ] Video / 360° tur linki.
 - [ ] Lisanslı çevre fotoğrafları (Konyaaltı, Kaleiçi vb.) → `neighborhood_gallery.photos` (place + credit ile; şu an şeritte drone görselleri var).
 
 ## "Neden bu konum?" stok görselleri

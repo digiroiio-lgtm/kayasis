@@ -522,5 +522,17 @@
         "photo": "tod-22"
       }
     ]
+  },
+  "plans": {
+    "_how": "Plan görselleri ve alan tablosu. Görsel ekleme: python3 scripts/add-plan.py public/<dosya>.png <slug> --kind floor_plan|site_plan [--type a|b]. items boş kaldıkça plan bölümü sitede görünmez. rooms: tip → kat → [[oda anahtarı, m²], ...]; anahtarlar locales/plans/<dil>.json → rooms ve floors içinde olmalı. Yalnızca plandan okunan, teyitli rakamlar girilir.",
+    "items": [],
+    "rooms": {
+      "a": {},
+      "b": {}
+    },
+    "gross_m2": {
+      "a": null,
+      "b": null
+    }
   }
 }
