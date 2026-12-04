@@ -74,9 +74,13 @@
   "faq_a": "Każda z dziesięciu willi rozplanowana jest na czterech poziomach: elastyczny poziom podziemny na rzeczy lub hobby; parter z garderobą przy wejściu, kuchnią otwartą na salon i przestrzenią o podwójnej wysokości, otwierający się na taras i basen infinity; piętro z główną sypialnią z garderobą oraz kolejnymi sypialniami; a także duży, przeszklony taras na dachu. Drewniane lamele na balkonach, automatyczne rolety zewnętrzne sterowane przełącznikiem lub pilotem, brama garażowa sterowana pilotem i prywatny parking zapewniają więcej prywatności. Każda willa ma własne przyłącza prądu, wody, gazu ziemnego i infrastruktury, bez wspólnych rachunków z sąsiadami. Specyfikacja techniczna jest dostępna na życzenie.",
   "gallery_categories": {
     "exterior": "Na zewnątrz",
-    "garden": "Ogród i basen",
-    "interior": "Wnętrza",
-    "terrace": "Taras"
+    "pool": "Basen i ogród",
+    "living": "Salon i kuchnia",
+    "bedroom": "Sypialnie i garderoba",
+    "bath": "Łazienki",
+    "stairs": "Schody i antresola",
+    "roof": "Dach i piwnica",
+    "aerial": "Z lotu ptaka"
   },
   "independent_title": "W pełni niezależny dom",
   "independent_text": "Każda willa ma własne przyłącza mediów. Nie ma wspólnych rachunków ani wspólnego zasilania energią z sąsiednimi willami.",

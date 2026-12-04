@@ -74,9 +74,13 @@
   "faq_a": "Each of the ten villas is planned over four levels: a flexible basement for storage or hobbies; a ground floor with an entrance cloakroom, a kitchen open to the living area and a double-height gallery void, opening onto the terrace and infinity pool; an upper floor with a master bedroom with walk-in dressing room and further bedrooms; and a large glass-enclosed roof terrace. Timber screens on the balconies, automatic shutters operated by switch or remote control, a remote-controlled garage door and private parking add privacy. Every villa has its own electricity, water, natural gas and infrastructure connections, with no shared bills with neighbours. A technical specification is available on request.",
   "gallery_categories": {
     "exterior": "Exterior",
-    "garden": "Garden and pool",
-    "interior": "Interiors",
-    "terrace": "Terrace"
+    "pool": "Pool and garden",
+    "living": "Living and kitchen",
+    "bedroom": "Bedrooms and dressing",
+    "bath": "Bathrooms",
+    "stairs": "Stairs and gallery",
+    "roof": "Roof and basement",
+    "aerial": "Aerial"
   },
   "independent_title": "A fully independent home",
   "independent_text": "Every villa has its own utility connections. There are no shared bills and no shared energy supply with neighbouring villas.",

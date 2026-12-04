@@ -6,15 +6,15 @@ Bu dosya projenin açık işlerini tutar. Her geliştirme oturumunun başında k
 
 Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alınacak:
 
-- [ ] **Görselleri doğru yerlere yerleştir:** "Villaların içi" bölümündeki 6 kart (bahçe ve infinity havuz, bodrum kat, giriş katı, üst kat, çatı terası, mahremiyet/garaj/otopark), galeri ve ilgili bölümler.
-  - Kart görselleri: `scripts/build-locales.py` → `ROOM_PHOTOS` (ör. `{"garden": "<foto>"}`).
-  - Galeri: `locales/villas.json` → `gallery.photos` (`exterior | garden | interior | terrace`); 2+ kategori olunca kategori düğmeleri kendiliğinden çıkar.
+- [x] **Görselleri doğru yerlere yerleştir (Sprint 2):** hero, mimari, 6 kart, 8 kategorili galeri, tam ekran görüntüleyici. Kaynak: `locales/photos.json`, orijinaller `photos-src/`, optimize: `python3 scripts/optimize-images.py`.
+- [ ] Sprint 3: oda oda tur, "Detaylar" şeridi (minimal kırpmalar), zeytinlik manzarası bloğu. Teyit bekleyen özellikler: şömine, asansör, entegre bulaşık makinesi, indüksiyon ocak.
+- [ ] Sprint 4: drone görselleri konum/bölge bölümüne, kuş uçuşu mesafe paneli (villa_mesafe → map-01..04), yeni OG görseli, ImageObject şeması, Lighthouse.
 - [ ] **Küçük detayları minimal kırpmalarla sun:** görsellerden ince detaylar (ör. ahşap latalar, panjur, giyinme odası, vestiyer, mutfak detayı, zemin döşemesi, zeytin ağacı) minimal ve şık kırpılarak detay görselleri olarak kullanılacak. Detaylar tek tek, ince ince çalışılacak.
-- [ ] **Maksimum optimizasyon:** her görsel için 640 ve 1600 px WebP (`images/<ad>-640.webp`, `-1600.webp`), doğru `width/height`, `srcset/sizes`, `loading="lazy"`, anlamlı ve 6 dilde `alt` metni; dosya boyutu düşük, kalite yüksek. Hero ve ilk ekran görsellerinde lazy yok.
-- [ ] Yerleşimden sonra masaüstü + telefonda ekran görüntüsüyle kontrol, önizlemeyi yenile.
+- [x] **Maksimum optimizasyon:** her görsel için 640 / 1024 / doğal genişlik WebP (`images/<slug>-640|1024|full.webp`), doğru `width/height`, `srcset/sizes`, `loading="lazy"`, anlamlı ve 6 dilde `alt` metni; dosya boyutu düşük, kalite yüksek. Hero ve ilk ekran görsellerinde lazy yok.
+- [x] Yerleşimden sonra masaüstü + telefonda ekran görüntüsüyle kontrol, önizlemeyi yenile.
 
 - [ ] **Işık ve gölge bloğu:** şu an gece tonlu yer tutucu görünüyor. Mimarın gece render'ı (izinli, logosuz, yüksek çözünürlük) gelince `locales/villas.json` → `light_block.photo`; render 'Görselleştirme' etiketiyle gösterilir.
-- [ ] "Villaların içi" kartlarındaki 6 "Görsel yakında" alanı: fotoğraflar gelince `ROOM_PHOTOS` ile doldur.
+- [x] "Villaların içi" kartlarındaki 6 "Görsel yakında" alanı: fotoğraflar gelince `ROOM_PHOTOS` ile doldur.
 - [ ] Mimardan render kullanım izni ve orijinal dosyalar.
 
 ## Veri bekleyenler

@@ -236,32 +236,211 @@
     "photos": []
   },
   "gallery": {
-    "_how": "Galerideki fotoğraflar. photo = images/<photo>-640.webp ve -1600.webp; alt = locales/<dil>.json içindeki açıklama anahtarı (yoksa eklenmeli); category = exterior | garden | interior | terrace. En az 2 kategoride fotoğraf olunca galerinin üstünde kategori düğmeleri çıkar.",
+    "_how": "Galerideki fotoğraflar. photo = locales/photos.json içindeki slug (alt metin oradan gelir); category = exterior | pool | living | bedroom | bath | stairs | roof | aerial. İlk fotoğraf galeride ilk görünen. Kategori adları locales/interior/<dil>.json → gallery_categories.",
     "photos": [
       {
-        "photo": "avlu",
-        "alt": "alt_courtyard",
+        "photo": "pool-06",
+        "category": "pool"
+      },
+      {
+        "photo": "pool-05",
+        "category": "pool"
+      },
+      {
+        "photo": "pool-04",
+        "category": "pool"
+      },
+      {
+        "photo": "pool-01",
+        "category": "pool"
+      },
+      {
+        "photo": "pool-02",
+        "category": "pool"
+      },
+      {
+        "photo": "pool-07",
+        "category": "pool"
+      },
+      {
+        "photo": "pool-08",
+        "category": "pool"
+      },
+      {
+        "photo": "exterior-01",
         "category": "exterior"
       },
       {
-        "photo": "yerlesim",
-        "alt": "alt_gardens",
+        "photo": "garden-01",
         "category": "exterior"
       },
       {
-        "photo": "balkon",
-        "alt": "alt_neighbours",
+        "photo": "exterior-03",
         "category": "exterior"
       },
       {
-        "photo": "panorama",
-        "alt": "alt_region",
+        "photo": "pool-03",
         "category": "exterior"
       },
       {
-        "photo": "cephe",
-        "alt": "alt_facade",
+        "photo": "exterior-02",
         "category": "exterior"
+      },
+      {
+        "photo": "living-02",
+        "category": "living"
+      },
+      {
+        "photo": "living-03",
+        "category": "living"
+      },
+      {
+        "photo": "kitchen-01",
+        "category": "living"
+      },
+      {
+        "photo": "kitchen-02",
+        "category": "living"
+      },
+      {
+        "photo": "living-05",
+        "category": "living"
+      },
+      {
+        "photo": "living-07",
+        "category": "living"
+      },
+      {
+        "photo": "hall-02",
+        "category": "living"
+      },
+      {
+        "photo": "bedroom-11",
+        "category": "bedroom"
+      },
+      {
+        "photo": "bedroom-09",
+        "category": "bedroom"
+      },
+      {
+        "photo": "bedroom-10",
+        "category": "bedroom"
+      },
+      {
+        "photo": "bedroom-03",
+        "category": "bedroom"
+      },
+      {
+        "photo": "bedroom-01",
+        "category": "bedroom"
+      },
+      {
+        "photo": "dressing-03",
+        "category": "bedroom"
+      },
+      {
+        "photo": "dressing-01",
+        "category": "bedroom"
+      },
+      {
+        "photo": "dressing-02",
+        "category": "bedroom"
+      },
+      {
+        "photo": "bath-04",
+        "category": "bath"
+      },
+      {
+        "photo": "bath-03",
+        "category": "bath"
+      },
+      {
+        "photo": "bath-05",
+        "category": "bath"
+      },
+      {
+        "photo": "bath-01",
+        "category": "bath"
+      },
+      {
+        "photo": "bath-06",
+        "category": "bath"
+      },
+      {
+        "photo": "stairs-02",
+        "category": "stairs"
+      },
+      {
+        "photo": "stairs-03",
+        "category": "stairs"
+      },
+      {
+        "photo": "gallery-01",
+        "category": "stairs"
+      },
+      {
+        "photo": "gallery-02",
+        "category": "stairs"
+      },
+      {
+        "photo": "gallery-04",
+        "category": "stairs"
+      },
+      {
+        "photo": "gallery-06",
+        "category": "stairs"
+      },
+      {
+        "photo": "stairs-01",
+        "category": "stairs"
+      },
+      {
+        "photo": "roof-01",
+        "category": "roof"
+      },
+      {
+        "photo": "roof-02",
+        "category": "roof"
+      },
+      {
+        "photo": "roof-03",
+        "category": "roof"
+      },
+      {
+        "photo": "basement-02",
+        "category": "roof"
+      },
+      {
+        "photo": "basement-01",
+        "category": "roof"
+      },
+      {
+        "photo": "aerial-06",
+        "category": "aerial"
+      },
+      {
+        "photo": "aerial-02",
+        "category": "aerial"
+      },
+      {
+        "photo": "aerial-07",
+        "category": "aerial"
+      },
+      {
+        "photo": "aerial-09",
+        "category": "aerial"
+      },
+      {
+        "photo": "aerial-05",
+        "category": "aerial"
+      },
+      {
+        "photo": "aerial-14",
+        "category": "aerial"
+      },
+      {
+        "photo": "view-01",
+        "category": "aerial"
       }
     ]
   },

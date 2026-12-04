@@ -73,10 +73,14 @@
   "faq_q": "Wat omvat elke villa?",
   "faq_a": "Elk van de tien villa’s telt vier niveaus: een flexibele kelderverdieping voor opslag of hobby’s; een begane grond met garderobe bij de entree, een keuken open naar de woonruimte en een vide over twee verdiepingen, die uitkomt op het terras en de infinity pool; een verdieping met een hoofdslaapkamer met inloopkast en extra slaapkamers; en een groot, met glas omsloten dakterras. Houten lamellen aan de balkons, automatische rolluiken met bediening via schakelaar of afstandsbediening, een garagedeur met afstandsbediening en een eigen parkeerplaats zorgen voor extra privacy. Elke villa heeft eigen aansluitingen voor elektriciteit, water, aardgas en infrastructuur, zonder gedeelde rekeningen met de buren. Een technische omschrijving is op aanvraag beschikbaar.",
   "gallery_categories": {
-    "exterior": "Exterieur",
-    "garden": "Tuin en zwembad",
-    "interior": "Interieur",
-    "terrace": "Terras"
+    "exterior": "Buiten",
+    "pool": "Zwembad en tuin",
+    "living": "Woonkamer en keuken",
+    "bedroom": "Slaapkamers en kleedkamer",
+    "bath": "Badkamers",
+    "stairs": "Trap en vide",
+    "roof": "Dak en souterrain",
+    "aerial": "Luchtfoto's"
   },
   "independent_title": "Een volledig onafhankelijk huis",
   "independent_text": "Elke villa heeft eigen nutsaansluitingen. Er zijn geen gedeelde rekeningen en geen gedeelde energievoorziening met de naburige villa’s.",
