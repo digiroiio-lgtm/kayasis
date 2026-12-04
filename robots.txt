@@ -3,4 +3,4 @@ Allow: /
 Disallow: /locales/
 Disallow: /scripts/
 
-Sitemap: https://kayasisvillas.com/sitemap.xml
+Sitemap: https://www.kayasisvillas.com/sitemap.xml
