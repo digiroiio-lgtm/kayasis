@@ -537,13 +537,13 @@
       {
         "slug": "plan-villa-e",
         "kind": "floor_plan",
-        "type": null,
+        "type": "a",
         "label": "Villa E"
       },
       {
         "slug": "plan-villa-g",
         "kind": "floor_plan",
-        "type": null,
+        "type": "b",
         "label": "Villa G"
       }
     ],
