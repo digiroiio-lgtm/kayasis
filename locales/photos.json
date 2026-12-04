@@ -959,36 +959,6 @@
    "width": 3200,
    "height": 1956,
    "max_width": 3200
-  },
-  {
-   "slug": "render-villa-e",
-   "from": "board-villa-e",
-   "crop": [
-    0,
-    2538,
-    4320,
-    5400
-   ],
-   "room": "exterior",
-   "alt": "render_villa_e",
-   "width": 2400,
-   "height": 1590,
-   "max_width": 2400
-  },
-  {
-   "slug": "render-villa-g",
-   "from": "board-villa-g",
-   "crop": [
-    0,
-    2700,
-    4320,
-    5400
-   ],
-   "room": "exterior",
-   "alt": "render_villa_g",
-   "width": 2400,
-   "height": 1500,
-   "max_width": 2400
   }
  ]
 }
