@@ -62,7 +62,7 @@ for code in DATA["sales"]["languages"]:
         raise ValueError(f"Unknown sales language code: {code}")
 
 def euros(value, code):
-    return f"{number(value, code)} €" if code in {"fr", "pl"} else f"€{number(value, code)}"
+    return f"{number(value, code)} €" if code in {"fr", "pl", "ru"} else f"€{number(value, code)}"
 
 def escape(text):
     return html.escape(str(text), quote=True)
@@ -166,7 +166,7 @@ for item in DATA["location"]["destinations"]:
 
 def number(value, code):
     whole, _, decimals = f"{value:,}".partition(".")
-    separator = {"en": ","}.get(code, "\u00a0" if code in {"fr", "pl"} else ".")
+    separator = {"en": ","}.get(code, "\u00a0" if code in {"fr", "pl", "ru"} else ".")
     point = "." if code == "en" else ","
     return whole.replace(",", separator) + (point + decimals if decimals else "")
 
@@ -342,6 +342,7 @@ FLAG_SVG = {
     "fr": '<rect width="30" height="20" fill="#ED2939"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/>',
     "pl": '<rect width="30" height="20" fill="#DC143C"/><rect width="30" height="10" fill="#fff"/>',
     "nl": '<rect width="30" height="20" fill="#21468B"/><rect width="30" height="13.34" fill="#fff"/><rect width="30" height="6.67" fill="#AE1C28"/>',
+    "ru": '<rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="13.34" fill="#0039A6"/><rect width="30" height="6.67" fill="#fff"/>',
 }
 _flag_ids = iter(range(1, 10**6))
 
@@ -350,7 +351,7 @@ def flag(code):
     body = FLAG_SVG[code].replace("ID", f"flag-clip-{next(_flag_ids)}")
     return f'<svg aria-hidden="true" class="flag" viewBox="0 0 30 20" width="21" height="14" focusable="false">{body}</svg>'
 
-OG_LOCALES = {"tr": "tr_TR", "en": "en_GB", "de": "de_DE", "fr": "fr_FR", "pl": "pl_PL", "nl": "nl_NL"}
+OG_LOCALES = {"tr": "tr_TR", "en": "en_GB", "de": "de_DE", "fr": "fr_FR", "pl": "pl_PL", "nl": "nl_NL", "ru": "ru_RU"}
 
 def social_tags(code, title, description, url):
     """Share preview (WhatsApp, Facebook, LinkedIn, X) and site icons for every page."""
