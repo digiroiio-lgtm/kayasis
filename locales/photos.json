@@ -1,0 +1,743 @@
+{
+ "_how": "Proje görsellerinin tek kaynağı. Orijinaller photos-src/ içinde (yayına gitmez). python3 scripts/optimize-images.py → images/<slug>-640|1024|full.webp üretir. alt = locales/photos/<dil>.json içindeki açıklama anahtarı. room: exterior | pool | garden | aerial | map | view | hall | living | kitchen | stairs | gallery | bedroom | dressing | bath | roof | basement. crop (isteğe bağlı) = [sol, üst, sağ, alt] piksel, detay kırpmaları için.",
+ "photos": [
+  {
+   "slug": "bedroom-01",
+   "src": "bedroom-01.png",
+   "original": "Açılan pencerede zeytinlik manzarası-2.png",
+   "room": "bedroom",
+   "alt": "olive_view_room",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "living-01",
+   "src": "living-01.png",
+   "original": "Aydınlık iç mekânda yeni tavan menfezleri-3.png",
+   "room": "living",
+   "alt": "living_herringbone_fireplace",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "dressing-01",
+   "src": "dressing-01.png",
+   "original": "Aydınlık ve doğal iç mekân-10.png",
+   "room": "dressing",
+   "alt": "glass_wardrobe",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bath-01",
+   "src": "bath-01.png",
+   "original": "Aydınlık ve ferah modern villa-11.png",
+   "room": "bath",
+   "alt": "walkin_shower",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-02",
+   "src": "bedroom-02.png",
+   "original": "Aydınlık ve ferah villa iç mekânı-10.png",
+   "room": "bedroom",
+   "alt": "bedroom_parquet",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "basement-01",
+   "src": "basement-01.png",
+   "original": "Aydınlık ve ferah villa iç mekânı-5.png",
+   "room": "basement",
+   "alt": "open_stone_floor",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bath-02",
+   "src": "bath-02.png",
+   "original": "Aydınlık ve ferah villa iç mekânı-7.png",
+   "room": "bath",
+   "alt": "bathroom_vanity",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bath-03",
+   "src": "bath-03.png",
+   "original": "Aydınlık ve temiz villa iç mekânı-14.png",
+   "room": "bath",
+   "alt": "bathroom_vanity_shower",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "stairs-01",
+   "src": "stairs-01.png",
+   "original": "Aydınlık ve temiz villa iç mekânı-8.png",
+   "room": "stairs",
+   "alt": "hall_led_stairs",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "gallery-01",
+   "src": "gallery-01.png",
+   "original": "Aydınlık ve temiz villa içi-15.png",
+   "room": "gallery",
+   "alt": "gallery_void_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "stairs-02",
+   "src": "stairs-02.png",
+   "original": "Aydınlık ve tertemiz boş villa içi-9.png",
+   "room": "stairs",
+   "alt": "led_stairs",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-03",
+   "src": "bedroom-03.png",
+   "original": "Aydınlık villa iç mekânı-4.png",
+   "room": "bedroom",
+   "alt": "bedroom_balcony_louvres",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-04",
+   "src": "bedroom-04.png",
+   "original": "Aydınlık, ferah villa iç mekânı-6.png",
+   "room": "bedroom",
+   "alt": "bedroom_parquet",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "gallery-02",
+   "src": "gallery-02.png",
+   "original": "Aydınlık, temiz villa iç mekânı-12.png",
+   "room": "gallery",
+   "alt": "gallery_void_railing",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "hall-01",
+   "src": "hall-01.png",
+   "original": "Aydınlık, temiz villa iç mekânı-16.png",
+   "room": "hall",
+   "alt": "hall_corridor",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "stairs-03",
+   "src": "stairs-03.png",
+   "original": "Aydınlık, temiz villa iç mekânı-2.png",
+   "room": "stairs",
+   "alt": "stone_stairs_glass",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "dressing-02",
+   "src": "dressing-02.png",
+   "original": "Aynalı dolaplarda kusursuz yansıma-2.png",
+   "room": "dressing",
+   "alt": "mirrored_wardrobe",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "hall-02",
+   "src": "hall-02.png",
+   "original": "Buzlu camlı dış kapı kapalı.png",
+   "room": "hall",
+   "alt": "frosted_door",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "hall-03",
+   "src": "hall-03.png",
+   "original": "Doğal Işıklı Zarif İç Mekân-1.png",
+   "room": "hall",
+   "alt": "hall_cabinets",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "roof-01",
+   "src": "roof-01.png",
+   "original": "Doğal Işıkta Modern Yaşam Alanı-15.png",
+   "room": "roof",
+   "alt": "roof_terrace",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-05",
+   "src": "bedroom-05.png",
+   "original": "Doğal ışıkla aydınlanan modern iç mekân-5.png",
+   "room": "bedroom",
+   "alt": "upper_room_parquet",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "dressing-03",
+   "src": "dressing-03.png",
+   "original": "Doğal ışıkla aydınlanan modern iç mekân-6.png",
+   "room": "dressing",
+   "alt": "dressing_corridor",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bath-04",
+   "src": "bath-04.png",
+   "original": "Doğal ışıkla aydınlanan modern iç mekân-9.png",
+   "room": "bath",
+   "alt": "double_vanity",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bath-05",
+   "src": "bath-05.png",
+   "original": "Doğal ışıkla parlayan modern iç mekân-17.png",
+   "room": "bath",
+   "alt": "walkin_shower",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bath-06",
+   "src": "bath-06.png",
+   "original": "Doğal ışıklı modern iç mekân-14.png",
+   "room": "bath",
+   "alt": "bathroom_vanity",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "roof-02",
+   "src": "roof-02.png",
+   "original": "Doğal ışıklı temiz gayrimenkul iç mekânı-18.png",
+   "room": "roof",
+   "alt": "roof_terrace",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "dressing-04",
+   "src": "dressing-04.png",
+   "original": "Doğal ışıkta modern iç mekân-11.png",
+   "room": "dressing",
+   "alt": "glass_wardrobe",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "gallery-03",
+   "src": "gallery-03.png",
+   "original": "Doğal ışıkta modern iç mekân-2.png",
+   "room": "gallery",
+   "alt": "gallery_void_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "exterior-01",
+   "src": "exterior-01.png",
+   "original": "Düzenlenmiş villa ve turkuaz havuz-11.png",
+   "room": "exterior",
+   "alt": "facade_louvres",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "exterior-02",
+   "src": "exterior-02.png",
+   "original": "Düzenlenmiş villa ve turkuaz havuz-3.png",
+   "room": "exterior",
+   "alt": "facade_louvres",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "living-02",
+   "src": "living-02.png",
+   "original": "Düzenli tavan havalandırmaları, sıcak mutfak ışığı-6.png",
+   "room": "living",
+   "alt": "living_herringbone_fireplace",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "gallery-04",
+   "src": "gallery-04.png",
+   "original": "Gün Işığında Modern İç Mekân-13.png",
+   "room": "gallery",
+   "alt": "upper_hall_louvres",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "view-01",
+   "src": "view-01.png",
+   "original": "Gün ışığında arınmış mimari-20.png",
+   "room": "view",
+   "alt": "olive_grove",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-06",
+   "src": "bedroom-06.png",
+   "original": "Gün ışığında ferah villa iç mekânı-13.png",
+   "room": "bedroom",
+   "alt": "bedroom_parquet",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-07",
+   "src": "bedroom-07.png",
+   "original": "Gün ışığında kusursuz boş iç mekân.png",
+   "room": "bedroom",
+   "alt": "bedroom_hedge_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "roof-03",
+   "src": "roof-03.png",
+   "original": "Gün ışığında temiz mimari-19.png",
+   "room": "roof",
+   "alt": "roof_terrace",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "gallery-05",
+   "src": "gallery-05.png",
+   "original": "Gün ışığıyla aydınlanan modern iç mekân-4.png",
+   "room": "gallery",
+   "alt": "gallery_void_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "gallery-06",
+   "src": "gallery-06.png",
+   "original": "Havalandırma ızgaralarıyla yenilenmiş iç mekân-1.png",
+   "room": "gallery",
+   "alt": "double_height_window",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bath-07",
+   "src": "bath-07.png",
+   "original": "İnşaat sonrası tertemiz boş iç mekân.png",
+   "room": "bath",
+   "alt": "utility_sink",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "aerial-01",
+   "src": "aerial-01.png",
+   "original": "Köşe Villanın Turkuaz Havuzu-11.png",
+   "room": "aerial",
+   "alt": "aerial_wide",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-02",
+   "src": "aerial-02.png",
+   "original": "Köşe Villanın Turkuaz Havuzu-16.png",
+   "room": "aerial",
+   "alt": "aerial_corner",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-03",
+   "src": "aerial-03.png",
+   "original": "Köşe villada turkuaz havuz-17.png",
+   "room": "aerial",
+   "alt": "aerial_top",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-04",
+   "src": "aerial-04.png",
+   "original": "Köşe villada turkuaz havuz-3.png",
+   "room": "aerial",
+   "alt": "aerial_street",
+   "width": 1448,
+   "height": 1086
+  },
+  {
+   "slug": "aerial-05",
+   "src": "aerial-05.png",
+   "original": "Köşe villada turkuaz havuz-5.png",
+   "room": "aerial",
+   "alt": "aerial_street",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-06",
+   "src": "aerial-06.png",
+   "original": "Köşe villanın berrak turkuaz havuzu-12.png",
+   "room": "aerial",
+   "alt": "aerial_corner",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-07",
+   "src": "aerial-07.png",
+   "original": "Köşe villanın turkuaz havuzlu drone görünümü-14.png",
+   "room": "aerial",
+   "alt": "aerial_top",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-08",
+   "src": "aerial-08.png",
+   "original": "Köşe villanın turkuaz havuzu-1.png",
+   "room": "aerial",
+   "alt": "aerial_street",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-09",
+   "src": "aerial-09.png",
+   "original": "Köşe villanın turkuaz havuzu-10.png",
+   "room": "aerial",
+   "alt": "aerial_wide",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-10",
+   "src": "aerial-10.png",
+   "original": "Köşe villanın turkuaz havuzu-13.png",
+   "room": "aerial",
+   "alt": "aerial_corner",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-11",
+   "src": "aerial-11.png",
+   "original": "Köşe villanın turkuaz havuzu-2.png",
+   "room": "aerial",
+   "alt": "aerial_street",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-12",
+   "src": "aerial-12.png",
+   "original": "Köşe villanın turkuaz havuzu-4.png",
+   "room": "aerial",
+   "alt": "aerial_wide",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-13",
+   "src": "aerial-13.png",
+   "original": "Köşe villanın turkuaz havuzu-6.png",
+   "room": "aerial",
+   "alt": "aerial_wide",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-14",
+   "src": "aerial-14.png",
+   "original": "Köşe villanın turkuaz havuzu-7.png",
+   "room": "aerial",
+   "alt": "aerial_wide",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-15",
+   "src": "aerial-15.png",
+   "original": "Köşe villanın turkuaz havuzu-8.png",
+   "room": "aerial",
+   "alt": "aerial_street",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "aerial-16",
+   "src": "aerial-16.png",
+   "original": "Köşe villasında turkuaz havuz-15.png",
+   "room": "aerial",
+   "alt": "aerial_corner",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "pool-01",
+   "src": "pool-01.png",
+   "original": "Kusursuz villa ve turkuaz havuz manzarası-13.png",
+   "room": "pool",
+   "alt": "pool_facade",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "living-03",
+   "src": "living-03.png",
+   "original": "Menfezli tavan ve sıcak LED aydınlatma-10.png",
+   "room": "living",
+   "alt": "double_height_living",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "kitchen-01",
+   "src": "kitchen-01.png",
+   "original": "Merkez adada siyah indüksiyon ocak-1.png",
+   "room": "kitchen",
+   "alt": "kitchen_island",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "living-04",
+   "src": "living-04.png",
+   "original": "Siyah çerçeveli pencereden zeytinlik manzarası-1.png",
+   "room": "living",
+   "alt": "living_olive_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "kitchen-02",
+   "src": "kitchen-02.png",
+   "original": "Siyah indüksiyon ocak ve entegre bulaşık makinesi-3.png",
+   "room": "kitchen",
+   "alt": "kitchen_induction",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "stairs-04",
+   "src": "stairs-04.png",
+   "original": "Şık iç mekânda kusursuz tavan ızgaraları-4.png",
+   "room": "stairs",
+   "alt": "hall_ceiling_grilles",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "living-05",
+   "src": "living-05.png",
+   "original": "Şık tavan ızgaraları ve sıcak LED ışığı-2.png",
+   "room": "living",
+   "alt": "living_ceiling_led",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "living-06",
+   "src": "living-06.png",
+   "original": "Tavan açıklıkları HVAC ızgaralarıyla kapalı-11.png",
+   "room": "living",
+   "alt": "living_ceiling_led",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "living-07",
+   "src": "living-07.png",
+   "original": "Tavan menfezleri ve sıcak LED ışığı-5.png",
+   "room": "living",
+   "alt": "living_ceiling_led",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "basement-02",
+   "src": "basement-02.png",
+   "original": "Temiz, aydınlık villa iç mekânı-1.png",
+   "room": "basement",
+   "alt": "basement_room",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "dressing-05",
+   "src": "dressing-05.png",
+   "original": "Temizlenmiş villa asansör girişi-2.png",
+   "room": "dressing",
+   "alt": "mirrored_wardrobe",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "pool-02",
+   "src": "pool-02.png",
+   "original": "Temizlenmiş villa ve havuz manzarası-9.png",
+   "room": "pool",
+   "alt": "pool_terrace",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-08",
+   "src": "bedroom-08.png",
+   "original": "Tertemiz boş iç mekân, doğal gün ışığı.png",
+   "room": "bedroom",
+   "alt": "bedroom_parquet",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "pool-03",
+   "src": "pool-03.png",
+   "original": "Turkuaz Havuzlu Villa Manzarası-5.png",
+   "room": "pool",
+   "alt": "pool_facade",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "pool-04",
+   "src": "pool-04.png",
+   "original": "Turkuaz havuzlu villa dış görünümü-10.png",
+   "room": "pool",
+   "alt": "pool_facade",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "garden-01",
+   "src": "garden-01.png",
+   "original": "Turkuaz havuzlu villa fotoğrafı-1.png",
+   "room": "garden",
+   "alt": "garden_lawn",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "pool-05",
+   "src": "pool-05.png",
+   "original": "Turkuaz havuzlu, özenle düzenlenmiş villa-6.png",
+   "room": "pool",
+   "alt": "pool_facade",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "pool-06",
+   "src": "pool-06.png",
+   "original": "Villa ve havuzun kusursuz görünümü-8.png",
+   "room": "pool",
+   "alt": "pool_facade",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "exterior-03",
+   "src": "exterior-03.png",
+   "original": "Villa ve turkuaz havuz manzarası-4.png",
+   "room": "exterior",
+   "alt": "entrance_gate",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "pool-07",
+   "src": "pool-07.png",
+   "original": "Villa, bahçe ve havuz görünümü-12.png",
+   "room": "pool",
+   "alt": "pool_garden",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "pool-08",
+   "src": "pool-08.png",
+   "original": "Villanın doğal ışıkta yenilenmiş görünümü-14.png",
+   "room": "pool",
+   "alt": "pool_garden",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-09",
+   "src": "bedroom-09.png",
+   "original": "Zeytinlik manzaralı modern yatak odası.png",
+   "room": "bedroom",
+   "alt": "bedroom_olive_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "bedroom-10",
+   "src": "bedroom-10.png",
+   "original": "Zeytinlik manzarasına açılan siyah çerçeveli pencere-3.png",
+   "room": "bedroom",
+   "alt": "bedroom_olive_view",
+   "width": 1536,
+   "height": 1024
+  },
+  {
+   "slug": "map-01",
+   "src": "map-01.jpg",
+   "original": "villa_mesafe_1.jpg",
+   "room": "map",
+   "alt": "distance_map",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "map-02",
+   "src": "map-02.jpg",
+   "original": "villa_mesafe_2.jpg",
+   "room": "map",
+   "alt": "distance_map",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "map-03",
+   "src": "map-03.jpg",
+   "original": "villa_mesafe_3.jpg",
+   "room": "map",
+   "alt": "distance_map",
+   "width": 1672,
+   "height": 941
+  },
+  {
+   "slug": "map-04",
+   "src": "map-04.jpg",
+   "original": "villa_mesafe_4.jpg",
+   "room": "map",
+   "alt": "distance_map",
+   "width": 1672,
+   "height": 941
+  }
+ ]
+}
