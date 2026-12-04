@@ -48,7 +48,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] Formspree: bildirim adresi sales@kayasisvillas.com, domain kısıtlaması kayasisvillas.com, aylık limit.
 - [ ] kayasisvillas.com alan adını Vercel projesine bağla, canlıda iki formu dene.
 - [ ] Cephe malzemesi: render'lardaki gri taş kaplama gerçek binada doğal taş mı? Doğruysa metne 'natural stone' eklenir.
-- [ ] Mimar adı yazımı: "KAD Architect" mi "Kad Architect" mi? Tek biçime getir.
+- [x] Mimar adı yazımı: tüm sitede "KAD Architects" olarak birleştirildi.
+- [x] 404 sayfası: `404.html`, 6 dil (adres yolundan ya da tarayıcı dilinden seçer), metinler `locales/notfound.json`.
 - [ ] Arama hacimlerini doğrula (Semrush birimi veya Keyword Planner) ve başlıkları rakama göre gözden geçir.
 
 ## Düzenli bakım

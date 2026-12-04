@@ -1091,6 +1091,37 @@ for code, messages in privacy_messages.items():
     if not PRIVACY_ON and live.exists():
         live.unlink()  # unpublished again: take the live page down
 
+# 404 page: one static file; a small script switches to the visitor's language
+# (from the path prefix, then the browser language; Turkish by default).
+NOT_FOUND = json.loads((ROOT / "locales/notfound.json").read_text())
+if set(NOT_FOUND) != {i["code"] for i in LOCALES} or any(v.keys() != NOT_FOUND["en"].keys() for v in NOT_FOUND.values()):
+    raise ValueError("locales/notfound.json must cover every language with the same keys.")
+nf = NOT_FOUND[DEFAULT]
+nf_data = {c: dict(v, home_href=page_path(c)) for c, v in NOT_FOUND.items()}
+NF_CSS = (".nf{min-height:60vh;display:flex;flex-direction:column;justify-content:center;max-width:720px}"
+          ".nf h1{font-size:clamp(2.4rem,5vw,4.2rem);margin:10px 0 22px}.nf p{color:#4b5348;max-width:52ch}"
+          ".nf-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:18px}.nf-links a{display:inline-block;padding:9px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase}")
+nf_script = (
+    "(()=>{const d=JSON.parse(document.getElementById('nf-data').textContent);"
+    "const seg=location.pathname.split('/')[1];const nav=(navigator.language||'').slice(0,2);"
+    "const c=d[seg]?seg:(d[nav]?nav:'" + DEFAULT + "');const t=d[c];document.documentElement.lang=c;document.title=t.title;"
+    "document.querySelectorAll('[data-nf]').forEach(e=>{e.textContent=t[e.dataset.nf]});"
+    "document.querySelectorAll('[data-nf-href]').forEach(e=>{e.href=t.home_href+e.dataset.nfHref});})();"
+)
+(ROOT / "404.html").write_text(
+    f'<!DOCTYPE html>\n<html lang="{DEFAULT}">\n<head>\n<meta charset="utf-8"/>\n'
+    '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n<meta content="noindex" name="robots"/>\n'
+    f'<title>{escape(nf["title"])}</title>\n<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>\n'
+    f'<style>{STYLE}{GUIDE_CSS}{NF_CSS}</style>\n</head>\n<body>\n'
+    '<header class="guide-head"><a class="brand" data-nf-href="" href="/">KAYASIS</a></header>\n'
+    f'<main class="guide nf"><p class="eyebrow" data-nf="eyebrow">{escape(nf["eyebrow"])}</p><h1 data-nf="h1">{escape(nf["h1"])}</h1>'
+    f'<p data-nf="text">{escape(nf["text"])}</p><div class="nf-links">'
+    f'<a data-nf="home" data-nf-href="" href="/">{escape(nf["home"])}</a>'
+    f'<a data-nf="villas" data-nf-href="#villalar" href="/#villalar">{escape(nf["villas"])}</a>'
+    f'<a data-nf="contact" data-nf-href="#iletisim" href="/#iletisim">{escape(nf["contact"])}</a></div></main>\n'
+    '<script id="nf-data" type="application/json">' + json.dumps(nf_data, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
+    f"<script>{nf_script}</script>\n</body>\n</html>\n", encoding="utf-8")
+
 # The legacy Turkish address is served by a permanent redirect in Vercel.
 legacy = ROOT / DEFAULT / "index.html"
 if legacy.exists():
