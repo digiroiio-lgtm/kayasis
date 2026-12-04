@@ -49,6 +49,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] kayasisvillas.com alan adını Vercel projesine bağla, canlıda iki formu dene.
 - [ ] Cephe malzemesi: render'lardaki gri taş kaplama gerçek binada doğal taş mı? Doğruysa metne 'natural stone' eklenir.
 - [x] Mimar adı yazımı: tüm sitede "KAD Architects" olarak birleştirildi.
+- [x] Rusça (RU, `/ru/`) eklendi: 7. dil; tüm sayfalar, 404 ve alt metinleri. Gizlilik metninin RU içeriği diğer diller gibi çeviri bekliyor.
+- [ ] Rusça metinleri anadili Rusça biri gözden geçirsin (yapay zekâ çevirisi).
 - [x] 404 sayfası: `404.html`, 6 dil (adres yolundan ya da tarayıcı dilinden seçer), metinler `locales/notfound.json`.
 - [ ] Arama hacimlerini doğrula (Semrush birimi veya Keyword Planner) ve başlıkları rakama göre gözden geçir.
 
