@@ -25,7 +25,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] İnşaat aşaması, teslim tarihi, ankastre mutfak durumu → `locales/villas.json` → `delivery`.
 - [ ] Villa giriş kapısından ölçülen mesafeler (17 nokta) → `location.destinations`, `measured_from: "project"`.
 - [ ] Satış danışmanı adı, telefon, konuşulan diller → `locales/villas.json` → `sales`.
-- [x] Villa 9 ve 10: sakinleri yaşıyor (status lived_in, satış linki yok). 1–8 satışta; fiyat talep üzerine, aralıkta sınırlı pazarlık, alıcıdan %2 komisyon (fiyat bloğu, müsaitlik notu, alım rehberi masraflar + SSS; kaynak facts.json → sales_terms).
+- [x] Villa 9 ve 10: sakinleri yaşıyor (status lived_in, satış linki yok); "Kayasis’te yaşam başladı" bölümü (#yasam).
+- [ ] Sakin görüşleri: yazılı onayla, isimsiz ("Villa 09 sakini") → villas.json → residents.quotes (6 dil). 1–8 satışta; fiyat talep üzerine, aralıkta sınırlı pazarlık, alıcıdan %2 komisyon (fiyat bloğu, müsaitlik notu, alım rehberi masraflar + SSS; kaynak facts.json → sales_terms).
 - [x] Villa E = Tip A, Villa G = Tip B; villa 1–5 Tip A, 6–10 Tip B (kullanıcı teyidi).
 - [x] Villa E ve Villa G panoları (KAD Architects) eklendi: plan kırpmaları #planlar'da, render kırpmaları galeride (Dış mekân). Kaynak: `photos-src/board-villa-*.png` (source_only).
 - [ ] Panolarda ölçü/m² yok → oda alanları, net/brüt m², oda-banyo sayıları satış ekibinden gelince `types` + `plans.rooms` doldurulacak. Diğer villaların planları gelirse aynı yöntemle eklenir.
