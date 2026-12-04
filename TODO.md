@@ -13,7 +13,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [x] **Maksimum optimizasyon:** her görsel için 640 / 1024 / doğal genişlik WebP (`images/<slug>-640|1024|full.webp`), doğru `width/height`, `srcset/sizes`, `loading="lazy"`, anlamlı ve 6 dilde `alt` metni; dosya boyutu düşük, kalite yüksek. Hero ve ilk ekran görsellerinde lazy yok.
 - [x] Yerleşimden sonra masaüstü + telefonda ekran görüntüsüyle kontrol, önizlemeyi yenile.
 
-- [ ] **Işık ve gölge bloğu:** şu an gece tonlu yer tutucu görünüyor. Mimarın gece render'ı (izinli, logosuz, yüksek çözünürlük) gelince `locales/villas.json` → `light_block.photo`; render 'Görselleştirme' etiketiyle gösterilir.
+- [x] **Işık ve gölge bloğu:** galeri boşluğu (gallery-05) günün 5 saatiyle geçişli gösteriliyor (kod ile üretildi: `scripts/time-of-day.py`, 'Görselleştirme' etiketli).
+- [ ] Gün ışığı geçişini yapay zekâ ile yeniden ışıklandırılmış görsellerle değiştir (ElevenLabs akışı hazır: "Kayasis galeri boşluğu – günün saatleri"; ücretsiz kuyruk doluydu). Yeni görseller `photos-src/tod-*.png` yerine konup optimize edilir.
 - [x] "Villaların içi" kartlarındaki 6 "Görsel yakında" alanı: fotoğraflar gelince `ROOM_PHOTOS` ile doldur.
 - [ ] Mimardan render kullanım izni ve orijinal dosyalar.
 

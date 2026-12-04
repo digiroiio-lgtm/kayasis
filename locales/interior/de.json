@@ -192,5 +192,16 @@
       "id": "dressing",
       "title": "Beleuchtete Glasschränke"
     }
-  ]
+  ],
+  "tod_text": "Ein Tag im zweigeschossigen Luftraum: vom weichen Morgenlicht über goldenen Nachmittag bis zum warmen Licht am Abend.",
+  "tod_times": [
+    "Morgen",
+    "Mittag",
+    "Nachmittag",
+    "Abend",
+    "Nacht"
+  ],
+  "tod_slider": "Tageszeit",
+  "tod_play": "Abspielen",
+  "tod_pause": "Pause"
 }

@@ -192,5 +192,16 @@
       "id": "dressing",
       "title": "Verlichte glazen kasten"
     }
-  ]
+  ],
+  "tod_text": "Een dag in de vide: van zacht ochtendlicht via gouden middaglicht tot warm licht in de avond.",
+  "tod_times": [
+    "Ochtend",
+    "Middag",
+    "Namiddag",
+    "Avond",
+    "Nacht"
+  ],
+  "tod_slider": "Tijdstip",
+  "tod_play": "Afspelen",
+  "tod_pause": "Pauze"
 }

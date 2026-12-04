@@ -167,3 +167,45 @@ if (roomGrid && roomCount) {
     roomCount.textContent = (index + 1) + ' / ' + cards.length;
   }, { passive: true });
 }
+
+// Light block: the gallery void through the day (slider + gentle autoplay while in view).
+document.querySelectorAll('.light-block.tod').forEach(block => {
+  const imgs = [...block.querySelectorAll('.tod-stage img')];
+  const hours = imgs.map(img => +img.dataset.hour);
+  const names = JSON.parse(block.dataset.names);
+  const range = block.querySelector('.tod-range');
+  const play = block.querySelector('.tod-play');
+  const time = block.querySelector('.tod-time');
+  const ticks = [...block.querySelectorAll('.tod-ticks span')];
+  const last = imgs.length - 1;
+  const render = value => {
+    imgs.forEach((img, i) => { if (i) img.style.opacity = Math.min(1, Math.max(0, value - i + 1)); });
+    const i = Math.min(last - 1, Math.floor(value));
+    const h = hours[i] + (hours[i + 1] - hours[i]) * (value - i);
+    const near = Math.round(value);
+    time.innerHTML = String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.floor((h % 1) * 4) * 15).padStart(2, '0') + '<small>' + names[near] + '</small>';
+    ticks.forEach((tick, t) => tick.classList.toggle('on', t === near));
+  };
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false, direction = 1, last_t = 0;
+  const setPlaying = on => {
+    playing = on;
+    play.setAttribute('aria-pressed', String(on));
+    play.setAttribute('aria-label', on ? play.dataset.pause : play.dataset.play);
+  };
+  setPlaying(playing);
+  play.addEventListener('click', () => setPlaying(!playing));
+  range.addEventListener('input', () => { setPlaying(false); render(+range.value); });
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: 0.35 }).observe(block);
+  const tick = t => {
+    const dt = Math.min(64, t - (last_t || t)); last_t = t;
+    if (playing && visible) {
+      let v = +range.value + direction * dt / 2600; // about 2.6 s per step, with a pause at each end
+      if (v >= last || v <= 0) { direction = -direction; v = Math.max(0, Math.min(last, v)); }
+      range.value = v; render(v);
+    }
+    requestAnimationFrame(tick);
+  };
+  render(0);
+  requestAnimationFrame(tick);
+});

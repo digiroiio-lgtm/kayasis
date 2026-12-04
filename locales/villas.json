@@ -496,8 +496,31 @@
     ]
   },
   "light_block": {
-    "_how": "Işık ve gölge bloğu: photo = images/<photo>-640.webp ve -1600.webp (mimarın gece render'ı, izinle ve logosuz). Boş (null) kaldıkça blok sitede görünmez. is_render = true ise görselin üzerinde 'Görselleştirme' etiketi çıkar.",
+    "_how": "Işık bloğu. mode = 'time_of_day': galeri boşluğu fotoğrafının günün saatlerine göre geçişi (slides: saat + manifest slug'ı; tod-* görselleri scripts/time-of-day.py üretir). Mimarın gece render'ı gelirse mode = 'photo' ve photo = slug. is_render = true ise 'Görselleştirme' etiketi çıkar.",
+    "mode": "time_of_day",
     "photo": null,
-    "is_render": true
+    "is_render": true,
+    "slides": [
+      {
+        "hour": 7,
+        "photo": "tod-07"
+      },
+      {
+        "hour": 12,
+        "photo": "gallery-05"
+      },
+      {
+        "hour": 16,
+        "photo": "tod-16"
+      },
+      {
+        "hour": 20,
+        "photo": "tod-20"
+      },
+      {
+        "hour": 22,
+        "photo": "tod-22"
+      }
+    ]
   }
 }

@@ -192,5 +192,16 @@
       "id": "dressing",
       "title": "Lit glass wardrobes"
     }
-  ]
+  ],
+  "tod_text": "A day in the double-height gallery: from soft morning light to golden afternoon and warm lighting at night.",
+  "tod_times": [
+    "Morning",
+    "Noon",
+    "Afternoon",
+    "Evening",
+    "Night"
+  ],
+  "tod_slider": "Time of day",
+  "tod_play": "Play",
+  "tod_pause": "Pause"
 }
