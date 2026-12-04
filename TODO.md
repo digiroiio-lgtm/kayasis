@@ -47,7 +47,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [x] Gizlilik sayfası yayında (10 dil; 04.12.2026). Veri sorumlusu: villa sahipleri Yiğit Kadıoğlu, Kadıoğlu ve Akalın aileleri; adres Altınkale Mah., Döşemealtı / Antalya. Alt bilgi, iki form ve sitemap linkli. Değişiklik: `locales/privacy/<dil>.json` → `updated` tarihini güncelle → build.
 - [ ] Gizlilik metnini avukata okut (yayında ama hukuki kontrol yapılmadı).
 - [ ] Formspree: bildirim adresi sales@kayasisvillas.com, domain kısıtlaması kayasisvillas.com, aylık limit.
-- [ ] kayasisvillas.com alan adını Vercel projesine bağla, canlıda iki formu dene.
+- [x] kayasisvillas.com bağlandı; varsayılan dil İngilizce (/), Türkçe /tr/.
+- [ ] Canlı alan adında iki formu (iletişim + iş ortaklığı) dene.
 - [ ] Cephe malzemesi: render'lardaki gri taş kaplama gerçek binada doğal taş mı? Doğruysa metne 'natural stone' eklenir.
 - [x] Mimar adı yazımı: tüm sitede "KAD Architects" olarak birleştirildi.
 - [x] Rusça (RU, `/ru/`) eklendi: 7. dil; tüm sayfalar, 404 ve alt metinleri.
@@ -60,7 +61,6 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] Firmaları sihirbazla ekle; kayıtlar yalnızca o tarayıcıda durur, haftada bir Excel/JSON yedeği al.
 - [ ] Başlangıç listesindeki 13 firmanın web sitesi ve karar vericileri doğrulanacak (site adresi uydurulmadı).
 - [ ] Almanya, Hollanda, Fransa için daha derin yerel araştırma.
-- [ ] Mesajlardaki linkler kayasisvillas.com'a gidiyor: alan adı bağlanmadan toplu gönderime başlama (ya da panelde "Mesajlardaki site adresi"ne önizleme adresini yaz).
 - [ ] 4 iş birliği modeli metinleri (iş ortaklığı sayfası + footer) ve panel mesaj şablonları: ana dili konuşan biri RU/SV/NO/FI/PL/NL/FR/DE'yi gözden geçirsin.
 
 ## Düzenli bakım

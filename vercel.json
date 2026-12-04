@@ -3,18 +3,63 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/tr",
+      "source": "/en",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/tr/",
+      "source": "/en/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/tr/index.html",
+      "source": "/en/index.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/gizlilik",
+      "destination": "/tr/gizlilik/",
+      "permanent": true
+    },
+    {
+      "source": "/gizlilik/",
+      "destination": "/tr/gizlilik/",
+      "permanent": true
+    },
+    {
+      "source": "/is-ortakligi",
+      "destination": "/tr/is-ortakligi/",
+      "permanent": true
+    },
+    {
+      "source": "/is-ortakligi/",
+      "destination": "/tr/is-ortakligi/",
+      "permanent": true
+    },
+    {
+      "source": "/konum-rehberi",
+      "destination": "/tr/konum-rehberi/",
+      "permanent": true
+    },
+    {
+      "source": "/konum-rehberi/",
+      "destination": "/tr/konum-rehberi/",
+      "permanent": true
+    },
+    {
+      "source": "/yabancilar-icin-ev-alma-rehberi",
+      "destination": "/tr/yabancilar-icin-ev-alma-rehberi/",
+      "permanent": true
+    },
+    {
+      "source": "/yabancilar-icin-ev-alma-rehberi/",
+      "destination": "/tr/yabancilar-icin-ev-alma-rehberi/",
       "permanent": true
     }
   ],
