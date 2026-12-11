@@ -60,7 +60,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 ## B2B partner paneli (/panel/)
 - [ ] Firmaları sihirbazla ekle; kayıtlar yalnızca o tarayıcıda durur, haftada bir Excel/JSON yedeği al.
 - [ ] Başlangıç listesindeki 13 firmanın web sitesi ve karar vericileri doğrulanacak (site adresi uydurulmadı).
-- [ ] Almanya, Hollanda, Fransa için daha derin yerel araştırma.
+- [x] Almanya, Hollanda, Fransa için masa başı araştırma: 64 aday firma, pazar notları ve hazır aramalar panelde (Aralık 2026).
+- [ ] DE/NL/FR adaylarının sitelerini açıp doğrula: hepsi panelde "Doğrulanmadı" notu taşıyor (araştırma ortamı sitelere erişemedi). Önce her ülkenin "ilk 5" firması.
 - [ ] 4 iş birliği modeli metinleri (iş ortaklığı sayfası + footer) ve panel mesaj şablonları: ana dili konuşan biri RU/SV/NO/FI/PL/NL/FR/DE'yi gözden geçirsin.
 
 ## Düzenli bakım
