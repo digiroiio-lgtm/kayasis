@@ -42,6 +42,7 @@ section{padding:34px 0 10px}
 .card .num{font:400 32px/1.1 Georgia,serif}.card .num small{font-size:15px;color:var(--muted)}
 .bar{height:6px;background:var(--sand);margin-top:10px;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.mnote{margin:12px 0}.mnote summary{cursor:pointer}
 .note{border-left:3px solid var(--accent);padding:8px 14px;background:var(--card);margin:16px 0;max-width:90ch}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--card);margin-top:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -123,7 +124,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font
     <div class="note small" id="t-rule"></div>
   </div>
   <section id="pazarlar"><h2>Pazar kotaları</h2><p class="muted small">Kayıtlı firmalar ülkeye göre sayılır. Kategori hücreleri: mevcut / hedef.</p>
-    <div class="tablewrap"><table id="mtable"></table></div></section>
+    <div class="tablewrap"><table id="mtable"></table></div><div id="mnotes"></div></section>
   <section id="sprintler"><h2>Araştırma sprintleri</h2><div class="sprints" id="sprints"></div></section>
   <section id="arama"><h2>Yerel dilde arama</h2><p class="muted small">Her pazarı kendi dilinde ve o ülkenin Google’ında arayın. Ek kelimeye tıklayınca birleşik arama açılır.</p><div class="kw" id="kw"></div></section>
   <section id="firmalar"><h2>Firmalar</h2>
@@ -277,8 +278,21 @@ const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(3
 const mk = (o={}) => Object.assign({id:uid(), name:'', country:'', city:'', website:'', category:'', languages:'', markets:[], tr_sales:false, antalya:false, villas:false, max_price:'',
   founder:'', ceo:'', sales_director:'', bd_manager:'', email:'', phone:'', whatsapp:'', linkedin:'', form_url:'', b2b_program:'', commission:'', potential:'',
   source_url:'', verified_at:'', status:'Araştırılıyor', notes:'', contacts:[], created:new Date().toISOString().slice(0,10)}, o);
-function seedFirms(){ return D.seed.map(s => mk({name:s.name, country:s.country, website:s.website, markets:s.markets, notes:s.note||''})); }
-function load(){ const raw = store.get(KEY); if (raw) { try { firms = JSON.parse(raw).map(f => mk(f)); return; } catch {} } firms = seedFirms(); save(); }
+function seedFirms(){ return D.seed.map(s => mk({name:s.name, country:s.country, website:s.website, markets:s.markets, notes:s.note||'',
+  category:s.category||'', city:s.city||'', languages:s.languages||'', tr_sales:!!s.sells_turkey, antalya:!!s.antalya, villas:!!s.villas,
+  form_url:s.form_url||'', email:s.email||'', phone:s.phone||'', source_url:s.website||'', verified_at:s.verified_at||''})); }
+function load(){
+  const raw = store.get(KEY);
+  firms = null;
+  if (raw) { try { firms = JSON.parse(raw).map(f => mk(f)); } catch { firms = null; } }
+  const BK = KEY + '-batches', batches = D.seed.map(s => s.batch).filter(Boolean), seen = new Set(JSON.parse(store.get(BK) || '[]'));
+  const markSeen = () => store.set(BK, JSON.stringify([...new Set([...seen, ...batches])]));
+  if (!firms) { firms = seedFirms(); save(); markSeen(); return; }
+  /* A research batch is offered once; firms the user deleted later are not brought back, and their edits are never overwritten. */
+  const fresh = seedFirms().filter((s,i) => D.seed[i].batch && !seen.has(D.seed[i].batch)).filter(s => { const d = domain(s.website), n = norm(s.name); return !firms.some(x => (d && domain(x.website) === d) || (n && norm(x.name) === n)); });
+  if (fresh.length) { firms.push(...fresh); save(); setTimeout(() => toast(`${fresh.length} yeni araştırma firması eklendi`), 400); }
+  markSeen();
+}
 function save(){ if (!store.set(KEY, JSON.stringify(firms))) toast('Tarayıcı kaydetmeye izin vermedi; yedek indirin.'); }
 function dupOf(f){ const d = domain(f.website), n = norm(f.name); return firms.find(x => x.id !== f.id && ((d && domain(x.website) === d) || (n && norm(x.name) === n))); }
 const mname = c => { const m = D.markets.find(m => m.code === c); return m ? `${m.flag} ${m.name}` : c === 'GLOBAL' ? '🌐 Global' : c || '—'; };
@@ -295,7 +309,7 @@ function init(){
   $('#fs').innerHTML = '<option value="">Tüm durumlar</option>' + STATUSES.map(s => `<option>${esc(s)}</option>`).join('');
   ['#q','#fc','#fk','#fs','#fq'].forEach(s => $(s).addEventListener('input', renderFirms));
   $('#smodel').innerHTML = '<thead><tr><th>Kriter</th><th class="num">Puan</th></tr></thead><tbody>' + SCORE.map(([l,p]) => `<tr><td>${esc(l)}</td><td class="num">${p}</td></tr>`).join('') + `</tbody><tfoot><tr><td>Nitelikli eşiği</td><td class="num">${D.targets.qualified_min_score}+</td></tr></tfoot>`;
-  renderKw(); renderAll();
+  renderKw(); renderNotes(); renderAll();
 }
 function renderAll(){ renderCards(); renderMarkets(); renderSprints(); renderFirms(); renderLog(); }
 function renderCards(){
@@ -324,10 +338,19 @@ function renderSprints(){
     return `<div class="card"><p class="eyebrow">${esc(s.name)}</p><div class="num">${n} <small>/ ${fmt(s.target)} firma</small></div><div class="bar"><i style="width:${Math.min(100, n/s.target*100)}%"></i></div><p class="small" style="margin:10px 0 0">${s.markets.map(mname).map(esc).join(' · ')}</p></div>`; }).join('');
 }
 function gurl(q, k){ return `https://www.google.com/search?q=${encodeURIComponent(q)}&hl=${k.lang}&gl=${k.gl}`; }
+const NOTE_FIELDS = [['buyers','Alıcı profili'],['channels','Alıcıların kullandığı kanallar'],['associations_fairs','Dernekler ve fuarlar'],['commission','Komisyon ve referans düzeni'],['outreach','İletişim kuralları ve üslup']];
+function renderNotes(){
+  const N = D.market_notes || {}, codes = Object.keys(N); if (!codes.length) return;
+  $('#mnotes').innerHTML = '<h3 style="margin-top:28px">Pazar notları</h3><p class="muted small">Masa başı araştırma; doğrulanmamış bilgiler işaretlidir. Rakamları kullanmadan önce kontrol edin.</p>' + codes.map(c => { const n = N[c];
+    return `<details class="card mnote"><summary><b>${esc(mname(c))}</b> <span class="muted small">· ${esc(n.updated||'')}</span></summary>
+      ${NOTE_FIELDS.filter(([k]) => n[k]).map(([k,l]) => `<p class="eyebrow" style="margin-top:14px">${esc(l)}</p><p class="small" style="white-space:pre-line">${esc(n[k])}</p>`).join('')}
+      ${(n.top5||[]).length ? `<p class="eyebrow" style="margin-top:14px">İlk temas edilecek 5 firma</p><ol class="small">${n.top5.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}</details>`; }).join('');
+}
 function renderKw(){
   $('#kw').innerHTML = D.keywords.map((k,i) => `<div class="card"><p class="eyebrow">${esc(k.flag+' '+k.label)}</p><p lang="${k.lang}">${esc(k.base)}</p>
     <div class="chips"><a class="chip" target="_blank" rel="noopener noreferrer" href="${gurl(k.base,k)}">Google’da ara ↗</a><button class="chip" type="button" data-copy="${i}">Kopyala</button>
-    ${k.expand.map(x => `<a class="chip" lang="${k.lang}" target="_blank" rel="noopener noreferrer" href="${gurl(k.base+' '+x,k)}">+ ${esc(x)}</a>`).join('')}</div></div>`).join('');
+    ${k.expand.map(x => `<a class="chip" lang="${k.lang}" target="_blank" rel="noopener noreferrer" href="${gurl(k.base+' '+x,k)}">+ ${esc(x)}</a>`).join('')}</div>
+    ${(k.phrases||[]).length ? `<p class="small muted" style="margin:12px 0 6px">Hazır aramalar</p><div class="chips">${k.phrases.map(x => `<a class="chip" lang="${k.lang}" target="_blank" rel="noopener noreferrer" href="${gurl(x,k)}">${esc(x)} ↗</a>`).join('')}</div>` : ''}</div>`).join('');
   $('#kw').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; const t = D.keywords[b.dataset.copy].base;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Kopyalandı'), () => toast(t)); });
 }
