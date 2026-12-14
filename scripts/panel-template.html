@@ -280,17 +280,32 @@ const mk = (o={}) => Object.assign({id:uid(), name:'', country:'', city:'', webs
   source_url:'', verified_at:'', status:'Araştırılıyor', notes:'', contacts:[], created:new Date().toISOString().slice(0,10)}, o);
 function seedFirms(){ return D.seed.map(s => mk({name:s.name, country:s.country, website:s.website, markets:s.markets, notes:s.note||'',
   category:s.category||'', city:s.city||'', languages:s.languages||'', tr_sales:!!s.sells_turkey, antalya:!!s.antalya, villas:!!s.villas,
-  form_url:s.form_url||'', email:s.email||'', phone:s.phone||'', source_url:s.website||'', verified_at:s.verified_at||''})); }
+  form_url:s.form_url||'', email:s.email||'', phone:s.phone||'', source_url:s.website||'', verified_at:s.verified_at||'', ...(s.dead ? {status:'Uygun değil'} : {})})); }
 function load(){
   const raw = store.get(KEY);
   firms = null;
   if (raw) { try { firms = JSON.parse(raw).map(f => mk(f)); } catch { firms = null; } }
-  const BK = KEY + '-batches', batches = D.seed.map(s => s.batch).filter(Boolean), seen = new Set(JSON.parse(store.get(BK) || '[]'));
+  const BK = KEY + '-batches', batches = D.seed.flatMap(s => [s.batch, s.rev]).filter(Boolean), seen = new Set(JSON.parse(store.get(BK) || '[]'));
   const markSeen = () => store.set(BK, JSON.stringify([...new Set([...seen, ...batches])]));
   if (!firms) { firms = seedFirms(); save(); markSeen(); return; }
   /* A research batch is offered once; firms the user deleted later are not brought back, and their edits are never overwritten. */
   const fresh = seedFirms().filter((s,i) => D.seed[i].batch && !seen.has(D.seed[i].batch)).filter(s => { const d = domain(s.website), n = norm(s.name); return !firms.some(x => (d && domain(x.website) === d) || (n && norm(x.name) === n)); });
-  if (fresh.length) { firms.push(...fresh); save(); setTimeout(() => toast(`${fresh.length} yeni araştırma firması eklendi`), 400); }
+  /* A verification revision updates seed firms once, only while the user has not rewritten their research note. */
+  let upd = 0;
+  D.seed.forEach(s => {
+    if (!s.rev || seen.has(s.rev)) return;
+    const f = firms.find(x => norm(x.name) === norm(s.name));
+    if (!f || !/^Doğrulanmadı \(site açılamadı\)/.test(f.notes || '')) return;
+    Object.assign(f, {notes: s.note || f.notes, website: s.website || f.website});
+    if (s.verified_at) Object.assign(f, {verified_at: s.verified_at, source_url: s.website || f.source_url});
+    if (s.email && !f.email) f.email = s.email;
+    if (s.phone && !f.phone) f.phone = s.phone;
+    if (s.sells_turkey) f.tr_sales = true; if (s.antalya) f.antalya = true; if (s.villas) f.villas = true;
+    if (s.dead && f.status === 'Araştırılıyor') f.status = 'Uygun değil';
+    upd++;
+  });
+  if (fresh.length) firms.push(...fresh);
+  if (fresh.length || upd) { save(); setTimeout(() => toast([fresh.length && `${fresh.length} yeni araştırma firması eklendi`, upd && `${upd} firmanın doğrulama sonucu işlendi`].filter(Boolean).join(' · ')), 400); }
   markSeen();
 }
 function save(){ if (!store.set(KEY, JSON.stringify(firms))) toast('Tarayıcı kaydetmeye izin vermedi; yedek indirin.'); }
