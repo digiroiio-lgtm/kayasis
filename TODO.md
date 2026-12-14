@@ -61,7 +61,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [ ] Firmaları sihirbazla ekle; kayıtlar yalnızca o tarayıcıda durur, haftada bir Excel/JSON yedeği al.
 - [ ] Başlangıç listesindeki 13 firmanın web sitesi ve karar vericileri doğrulanacak (site adresi uydurulmadı).
 - [x] Almanya, Hollanda, Fransa için masa başı araştırma: 64 aday firma, pazar notları ve hazır aramalar panelde (Aralık 2026).
-- [ ] DE/NL/FR adaylarının sitelerini açıp doğrula: hepsi panelde "Doğrulanmadı" notu taşıyor (araştırma ortamı sitelere erişemedi). Önce her ülkenin "ilk 5" firması.
+- [x] DE/NL/FR adaylarının siteleri açılıp doğrulandı (14 Aralık 2026): 38 doğrulandı, 9 site açıldı ama ilgisi zayıf, 3 kapalı. Panelde not ve doğrulama tarihi güncel.
+- [ ] Panelde "Elle bakılmalı" notlu 9 firmayı tarayıcıdan aç (bot koruması var) ve sitesi olmayan 5 adayı (Riba, Turkimmo, Karl Hunter, Sotheby's NL, Buitenlandbeurs) ara.
 - [ ] 4 iş birliği modeli metinleri (iş ortaklığı sayfası + footer) ve panel mesaj şablonları: ana dili konuşan biri RU/SV/NO/FI/PL/NL/FR/DE'yi gözden geçirsin.
 
 ## Düzenli bakım
