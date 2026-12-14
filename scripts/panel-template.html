@@ -295,8 +295,13 @@ function load(){
   D.seed.forEach(s => {
     if (!s.rev || seen.has(s.rev)) return;
     const f = firms.find(x => norm(x.name) === norm(s.name));
-    if (!f || !/^(Doğrulanmadı|Doğrulandı|Site açıldı, ilgi zayıf|Site kapalı|Elle bakılmalı) \(/.test(f.notes || '')) return;
-    Object.assign(f, {notes: s.note || f.notes, website: s.website || f.website});
+    const auto = /^(Doğrulanmadı|Doğrulandı|Site açıldı, ilgi zayıf|Site kapalı|Elle bakılmalı) \(/.test(f && f.notes || '');
+    if (!f || !(auto || ('prev_note' in s && (f.notes || '') === s.prev_note))) return;
+    f.notes = s.note || f.notes;
+    if (s.website && (auto || !f.website || f.website === s.prev_website)) f.website = s.website;
+    if (s.markets) f.markets = [...new Set([...(f.markets || []), ...s.markets])];
+    if (s.category && !f.category) f.category = s.category;
+    if (s.form_url && !f.form_url) f.form_url = s.form_url;
     if (s.verified_at) Object.assign(f, {verified_at: s.verified_at, source_url: s.website || f.source_url});
     if (s.email && !f.email) f.email = s.email;
     if (s.phone && !f.phone) f.phone = s.phone;
@@ -355,7 +360,7 @@ function renderSprints(){
 function gurl(q, k){ return `https://www.google.com/search?q=${encodeURIComponent(q)}&hl=${k.lang}&gl=${k.gl}`; }
 const NOTE_FIELDS = [['buyers','Alıcı profili'],['channels','Alıcıların kullandığı kanallar'],['associations_fairs','Dernekler ve fuarlar'],['commission','Komisyon ve referans düzeni'],['outreach','İletişim kuralları ve üslup']];
 function renderNotes(){
-  const N = D.market_notes || {}, codes = Object.keys(N); if (!codes.length) return;
+  const N = D.market_notes || {}, pr = c => (D.markets.find(m => m.code === c) || {priority: 0}).priority, codes = Object.keys(N).sort((a,b) => pr(b) - pr(a)); if (!codes.length) return;
   $('#mnotes').innerHTML = '<h3 style="margin-top:28px">Pazar notları</h3><p class="muted small">Masa başı araştırma; doğrulanmamış bilgiler işaretlidir. Rakamları kullanmadan önce kontrol edin.</p>' + codes.map(c => { const n = N[c];
     return `<details class="card mnote"><summary><b>${esc(mname(c))}</b> <span class="muted small">· ${esc(n.updated||'')}</span></summary>
       ${NOTE_FIELDS.filter(([k]) => n[k]).map(([k,l]) => `<p class="eyebrow" style="margin-top:14px">${esc(l)}</p><p class="small" style="white-space:pre-line">${esc(n[k])}</p>`).join('')}

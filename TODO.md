@@ -64,6 +64,8 @@ Kullanıcı villa içi görselleri ilettiğinde **ilk iş** bu görev ele alına
 - [x] DE/NL/FR adaylarının siteleri açılıp doğrulandı (14 Aralık 2026): 38 doğrulandı, 9 site açıldı ama ilgisi zayıf, 3 kapalı. Panelde not ve doğrulama tarihi güncel.
 - [ ] Panelde "Elle bakılmalı" notlu 9 firmayı tarayıcıdan aç (bot koruması var).
 - [x] Sitesi olmayan 5 aday arandı (14 Aralık 2026): Riba doğrulandı (Second Home fuarlarında); Karl Hunter ve Buitenlandbeurs (öğrenci fuarı) elendi; Turkimmo ve Sotheby's NL hâlâ doğrulanmadı.
+- [x] İngiltere öncelikli pazar yapıldı (14 Aralık 2026): 13 yeni firma/kanal sitesi açılarak doğrulandı, eski 6 İngiltere firması güncellendi, pazar notu ve hazır aramalar eklendi.
+- [ ] İngiltere ilk 5'e ulaş: Turkey Homes, Property Turkey, Antalya Sunshine Properties, Spot Blue, KHI. A Place in the Sun Live Londra (16–18 Nisan 2027) için katılımcı/ziyaretçi kararı ver.
 - [ ] 4 iş birliği modeli metinleri (iş ortaklığı sayfası + footer) ve panel mesaj şablonları: ana dili konuşan biri RU/SV/NO/FI/PL/NL/FR/DE'yi gözden geçirsin.
 
 ## Düzenli bakım
