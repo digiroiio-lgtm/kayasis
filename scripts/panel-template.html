@@ -290,12 +290,12 @@ function load(){
   if (!firms) { firms = seedFirms(); save(); markSeen(); return; }
   /* A research batch is offered once; firms the user deleted later are not brought back, and their edits are never overwritten. */
   const fresh = seedFirms().filter((s,i) => D.seed[i].batch && !seen.has(D.seed[i].batch)).filter(s => { const d = domain(s.website), n = norm(s.name); return !firms.some(x => (d && domain(x.website) === d) || (n && norm(x.name) === n)); });
-  /* A verification revision updates seed firms once, only while the user has not rewritten their research note. */
+  /* A verification revision updates seed firms once, only while the note is still one the panel wrote (the user has not rewritten it). */
   let upd = 0;
   D.seed.forEach(s => {
     if (!s.rev || seen.has(s.rev)) return;
     const f = firms.find(x => norm(x.name) === norm(s.name));
-    if (!f || !/^Doğrulanmadı \(site açılamadı\)/.test(f.notes || '')) return;
+    if (!f || !/^(Doğrulanmadı|Doğrulandı|Site açıldı, ilgi zayıf|Site kapalı|Elle bakılmalı) \(/.test(f.notes || '')) return;
     Object.assign(f, {notes: s.note || f.notes, website: s.website || f.website});
     if (s.verified_at) Object.assign(f, {verified_at: s.verified_at, source_url: s.website || f.source_url});
     if (s.email && !f.email) f.email = s.email;
