@@ -2,7 +2,9 @@
 
 const copy = JSON.parse(document.getElementById('page-copy').textContent);
 const galleryData = JSON.parse(document.getElementById('gallery-data').textContent);
-let images = galleryData.photos;
+// A photo can sit in two tabs; 'Gallery' shows it once.
+const allPhotos = galleryData.photos.filter((p, i, a) => a.findIndex(q => q.src === p.src) === i);
+let images = allPhotos;
 let active = 0;
 const frame = document.getElementById('frame');
 
@@ -35,9 +37,9 @@ const used = [...new Set(galleryData.photos.map(photo => photo.category))];
 if (used.length > 1) {
   const tabs = document.getElementById('gallery-tabs');
   const show = category => {
-    images = category ? galleryData.photos.filter(photo => photo.category === category) : galleryData.photos;
+    images = category ? galleryData.photos.filter(photo => photo.category === category) : allPhotos;
     // A tab never opens on the same photo as 'Gallery': that photo moves to the end of the tab.
-    if (category && images.length > 1 && images[0] === galleryData.photos[0]) images = [...images.slice(1), images[0]];
+    if (category && images.length > 1 && images[0].src === allPhotos[0].src) images = [...images.slice(1), images[0]];
     showImage(0);
     tabs.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === (category || ''))));
     // Desktop: keep tabs, photo and controls on one screen.
