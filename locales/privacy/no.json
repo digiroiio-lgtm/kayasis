@@ -120,6 +120,11 @@
       "USA / EU"
      ],
      [
+      "Mapbox",
+      "Visning av det interaktive kartet på forsiden (IP-adresse og enhetsinformasjon)",
+      "USA"
+     ],
+     [
       "Vår leverandør av e-posttjenester",
       "Håndtering av korrespondanse",
       "Tyrkia eller utlandet"
@@ -196,7 +201,8 @@
    "id": "cerezler",
    "h2": "7. Informasjonskapsler",
    "paragraphs": [
-    "Nettstedet vårt bruker ingen informasjonskapsler, reklamepiksler eller besøksanalyse, så det vises ikke noe banner for informasjonskapsler. Lenker til Google Maps og WhatsApp åpner disse tjenestene bare når du klikker på dem; fra da av gjelder den aktuelle tjenestens personvernerklæring."
+    "Nettstedet vårt bruker ingen informasjonskapsler, reklamepiksler eller besøksanalyse, så det vises ikke noe banner for informasjonskapsler. Lenker til Google Maps og WhatsApp åpner disse tjenestene bare når du klikker på dem; fra da av gjelder den aktuelle tjenestens personvernerklæring.",
+    "Det interaktive kartet på forsiden lastes fra Mapbox først når du blar ned til det. Mapbox mottar da IP-adressen din og enhetsinformasjon og lagrer kartfliser og en anonym bruks-ID i nettleserens lagring; det settes ingen informasjonskapsler."
    ]
   },
   {

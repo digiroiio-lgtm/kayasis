@@ -120,6 +120,11 @@
       "VS / EU"
      ],
      [
+      "Mapbox",
+      "Weergave van de interactieve kaart op de startpagina (IP-adres en apparaatgegevens)",
+      "VS"
+     ],
+     [
       "Onze e-mailprovider",
       "Afhandeling van correspondentie",
       "Turkije of buitenland"
@@ -196,7 +201,8 @@
    "id": "cerezler",
    "h2": "7. Cookies",
    "paragraphs": [
-    "Onze site gebruikt geen cookies, advertentiepixels of bezoekersanalyse, dus er wordt geen cookiebanner getoond. Links naar Google Maps en WhatsApp openen die diensten pas wanneer u erop klikt; vanaf dat moment is het privacybeleid van die dienst van toepassing."
+    "Onze site gebruikt geen cookies, advertentiepixels of bezoekersanalyse, dus er wordt geen cookiebanner getoond. Links naar Google Maps en WhatsApp openen die diensten pas wanneer u erop klikt; vanaf dat moment is het privacybeleid van die dienst van toepassing.",
+    "De interactieve kaart op de startpagina wordt pas van Mapbox geladen wanneer u ernaartoe scrolt. Mapbox ontvangt dan uw IP-adres en apparaatgegevens en bewaart kaarttegels en een anonieme gebruiks-ID in de opslag van uw browser; er worden geen cookies geplaatst."
    ]
   },
   {

@@ -132,6 +132,8 @@
         `<a href="${g}" target="_blank" rel="noopener">${C.google}</a>`
       : `<button type="button" class="x" aria-label="${C.close}">×</button><h4>${C.kayasis}</h4><p>${C.kayasis_text}</p><ul><li>${C.approx_area}</li></ul>`;
     card.hidden = false;
+    // Phones: the card covers the lower half, so bring the chosen place above it.
+    if (innerWidth <= 700) map.easeTo({ center: p ? p.ll : D.area.center, offset: [0, -canvas.clientHeight * 0.25], duration: 600 });
     card.querySelector('.x').addEventListener('click', hide);
   }
   function hide() { card.hidden = true; markers.forEach(({ el }) => el.classList.remove('on')); }

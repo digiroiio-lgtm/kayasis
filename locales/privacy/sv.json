@@ -120,6 +120,11 @@
       "USA / EU"
      ],
      [
+      "Mapbox",
+      "Visning av den interaktiva kartan på startsidan (IP-adress och enhetsinformation)",
+      "USA"
+     ],
+     [
       "Vår e-postleverantör",
       "Hantering av korrespondens",
       "Turkiet eller utomlands"
@@ -196,7 +201,8 @@
    "id": "cerezler",
    "h2": "7. Kakor",
    "paragraphs": [
-    "Vår webbplats använder inga kakor, reklampixlar eller besöksanalys, och därför visas ingen kakbanner. Länkar till Google Maps och WhatsApp öppnar dessa tjänster först när du klickar på dem; därefter gäller respektive tjänsts integritetspolicy."
+    "Vår webbplats använder inga kakor, reklampixlar eller besöksanalys, och därför visas ingen kakbanner. Länkar till Google Maps och WhatsApp öppnar dessa tjänster först när du klickar på dem; därefter gäller respektive tjänsts integritetspolicy.",
+    "Den interaktiva kartan på startsidan laddas från Mapbox först när du scrollar till den. Mapbox får då din IP-adress och enhetsinformation och sparar kartdelar och ett anonymt användnings-ID i webbläsarens lagring; inga cookies sätts."
    ]
   },
   {
