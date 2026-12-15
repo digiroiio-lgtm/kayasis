@@ -120,6 +120,11 @@
       "USA / EU"
      ],
      [
+      "Mapbox",
+      "Anzeige der interaktiven Karte auf der Startseite (IP-Adresse und Geräteinformationen)",
+      "USA"
+     ],
+     [
       "Unser E-Mail-Dienstleister",
       "Abwicklung der Korrespondenz",
       "Türkei oder Ausland"
@@ -196,7 +201,8 @@
    "id": "cerezler",
    "h2": "7. Cookies",
    "paragraphs": [
-    "Unsere Website verwendet keine Cookies, Werbepixel oder Besucheranalysen, daher wird kein Cookie-Banner angezeigt. Links zu Google Maps und WhatsApp öffnen diese Dienste erst, wenn Sie darauf klicken; ab dann gilt die Datenschutzerklärung des jeweiligen Dienstes."
+    "Unsere Website verwendet keine Cookies, Werbepixel oder Besucheranalysen, daher wird kein Cookie-Banner angezeigt. Links zu Google Maps und WhatsApp öffnen diese Dienste erst, wenn Sie darauf klicken; ab dann gilt die Datenschutzerklärung des jeweiligen Dienstes.",
+    "Die interaktive Karte auf der Startseite wird erst von Mapbox geladen, wenn Sie zu ihr scrollen. Mapbox erhält dann Ihre IP-Adresse und Geräteinformationen und speichert Kartenkacheln sowie eine anonyme Nutzungskennung im Speicher Ihres Browsers; Cookies setzt Mapbox nicht."
    ]
   },
   {

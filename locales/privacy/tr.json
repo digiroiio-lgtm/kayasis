@@ -120,6 +120,11 @@
       "ABD / AB"
      ],
      [
+      "Mapbox",
+      "Ana sayfadaki etkileşimli haritanın gösterilmesi (IP adresi ve cihaz bilgisi)",
+      "ABD"
+     ],
+     [
       "E-posta hizmet sağlayıcımız",
       "Yazışmaların yürütülmesi",
       "Türkiye veya yurt dışı"
@@ -196,7 +201,8 @@
    "id": "cerezler",
    "h2": "7. Çerezler",
    "paragraphs": [
-    "Sitemiz çerez, reklam pikseli veya ziyaretçi analiz aracı kullanmaz; bu nedenle çerez onay penceresi gösterilmez. Google Haritalar ve WhatsApp bağlantıları yalnızca tıkladığınızda ilgili hizmeti açar; o andan itibaren o hizmetin gizlilik politikası geçerlidir."
+    "Sitemiz çerez, reklam pikseli veya ziyaretçi analiz aracı kullanmaz; bu nedenle çerez onay penceresi gösterilmez. Google Haritalar ve WhatsApp bağlantıları yalnızca tıkladığınızda ilgili hizmeti açar; o andan itibaren o hizmetin gizlilik politikası geçerlidir.",
+    "Ana sayfadaki etkileşimli harita, yalnızca o bölüme geldiğinizde Mapbox’tan yüklenir. Bu durumda Mapbox IP adresinizi ve cihaz bilgilerinizi alır; harita parçalarını ve anonim bir kullanım kimliğini tarayıcınızın deposunda tutar, çerez yerleştirmez."
    ]
   },
   {

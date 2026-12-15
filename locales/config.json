@@ -62,5 +62,6 @@
       "guideSlug": "alueopas",
       "partnerSlug": "kumppanit"
     }
-  ]
+  ],
+  "mapbox_token": "pk.eyJ1IjoiZGlnaXJvaWlvIiwiYSI6ImNteG9tNXZ6ODAyNjQyenNnMDhmdTdpeXgifQ.4nC2P34OuFf5Rh4sQ-YBZA"
 }

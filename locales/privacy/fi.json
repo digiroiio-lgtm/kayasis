@@ -120,6 +120,11 @@
       "Yhdysvallat / EU"
      ],
      [
+      "Mapbox",
+      "Etusivun interaktiivisen kartan näyttäminen (IP-osoite ja laitetiedot)",
+      "Yhdysvallat"
+     ],
+     [
       "Sähköpostipalvelumme tarjoaja",
       "Kirjeenvaihdon hoitaminen",
       "Turkki tai ulkomaat"
@@ -196,7 +201,8 @@
    "id": "cerezler",
    "h2": "7. Evästeet",
    "paragraphs": [
-    "Sivustomme ei käytä evästeitä, mainospikseleitä eikä kävijäanalytiikkaa, joten evästeilmoitusta ei näytetä. Google Maps- ja WhatsApp-linkit avaavat kyseiset palvelut vasta, kun napsautat niitä; siitä eteenpäin sovelletaan kyseisen palvelun tietosuojakäytäntöä."
+    "Sivustomme ei käytä evästeitä, mainospikseleitä eikä kävijäanalytiikkaa, joten evästeilmoitusta ei näytetä. Google Maps- ja WhatsApp-linkit avaavat kyseiset palvelut vasta, kun napsautat niitä; siitä eteenpäin sovelletaan kyseisen palvelun tietosuojakäytäntöä.",
+    "Etusivun interaktiivinen kartta ladataan Mapboxilta vasta, kun vierität sen kohdalle. Mapbox saa silloin IP-osoitteesi ja laitetietosi ja tallentaa karttaruutuja sekä nimettömän käyttötunnisteen selaimesi tallennustilaan; evästeitä ei aseteta."
    ]
   },
   {

@@ -5,6 +5,7 @@ The public origin is configured in locales/config.json.
 """
 import html
 import json
+import os
 import shutil
 from urllib.parse import quote
 import re
@@ -273,6 +274,49 @@ def neighbourhood_gallery(msg, code):
         f'<section id="cevre"><p class="eyebrow">{escape(msg["nbg_eyebrow"])}</p><h2>{escape(msg["nbg_heading"])}</h2>'
         f'<p class="nbg-intro">{escape(msg["nbg_intro"])}</p><div class="nbg-strip">{"".join(figures)}</div></section>'
     )
+
+# ---------------------------------------------------------------------------
+# Interactive lifestyle map (#harita): Mapbox GL JS, loaded when the section
+# nears the viewport (map.js). Data in locales/map.json, copy in
+# locales/map/<code>.json (falls back to English while a translation is missing).
+# ---------------------------------------------------------------------------
+MAP = json.loads((ROOT / "locales/map.json").read_text())
+MAP_COPY = {}
+for _item in LOCALES:
+    _f = ROOT / f"locales/map/{_item['code']}.json"
+    MAP_COPY[_item["code"]] = json.loads(_f.read_text()) if _f.exists() else None
+MAP_MSG_KEYS = {"toplum": "toplum_koleji", "bilim": "bilim_university", "migros": "migros_dosemealti"}
+
+def lifestyle_map(msg, code):
+    token = CONFIG.get("mapbox_token") or os.environ.get("MAPBOX_TOKEN")
+    if not token:
+        return ""
+    c = MAP_COPY[code] or MAP_COPY["en"]
+    places = []
+    for p in MAP["places"]:
+        key = MAP_MSG_KEYS.get(p["id"], p["id"])
+        name = c["names"].get(p["id"]) or msg.get("place_" + key)
+        text = c["texts"].get(p["id"]) or msg.get("why_" + key, "")
+        q = name if p["id"] not in c["names"] else name.split(" and ")[0]
+        places.append({**{k: p[k] for k in ("id", "cat", "group", "views", "ll", "line_km", "road_km", "min")},
+                       "name": name, "text": text,
+                       "km_txt": number(p["line_km"], code), "road_txt": number(p["road_km"], code)})
+    data = {"token": token, "lang": code, "area": MAP["area"], "views": MAP["views"], "places": places,
+            "copy": {k: v for k, v in c.items() if k not in ("names", "texts")}}
+    groups = "".join(f'<button type="button" data-group="{g}" aria-pressed="false">{escape(c["group_" + g])}</button>' for g in MAP["groups"])
+    t = MAP["turkey"]
+    inset = (f'<svg class="lmap-inset" viewBox="-6 -6 {t["w"] + 12} {t["h"] + 12}" role="img" aria-label="{escape(c["inset_label"])}">'
+             f'<path d="{t["d"]}"/><circle cx="{t["antalya"][0]}" cy="{t["antalya"][1]}" r="5"/>'
+             f'<text x="{t["antalya"][0] + 9}" y="{t["antalya"][1] + 4}">Antalya</text></svg>')
+    return (f'<div class="lmap" id="harita"><div class="lmap-head"><div><p class="eyebrow">{escape(c["eyebrow"])}</p>'
+            f'<h3>{escape(c["heading"])}</h3></div><p>{escape(c["intro"])}</p></div>'
+            f'<div class="lmap-bar"><div class="lmap-views" role="group"><button type="button" data-view="antalya" aria-pressed="true">{escape(c["view_antalya"])}</button>'
+            f'<button type="button" data-view="near" aria-pressed="false">{escape(c["view_near"])}</button></div>'
+            f'<div class="lmap-groups" role="group"><button type="button" data-group="" aria-pressed="true">{escape(c["all"])}</button>{groups}</div></div>'
+            f'<div class="lmap-stage"><div class="lmap-canvas" id="lmap-canvas"><p class="lmap-loading">{escape(c["loading"])}</p></div>{inset}'
+            f'<div class="lmap-card" id="lmap-card" hidden></div></div>'
+            f'<p class="note">{escape(c["note"])}</p>'
+            '<script id="lmap-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + '</script></div>')
 
 STRAIGHT_LINE = DATA["location"]["straight_line"]
 MAP_PHOTOS = ("map-01", "map-02", "map-03", "map-04")
@@ -1079,6 +1123,7 @@ for locale in LOCALES:
     page = page.replace("@@DELIVERY@@", delivery(messages, code))
     page = page.replace("@@LOCATION_GUIDE@@", location_guide(messages, code))
     page = page.replace("@@WHATSAPP_CTA@@", whatsapp_cta(messages))
+    page = page.replace("@@LIFESTYLE_MAP@@", lifestyle_map(messages, code))
     page = page.replace("@@WHY_CARDS@@", why_cards(messages, code))
     page = page.replace("@@NEIGHBOURHOOD_GALLERY@@", neighbourhood_gallery(messages, code))
     page = page.replace("@@STRAIGHT_LINE@@", straight_line_panel(messages, code))
