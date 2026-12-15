@@ -320,10 +320,6 @@
         "category": "pool"
       },
       {
-        "photo": "exterior-02",
-        "category": "exterior"
-      },
-      {
         "photo": "garden-01",
         "category": "exterior"
       },
@@ -336,15 +332,7 @@
         "category": "exterior"
       },
       {
-        "photo": "hall-03",
-        "category": "entrance"
-      },
-      {
-        "photo": "hall-02",
-        "category": "entrance"
-      },
-      {
-        "photo": "hall-01",
+        "photo": "exterior-02",
         "category": "entrance"
       },
       {
@@ -369,6 +357,10 @@
       },
       {
         "photo": "living-07",
+        "category": "living"
+      },
+      {
+        "photo": "hall-02",
         "category": "living"
       },
       {
