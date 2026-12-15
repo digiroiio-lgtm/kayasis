@@ -1015,15 +1015,12 @@ def image_schema(msg, code, url):
             "inLanguage": code, "primaryImageOfPage": images[0], "image": images}
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}</script>'
 
-ARCH_PHOTOS = ("exterior-02", "aerial-02")
 LOCATION_PHOTO = "aerial-12"
 AREA_PHOTO = "aerial-09"
 
 def page_images(page, code):
     first = GALLERY[0]["photo"]
     page = page.replace("@@HERO_IMG@@", picture(HERO_PHOTO, code, "(orientation: portrait) 150vh, 100vw", lazy=False, cls="cover", zoom=False))
-    page = page.replace("@@ARCH_IMG_1@@", picture(ARCH_PHOTOS[0], code, "(max-width:700px) 45vw, 45vw"))
-    page = page.replace("@@ARCH_IMG_2@@", picture(ARCH_PHOTOS[1], code, "(max-width:700px) 45vw, 45vw"))
     page = page.replace("@@LOCATION_IMG@@", picture(LOCATION_PHOTO, code, "(max-width:1260px) 92vw, 1160px"))
     page = page.replace("@@AREA_IMG@@", picture(AREA_PHOTO, code, "(max-width:700px) 92vw, 40vw", cls="area-photo"))
     frame = picture(first, code, "(max-width: 1260px) 92vw, 1160px", zoom=True).replace("<img ", '<img id="frame" ', 1)
