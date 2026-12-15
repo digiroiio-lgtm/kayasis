@@ -1076,7 +1076,7 @@ def page_images(page, code):
     page = page.replace("@@AREA_IMG@@", picture(AREA_PHOTO, code, "(max-width:700px) 92vw, 40vw", cls="area-photo"))
     frame = picture(first, code, "(max-width: 1260px) 92vw, 1160px", zoom=True).replace("<img ", '<img id="frame" ', 1)
     page = page.replace("@@GALLERY_FRAME@@", frame)
-    return page.replace("@@GALLERY_POSITION@@", f"1 / {len(GALLERY)}")
+    return page.replace("@@GALLERY_POSITION@@", f"1 / {len({g['photo'] for g in GALLERY})}")
 
 guides = {}
 privacy_messages = {}
@@ -1255,7 +1255,7 @@ for url_of in SITEMAP_PAGES:
                 "href": url_of(DEFAULT if alt_code == "x-default" else alt_code),
             })
         if url_of is absolute:
-            for slug in [HERO_PHOTO] + [x["photo"] for x in GALLERY if x["photo"] != HERO_PHOTO]:
+            for slug in dict.fromkeys([HERO_PHOTO] + [x["photo"] for x in GALLERY]):
                 image = ET.SubElement(item, f"{{{IMAGE_NS}}}image")
                 ET.SubElement(image, f"{{{IMAGE_NS}}}loc").text = f"{ORIGIN}/images/{slug}-full.webp"
 ET.indent(urlset)
