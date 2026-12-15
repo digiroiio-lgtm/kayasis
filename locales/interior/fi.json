@@ -77,6 +77,7 @@
   "faq_a": "Jokainen kymmenestä huvilasta on suunniteltu neljään kerrokseen: muunneltava kellari varastoksi tai harrastuksille; pohjakerros, jossa on eteisvaatehuone, olohuoneeseen avautuva keittiö ja kahden kerroksen korkuinen galleriatila ja joka avautuu terassille ja infinity-altaalle; yläkerros, jossa on päämakuuhuone vaatehuoneineen sekä muita makuuhuoneita; ja suuri lasitettu kattoterassi. Parvekkeiden puusäleiköt, kytkimellä tai kaukosäätimellä ohjattavat automaattiset ikkunaluukut, kaukosäätimellä toimiva autotallin ovi ja oma pysäköintipaikka lisäävät yksityisyyttä. Jokaisella huvilalla on omat sähkö-, vesi-, maakaasu- ja infrastruktuuriliittymät, eikä laskuja jaeta naapureiden kanssa. Olohuoneessa on takka, keittiössä musta induktiotaso ja integroitu astianpesukone, ja kerrosten välillä kulkee hissi. Tekninen erittely on saatavilla pyynnöstä.",
   "gallery_categories": {
     "exterior": "Ulkopuoli",
+    "entrance": "Sisäänkäynti",
     "pool": "Allas ja puutarha",
     "living": "Olohuone ja keittiö",
     "bedroom": "Makuuhuoneet ja vaatehuone",

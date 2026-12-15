@@ -856,6 +856,7 @@ def interior_section(code, msg):
         f'<div><p class="eyebrow">{escape(data["eyebrow"])}</p><h2 id="h-villa-ici">{escape(data["h2"])}</h2></div>'
         f'<div><p>{escape(data["intro"])}</p></div></div><div class="room-grid" id="room-grid">{"".join(cards)}</div>'
         f'<p aria-hidden="true" class="room-count" id="room-count">1 / {len(cards)}</p>'
+        + room_tiles(code) +
         f'<div class="independent"><div><h3>{escape(data["independent_title"])}</h3><p>{escape(data["independent_text"])}</p></div>'
         '<ul>' + "".join(f"<li>{escape(x)}</li>" for x in data["independent_points"]) + "</ul></div>"
         f'<div class="spec-request"><p>{escape(data["spec_note"])}</p>'
@@ -924,7 +925,9 @@ for _d in INTERIOR["en"]["details"]:
     if f"detail-{_d['id']}" not in PHOTOS:
         raise ValueError(f"Missing detail photo: detail-{_d['id']}")
 
-def room_tour(code):
+def room_tiles(code):
+    """Room-by-room photo tiles, shown inside the "Inside the villas" section
+    below the floor-by-floor cards."""
     data = INTERIOR[code]
     tiles, sets = [], {}
     for room in data["rooms"]:
@@ -934,6 +937,15 @@ def room_tour(code):
         count = data["tour_photos"].replace("{n}", str(len(slugs)))
         tiles.append(f'<article class="tour-tile">{img}<h3>{escape(room["title"])}</h3>'
                      f'<p>{escape(room["text"])}</p><span class="tour-count">{escape(count)}</span></article>')
+    sets["maps"] = [{"full": f"/images/{x}-full.webp", "alt": PHOTO_ALT[code][PHOTOS[x]["alt"]]} for x in MAP_PHOTOS]
+    sets_json = json.dumps(sets, ensure_ascii=False).replace("<", "\\u003c")
+    return (f'<div class="room-tour" id="oda-oda"><div class="head"><div><h3 id="h-tour">{escape(data["tour_eyebrow"])}</h3></div>'
+            f'<div><p>{escape(data["tour_intro"])}</p></div></div>'
+            f'<div class="tour-grid">{"".join(tiles)}</div><script id="room-sets" type="application/json">{sets_json}</script></div>')
+
+def room_tour(code):
+    """Materials and craftsmanship, then the olive-grove block."""
+    data = INTERIOR[code]
     details = "".join(
         f'<figure>{picture("detail-" + d["id"], code, "(max-width:700px) 45vw, 22vw")}<figcaption>{escape(d["title"])}</figcaption></figure>'
         for d in data["details"])
@@ -941,12 +953,7 @@ def room_tour(code):
              f'<h2 id="h-olive">{escape(data["olive_h2"])}</h2><p>{escape(data["olive_text"])}</p>'
              f'{picture(OLIVE_PHOTOS[1], code, "(max-width:700px) 90vw, 40vw")}</div>'
              f'<div>{picture(OLIVE_PHOTOS[0], code, "(max-width:700px) 90vw, 45vw")}</div></section>')
-    sets["maps"] = [{"full": f"/images/{x}-full.webp", "alt": PHOTO_ALT[code][PHOTOS[x]["alt"]]} for x in MAP_PHOTOS]
-    sets_json = json.dumps(sets, ensure_ascii=False).replace("<", "\\u003c")
-    return (f'<section class="room-tour" id="oda-oda" aria-labelledby="h-tour"><div class="head"><div><p class="eyebrow">{escape(data["tour_eyebrow"])}</p>'
-            f'<h2 id="h-tour">{escape(data["tour_h2"])}</h2></div><div><p>{escape(data["tour_intro"])}</p></div></div>'
-            f'<div class="tour-grid">{"".join(tiles)}</div><script id="room-sets" type="application/json">{sets_json}</script></section>'
-            f'<section class="details" aria-labelledby="h-details"><p class="eyebrow">{escape(data["details_eyebrow"])}</p>'
+    return (f'<section class="details" aria-labelledby="h-details"><p class="eyebrow">{escape(data["details_eyebrow"])}</p>'
             f'<h2 id="h-details">{escape(data["details_h2"])}</h2><div class="details-grid">{details}</div></section>' + olive)
 
 # ---------------------------------------------------------------------------

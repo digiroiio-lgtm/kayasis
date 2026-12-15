@@ -336,6 +336,18 @@
         "category": "exterior"
       },
       {
+        "photo": "hall-03",
+        "category": "entrance"
+      },
+      {
+        "photo": "hall-02",
+        "category": "entrance"
+      },
+      {
+        "photo": "hall-01",
+        "category": "entrance"
+      },
+      {
         "photo": "living-02",
         "category": "living"
       },
@@ -357,10 +369,6 @@
       },
       {
         "photo": "living-07",
-        "category": "living"
-      },
-      {
-        "photo": "hall-02",
         "category": "living"
       },
       {
