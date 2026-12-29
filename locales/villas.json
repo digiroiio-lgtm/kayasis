@@ -266,7 +266,7 @@
     "whatsapp": "+90 532 577 88 74",
     "languages": [],
     "price_terms": "Fiyat talep üzerine; sitedeki aralıkta sınırlı pazarlık; alıcıdan %2 komisyon (kullanıcı teyidi 2026-12-04)",
-    "price_on_request": true
+    "price_on_request": false
   },
   "neighborhood_gallery": {
     "_how": "Çevre şeridi. photo = locales/photos.json slug'ı. Kayasis'in kendi drone görselleri; lisanslı çevre fotoğrafı eklenirse place (konum rehberi anahtarı) ve credit (düz metin) verilebilir.",
