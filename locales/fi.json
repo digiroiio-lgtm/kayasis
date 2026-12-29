@@ -25,8 +25,6 @@
   "layouts": "Pohjaratkaisut",
   "two_villa_types": "Kaksi huvilatyyppiä",
   "total_area_fact": "Suljettu kokonaispinta-ala (koko alue)",
-  "indicative_asking_prices": "Suuntaa-antavat pyyntihinnat",
-  "price_per_villa": "818 000 € – 848 000 € / huvila",
   "outdoor_living": "Galleria",
   "room_to_live_outdoors": "Tutustukaa Kayasisiin lähemmin",
   "previous": "← Edellinen",
@@ -38,8 +36,6 @@
   "request_floor_plans": "Pyydä pohjapiirrokset",
   "type_b": "Tyyppi B",
   "both_layouts": "Molemmat pohjaratkaisut",
-  "indicative_asking_prices_per_villa": "Suuntaa-antavat pyyntihinnat huvilaa kohden",
-  "price_range": "818 000 € – 848 000 €",
   "location_intro": "Kymmenen erillishuvilan kokonaisuus Döşemealtıssa, Antalyassa.",
   "explore_d_emealt_on_the_map": "Katso Döşemealtı kartalla ↗",
   "discover_your_place_at_kayasis": "Varaa yksityisesittely",
@@ -97,7 +93,7 @@
   "life_resident": "Huvilan {n} asukas",
   "status_on_request": "Kysy saatavuutta",
   "enquire": "Kysy →",
-  "villas_note": "Hinnat vaihtelevat tontin koon, sijainnin ja ilmansuunnan mukaan. Myyntitiimi vahvistaa saatavuuden kyselynne yhteydessä. Ilmoitetun hintahaarukan sisällä on rajallisesti neuvotteluvaraa. Ostaja maksaa kaupan yhteydessä 2 %:n välityspalkkion.",
+  "villas_note": "Hinnat vaihtelevat tontin koon, sijainnin ja ilmansuunnan mukaan. Myyntitiimi vahvistaa saatavuuden kyselynne yhteydessä. Ostaja maksaa kaupan yhteydessä 2 %:n välityspalkkion.",
   "delivery_eyebrow": "Rakentaminen ja luovutus",
   "delivery_heading": "Rakennusvaihe ja luovutus",
   "construction_stage": "Rakennusvaihe",
@@ -263,6 +259,5 @@
   "sl_note": "Linnuntie-etäisyyksiä, likimääräisiä lukuja; tietä pitkin matkat ovat pidempiä. Napauttakaa kuvaa suurentaaksenne kaikki neljä karttaa.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Döşemealtın kunnantalo",
-  "sl_orfe": "Orfe Holiday Village",
-  "price_terms": "Ilmoitetun hintahaarukan sisällä on rajallisesti neuvotteluvaraa. Ostaja maksaa kaupan yhteydessä 2 %:n välityspalkkion."
+  "sl_orfe": "Orfe Holiday Village"
 }

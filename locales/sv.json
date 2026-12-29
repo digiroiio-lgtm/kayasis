@@ -25,8 +25,6 @@
   "layouts": "Planlösningar",
   "two_villa_types": "Två villatyper",
   "total_area_fact": "Total inbyggd yta (hela projektet)",
-  "indicative_asking_prices": "Vägledande utgångspriser",
-  "price_per_villa": "818 000 € – 848 000 € per villa",
   "outdoor_living": "Galleri",
   "room_to_live_outdoors": "Se Kayasis på nära håll",
   "previous": "← Föregående",
@@ -38,8 +36,6 @@
   "request_floor_plans": "Begär planritningar",
   "type_b": "Typ B",
   "both_layouts": "Båda planlösningarna",
-  "indicative_asking_prices_per_villa": "Vägledande utgångspriser per villa",
-  "price_range": "818 000 € – 848 000 €",
   "location_intro": "Tio fristående villor i Döşemealtı, Antalya.",
   "explore_d_emealt_on_the_map": "Utforska Döşemealtı på kartan ↗",
   "discover_your_place_at_kayasis": "Boka en privat visning",
@@ -97,7 +93,7 @@
   "life_resident": "Boende i Villa {n}",
   "status_on_request": "Fråga om tillgänglighet",
   "enquire": "Fråga oss →",
-  "villas_note": "Priserna varierar med tomtstorlek, läge och väderstreck. Tillgängligheten bekräftas av säljteamet när du hör av dig. Ett begränsat förhandlingsutrymme finns inom det angivna prisspannet. Vid försäljning betalar köparen en provision på 2 %.",
+  "villas_note": "Priserna varierar med tomtstorlek, läge och väderstreck. Tillgängligheten bekräftas av säljteamet när du hör av dig. Vid försäljning betalar köparen en provision på 2 %.",
   "delivery_eyebrow": "Byggnation och tillträde",
   "delivery_heading": "Byggstatus och tillträde",
   "construction_stage": "Byggskede",
@@ -263,6 +259,5 @@
   "sl_note": "Ungefärliga avstånd fågelvägen; avstånden längs vägarna är längre. Tryck på bilden för att förstora alla fyra kartorna.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Döşemealtıs kommunhus",
-  "sl_orfe": "Semesterbyn Orfe",
-  "price_terms": "Ett begränsat förhandlingsutrymme finns inom det angivna prisspannet. Vid försäljning betalar köparen en provision på 2 %."
+  "sl_orfe": "Semesterbyn Orfe"
 }
