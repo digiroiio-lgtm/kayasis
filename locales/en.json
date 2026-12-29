@@ -25,8 +25,6 @@
   "layouts": "Layouts",
   "two_villa_types": "Two villa types",
   "total_area_fact": "Total enclosed area (entire development)",
-  "indicative_asking_prices": "Indicative Asking Prices",
-  "price_per_villa": "€818,000 – €848,000 per villa",
   "outdoor_living": "Gallery",
   "room_to_live_outdoors": "See Kayasis up close",
   "previous": "← Previous",
@@ -38,8 +36,6 @@
   "request_floor_plans": "Request floor plans",
   "type_b": "Type B",
   "both_layouts": "Both layouts",
-  "indicative_asking_prices_per_villa": "Indicative asking prices per villa",
-  "price_range": "€818,000 – €848,000",
   "location_intro": "A collection of ten detached villas in Döşemealtı, Antalya.",
   "explore_d_emealt_on_the_map": "Explore Döşemealtı on the map ↗",
   "discover_your_place_at_kayasis": "Arrange a private viewing",
@@ -97,7 +93,7 @@
   "life_resident": "Resident of Villa {n}",
   "status_on_request": "Ask for availability",
   "enquire": "Enquire →",
-  "villas_note": "Prices vary with plot size, position and orientation. Availability is confirmed by the sales team at the time of your enquiry. Limited room for negotiation within the stated range. A 2% commission is payable by the buyer on sale.",
+  "villas_note": "Prices vary with plot size, position and orientation. Availability is confirmed by the sales team at the time of your enquiry. A 2% commission is payable by the buyer on sale.",
   "delivery_eyebrow": "Construction and handover",
   "delivery_heading": "Construction status and handover",
   "construction_stage": "Construction stage",
@@ -263,6 +259,5 @@
   "sl_note": "Straight-line, approximate figures; distances by road are longer. Tap the image to enlarge all four maps.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Döşemealtı Town Hall",
-  "sl_orfe": "Orfe Holiday Village",
-  "price_terms": "Limited room for negotiation within the stated range. A 2% commission is payable by the buyer on sale."
+  "sl_orfe": "Orfe Holiday Village"
 }

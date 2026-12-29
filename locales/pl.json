@@ -25,8 +25,6 @@
   "layouts": "Układy",
   "two_villa_types": "Dwa typy willi",
   "total_area_fact": "Łączna powierzchnia zamknięta (cała inwestycja)",
-  "indicative_asking_prices": "Orientacyjne ceny ofertowe",
-  "price_per_villa": "818 000 € – 848 000 € za willę",
   "outdoor_living": "Galeria",
   "room_to_live_outdoors": "Kayasis z bliska",
   "previous": "← Poprzednie",
@@ -38,8 +36,6 @@
   "request_floor_plans": "Poproś o rzuty",
   "type_b": "Typ B",
   "both_layouts": "Oba układy",
-  "indicative_asking_prices_per_villa": "Orientacyjne ceny ofertowe za willę",
-  "price_range": "818 000 € – 848 000 €",
   "location_intro": "Inwestycja obejmująca dziesięć wolnostojących willi w Döşemealtı, Antalya.",
   "explore_d_emealt_on_the_map": "Zobacz Döşemealtı na mapie ↗",
   "discover_your_place_at_kayasis": "Umów prywatną wizytę",
@@ -97,7 +93,7 @@
   "life_resident": "Mieszkaniec Villa {n}",
   "status_on_request": "Zapytaj o dostępność",
   "enquire": "Zapytaj →",
-  "villas_note": "Ceny zależą od wielkości działki, położenia i orientacji. Dostępność potwierdza dział sprzedaży w chwili zapytania. W podanym przedziale możliwe są niewielkie negocjacje. Przy sprzedaży kupujący płaci prowizję w wysokości 2%.",
+  "villas_note": "Ceny zależą od wielkości działki, położenia i orientacji. Dostępność potwierdza dział sprzedaży w chwili zapytania. Przy sprzedaży kupujący płaci prowizję w wysokości 2%.",
   "delivery_eyebrow": "Budowa i przekazanie",
   "delivery_heading": "Postęp budowy i przekazanie",
   "construction_stage": "Etap budowy",
@@ -263,6 +259,5 @@
   "sl_note": "W linii prostej, wartości przybliżone; drogą odległości są większe. Dotknij obrazu, aby powiększyć wszystkie cztery mapy.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Urząd Gminy Döşemealtı",
-  "sl_orfe": "Wioska wakacyjna Orfe",
-  "price_terms": "W podanym przedziale możliwe są niewielkie negocjacje. Przy sprzedaży kupujący płaci prowizję w wysokości 2%."
+  "sl_orfe": "Wioska wakacyjna Orfe"
 }

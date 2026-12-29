@@ -25,8 +25,6 @@
   "layouts": "Indelingen",
   "two_villa_types": "Twee villatypes",
   "total_area_fact": "Totale omsloten oppervlakte (gehele project)",
-  "indicative_asking_prices": "Indicatieve vraagprijzen",
-  "price_per_villa": "€818.000 – €848.000 per villa",
   "outdoor_living": "Galerij",
   "room_to_live_outdoors": "Kayasis van dichtbij",
   "previous": "← Vorige",
@@ -38,8 +36,6 @@
   "request_floor_plans": "Plattegronden aanvragen",
   "type_b": "Type B",
   "both_layouts": "Beide indelingen",
-  "indicative_asking_prices_per_villa": "Indicatieve vraagprijzen per villa",
-  "price_range": "€818.000 – €848.000",
   "location_intro": "Een project met tien vrijstaande villa’s in Döşemealtı, Antalya.",
   "explore_d_emealt_on_the_map": "Bekijk Döşemealtı op de kaart ↗",
   "discover_your_place_at_kayasis": "Plan een persoonlijke bezichtiging",
@@ -97,7 +93,7 @@
   "life_resident": "Bewoner van Villa {n}",
   "status_on_request": "Vraag naar beschikbaarheid",
   "enquire": "Informeer →",
-  "villas_note": "Prijzen variëren met perceelgrootte, ligging en oriëntatie. De beschikbaarheid wordt bij uw aanvraag door het verkoopteam bevestigd. Binnen de genoemde bandbreedte is beperkte onderhandelingsruimte mogelijk. Bij verkoop betaalt de koper 2% commissie.",
+  "villas_note": "Prijzen variëren met perceelgrootte, ligging en oriëntatie. De beschikbaarheid wordt bij uw aanvraag door het verkoopteam bevestigd. Bij verkoop betaalt de koper 2% commissie.",
   "delivery_eyebrow": "Bouw en oplevering",
   "delivery_heading": "Bouwfase en oplevering",
   "construction_stage": "Bouwfase",
@@ -263,6 +259,5 @@
   "sl_note": "Hemelsbreed, bij benadering; over de weg zijn de afstanden langer. Tik op de afbeelding om alle vier kaarten te vergroten.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Gemeentehuis Döşemealtı",
-  "sl_orfe": "Vakantiedorp Orfe",
-  "price_terms": "Binnen de genoemde bandbreedte is beperkte onderhandelingsruimte mogelijk. Bij verkoop betaalt de koper 2% commissie."
+  "sl_orfe": "Vakantiedorp Orfe"
 }

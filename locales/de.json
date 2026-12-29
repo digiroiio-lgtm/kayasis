@@ -25,8 +25,6 @@
   "layouts": "Grundrisse",
   "two_villa_types": "Zwei Villentypen",
   "total_area_fact": "Geschlossene Gesamtfläche (gesamte Anlage)",
-  "indicative_asking_prices": "Unverbindliche Preisvorstellung",
-  "price_per_villa": "€818.000 – €848.000 pro Villa",
   "outdoor_living": "Galerie",
   "room_to_live_outdoors": "Kayasis aus der Nähe",
   "previous": "← Zurück",
@@ -38,8 +36,6 @@
   "request_floor_plans": "Grundrisse anfordern",
   "type_b": "Typ B",
   "both_layouts": "Beide Grundrisse",
-  "indicative_asking_prices_per_villa": "Unverbindliche Preisvorstellung pro Villa",
-  "price_range": "€818.000 – €848.000",
   "location_intro": "Eine Anlage mit zehn freistehenden Villen in Döşemealtı, Antalya.",
   "explore_d_emealt_on_the_map": "Döşemealtı auf der Karte entdecken ↗",
   "discover_your_place_at_kayasis": "Private Besichtigung vereinbaren",
@@ -97,7 +93,7 @@
   "life_resident": "Bewohner von Villa {n}",
   "status_on_request": "Verfügbarkeit anfragen",
   "enquire": "Anfragen →",
-  "villas_note": "Die Preise richten sich nach Grundstücksgröße, Lage und Ausrichtung. Die Verfügbarkeit bestätigt das Vertriebsteam bei Ihrer Anfrage. Innerhalb der genannten Spanne ist ein geringer Verhandlungsspielraum möglich. Beim Kauf zahlt der Käufer eine Provision von 2 %.",
+  "villas_note": "Die Preise richten sich nach Grundstücksgröße, Lage und Ausrichtung. Die Verfügbarkeit bestätigt das Vertriebsteam bei Ihrer Anfrage. Beim Kauf zahlt der Käufer eine Provision von 2 %.",
   "delivery_eyebrow": "Bau und Übergabe",
   "delivery_heading": "Baufortschritt und Übergabe",
   "construction_stage": "Baufortschritt",
@@ -263,6 +259,5 @@
   "sl_note": "Luftlinie, ungefähre Werte; auf der Straße sind die Wege länger. Tippen Sie auf das Bild, um alle vier Karten zu vergrößern.",
   "sl_ataturk": "Atatürk Caddesi, Döşemealtı",
   "sl_municipality": "Rathaus Döşemealtı",
-  "sl_orfe": "Feriendorf Orfe",
-  "price_terms": "Innerhalb der genannten Spanne ist ein geringer Verhandlungsspielraum möglich. Beim Kauf zahlt der Käufer eine Provision von 2 %."
+  "sl_orfe": "Feriendorf Orfe"
 }
